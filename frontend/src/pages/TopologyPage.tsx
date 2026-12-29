@@ -1,0 +1,827 @@
+import { uiText } from '../i18n';
+import { useCanWrite } from '../hooks/useCanWrite';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  ReactFlow,
+  MiniMap,
+  Controls,
+  Background,
+  useNodesState,
+  useEdgesState,
+  type Node,
+  type Edge,
+  type Connection,
+  type ReactFlowInstance,
+  BackgroundVariant,
+  ConnectionMode,
+} from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
+import { RefreshCw, GitBranch, Link2, Link2Off, AlertCircle, Plus, Users, ChevronUp, RotateCcw, Crosshair, Building2, Download, Monitor, Workflow } from 'lucide-react';
+import { topologyApi, sitesApi, devicesApi } from '../services/api';
+import { useSiteStore } from '../store/siteStore';
+import { nodesWithinHops } from '../utils/topologyFocus';
+import type { TopologyDevice, TopologyNode, HandLinkEnd } from '../types';
+import clsx from 'clsx';
+import { useThemeStore } from '../store/themeStore';
+import { buildTopologyGraph, endFor, type GraphEdge, type LayoutDirection, type StpUpstream } from '../utils/topologyGraph';
+import type { BridgeInfo } from '../utils/stpRoot';
+import { spreadCurveEnds, type Rect, type Side } from '../utils/topologyGeometry';
+import { downloadTopology, exportFileName, type ExportFormat } from '../utils/topologyExport';
+import { portLabel, PORT_LABELS, type PortLabels } from '../utils/portLabel';
+import { placeNew } from '../utils/topologyPlace';
+import { nodeTypes, statusColor } from '../components/topology/nodes';
+import TopoEdge, { CurveEndsContext, type TopoEdgeData } from '../components/topology/TopoEdge';
+import EdgeMenu from '../components/topology/EdgeMenu';
+import NodeEditor from '../components/topology/NodeEditor';
+import HandLinksTable from '../components/topology/HandLinksTable';
+import HiddenLinksTable from '../components/topology/HiddenLinksTable';
+import SpanningTreeCard from '../components/topology/SpanningTreeCard';
+import NeighbourEditor from '../components/topology/NeighbourEditor';
+import DisplaySettings from '../components/topology/DisplaySettings';
+
+const edgeTypes = { topo: TopoEdge };
+const SHOW_CLIENTS_KEY = 'topology.showClients';
+const BY_VLAN_KEY = 'topology.clientsByVlan';
+const LINKS_KEY = 'topology.links';
+const CARDS_KEY = 'topology.cards';
+const PORTS_KEY = 'topology.ports';
+const DIRECTION_KEY = 'topology.direction';
+/**
+ * Past this many devices across several sites, the all-sites view asks for a
+ * site first rather than draw everything at once (#305).
+ */
+const LARGE_MAP = 40;
+
+type Anchors = Record<string, { sourceHandle: Side | null; targetHandle: Side | null }>;
+
+/** React Flow edge for a graph edge: the colour says what kind of link it is. */
+function toFlowEdge(e: GraphEdge, anchors: Anchors, colors: Record<string, string>, onDelete: (e: GraphEdge) => void, canWrite: boolean, curved: boolean, ports: PortLabels, connectMode = false): Edge {
+  const sides = anchors[e.id];
+  // A colour chosen for this link (#260) wins over the one its kind gives it,
+  // but not over down or blocked: those stay red until the link is healthy (#403).
+  const custom = colors[e.id] && !e.down && e.role !== 'blocked' ? { stroke: colors[e.id] } : {};
+  const data: TopoEdgeData = { label: e.label, parallel: e.parallel, sourceSide: sides?.sourceHandle ?? null, targetSide: sides?.targetHandle ?? null, curved, folded: e.folded };
+  if (e.kind === 'hand') {
+    return {
+      id: e.id, source: e.source, target: e.target, type: 'topo',
+      // The × only in Connect Mode (#663), so moving around the map can't remove one by accident;
+      // a click's Remove and the table below still work, each asking first.
+      data: { ...data, hand: true, onDelete: canWrite && connectMode && e.deleteId != null ? () => onDelete(e) : undefined },
+      style: { stroke: '#8b5cf6', strokeWidth: 2, strokeDasharray: '6,3', ...custom },
+    };
+  }
+  if (e.kind === 'client') {
+    return { id: e.id, source: e.source, target: e.target, type: 'topo', data: { ...data, label: undefined }, style: { stroke: '#7dd3fc', strokeWidth: 1 } };
+  }
+  // A lost OSPF adjacency (#373) is drawn like a blocked cable.
+  const look = e.down ? { stroke: '#ef4444', strokeDasharray: '6,3' }
+    : e.role === 'root' ? { stroke: '#3b82f6' }
+    : e.role === 'designated' ? { stroke: '#22c55e' }
+      : e.role === 'blocked' ? { stroke: '#ef4444', strokeDasharray: '6,3' }
+        : { stroke: '#94a3b8' };
+  // A tunnel isn't a cable: dotted (#367).
+  const tunnel = e.logical === 'tunnel' ? { strokeDasharray: '2,4', strokeLinecap: 'round' as const } : {};
+  // Port names as chosen under Display (#367), the full ones on hover.
+  const blocked = e.role === 'blocked' ? ' [blocked]' : e.down ? ' [down]' : '';
+  const shown = e.label ? portLabel(e.label, ports, e.bonds) : undefined;
+  return {
+    id: e.id, source: e.source, target: e.target, type: 'topo',
+    data: {
+      ...data,
+      label: shown ? `${shown}${blocked}` : (blocked ? blocked.trim().slice(1, -1) : undefined),
+      fullLabel: e.label ? `${e.label}${blocked}${e.ospf ? ' (OSPF)' : ''}` : undefined,
+    },
+    className: 'topology-edge',
+    style: { strokeWidth: 2, ...look, ...tunnel, ...custom },
+    animated: e.role === 'root',
+  };
+}
+
+export default function TopologyPage() {
+  const theme = useThemeStore((s) => s.theme);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  // Discover, links, nodes and the arrangement need write access on the server (U10).
+  const canWrite = useCanWrite();
+  const [connectMode, setConnectMode] = useState(false);
+  const [showClients, setShowClients] = useState(() => {
+    try { return localStorage.getItem(SHOW_CLIENTS_KEY) === '1'; } catch { return false; }
+  });
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  // Open client chips into one chip per VLAN first (#296), remembered in this browser.
+  const [byVlan, setByVlan] = useState(() => { try { return localStorage.getItem(BY_VLAN_KEY) === '1'; } catch { return false; } });
+  const toggleByVlan = () => {
+    const next = !byVlan;
+    setByVlan(next);
+    try { localStorage.setItem(BY_VLAN_KEY, next ? '1' : '0'); } catch { /* private mode */ }
+  };
+  // Curved links by default, straight if preferred (#367), remembered in this browser.
+  const [curved, setCurved] = useState(() => { try { return localStorage.getItem(LINKS_KEY) !== 'straight'; } catch { return true; } });
+  const chooseLinks = (value: string) => {
+    setCurved(value === 'curved');
+    try { localStorage.setItem(LINKS_KEY, value); } catch { /* private mode */ }
+  };
+  // Detailed cards, or compact icon tiles (#367), remembered in this browser.
+  const [compact, setCompact] = useState(() => { try { return localStorage.getItem(CARDS_KEY) === 'compact'; } catch { return false; } });
+  const chooseCards = (value: string) => {
+    setCompact(value === 'compact');
+    try { localStorage.setItem(CARDS_KEY, value); } catch { /* private mode */ }
+  };
+  // Port labels on links (#367): short with the bond by default, remembered in this browser.
+  const [ports, setPorts] = useState<PortLabels>(() => {
+    try { const v = localStorage.getItem(PORTS_KEY) as PortLabels | null; return v && PORT_LABELS.includes(v) ? v : 'bond'; } catch { return 'bond'; }
+  });
+  const choosePorts = (value: string) => {
+    if (!PORT_LABELS.includes(value as PortLabels)) return;
+    setPorts(value as PortLabels);
+    try { localStorage.setItem(PORTS_KEY, value); } catch { /* private mode */ }
+  };
+  const [hover, setHover] = useState<string | null>(null);
+  const [editing, setEditing] = useState<TopologyNode | 'new' | null>(null);
+  const [linkError, setLinkError] = useState('');
+  const [menu, setMenu] = useState<{ x: number; y: number; edgeId: string } | null>(null);
+  const [anchorEdits, setAnchorEdits] = useState<Anchors>({});
+  const rf = useRef<ReactFlowInstance | null>(null);
+  // Export the map as an image (#367).
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
+  /** Set by Reset layout: the next placement uses the automatic positions, then refits. */
+  const resetting = useRef(false);
+  // Which way the automatic layout grows, remembered in this browser. Changing
+  // it lays out again every card not arranged by hand.
+  const [direction, setDirection] = useState<LayoutDirection>(() => {
+    try { return localStorage.getItem(DIRECTION_KEY) === 'right' ? 'right' : 'down'; } catch { return 'down'; }
+  });
+  const chooseDirection = (value: string) => {
+    const next: LayoutDirection = value === 'right' ? 'right' : 'down';
+    if (next === direction) return;
+    resetting.current = true;
+    setDirection(next);
+    try { localStorage.setItem(DIRECTION_KEY, next); } catch { /* private mode */ }
+  };
+  /** Client cards moved by hand; others follow their chip and aren't saved. */
+  const movedClients = useRef(new Set<string>());
+
+  // One device's view (#305): ?device=ID, that device and what's within ?hops= of it.
+  const [params, setParams] = useSearchParams();
+  const focus = params.get('device');
+  const hops = Math.min(3, Math.max(1, Number(params.get('hops')) || 1));
+  const setHops = (h: number) => setParams((p) => { const n = new URLSearchParams(p); n.set('hops', String(h)); return n; }, { replace: true });
+  const { data: focusDevice, isError: focusMissing } = useQuery({
+    queryKey: ['device', Number(focus)],
+    queryFn: () => devicesApi.get(Number(focus)).then((r) => r.data),
+    enabled: !!focus,
+  });
+
+  // A large fleet picks a site before anything is drawn (#305).
+  const { currentSiteId, setCurrentSite, currentGroupId } = useSiteStore();
+  const { data: sites, isFetched: sitesFetched } = useQuery({
+    queryKey: ['sites'], queryFn: () => sitesApi.list().then((r) => r.data), staleTime: 300_000,
+  });
+  const [drawAll, setDrawAll] = useState(false);
+  // With a group chosen (#306), its sites.
+  const scopeSites = (sites ?? []).filter((s) => currentGroupId == null || s.group_id === currentGroupId);
+  const fleetSize = scopeSites.reduce((n, s) => n + (s.device_count ?? 0), 0);
+  const pickSite = !focus && currentSiteId == null && scopeSites.length > 1 && fleetSize > LARGE_MAP && !drawAll;
+  // From the all-sites view, a device's view needs only its own site.
+  const siteOverride = focus && currentSiteId == null && currentGroupId == null ? focusDevice?.site_id ?? null : null;
+
+  const { data, isLoading, refetch } = useQuery({
+    queryKey: ['topology', showClients, siteOverride],
+    queryFn: () => topologyApi.get(showClients, siteOverride).then((r) => r.data),
+    enabled: sitesFetched && !pickSite && (!focus || !!focusDevice || focusMissing),
+  });
+  const invalidate = useCallback(() => { void queryClient.invalidateQueries({ queryKey: ['topology'] }); }, [queryClient]);
+
+  const anchors: Anchors = useMemo(() => ({ ...(data?.layout?.anchors ?? {}), ...anchorEdits }), [data, anchorEdits]);
+  // Link colours (#260): saved ones, with edits made since the last load on top.
+  const [colorEdits, setColorEdits] = useState<Record<string, string | null>>({});
+  const colors = useMemo(() => {
+    const merged: Record<string, string | null> = { ...(data?.layout?.colors ?? {}), ...colorEdits };
+    return Object.fromEntries(Object.entries(merged).filter(([, c]) => !!c)) as Record<string, string>;
+  }, [data, colorEdits]);
+  const [editingNeighbour, setEditingNeighbour] = useState<{ id: string; name: string; discoveredName?: string; caps?: string; overrideKind?: string | null } | null>(null);
+
+  const discoverMutation = useMutation({
+    mutationFn: () => topologyApi.discover(),
+    onSuccess: () => setTimeout(() => refetch(), 3000),
+  });
+  const deleteMutate = useMutation({
+    mutationFn: (id: number) => topologyApi.deleteHandLink(id),
+    onSuccess: invalidate,
+  }).mutate;
+  // A discovered link that isn't a real cable (discussion #85).
+  const hideMutate = useMutation({
+    mutationFn: ({ key, label }: { key: string; label: string }) => topologyApi.hideLink(key, label),
+    onSuccess: invalidate,
+  }).mutate;
+  const showMutate = useMutation({
+    mutationFn: (key: string) => topologyApi.showLink(key),
+    onSuccess: invalidate,
+  }).mutate;
+  // Confirmed first: a hand-drawn link can't be rebuilt from discovery (U10).
+  const onDeleteEdge = useCallback((e: GraphEdge) => {
+    if (e.deleteId != null && window.confirm(uiText('Remove this hand-drawn link?'))) deleteMutate(e.deleteId);
+  }, [deleteMutate]);
+
+  const graph = useMemo(() => {
+    if (!data) return null;
+    return buildTopologyGraph({
+      devices: (data.devices as TopologyDevice[]) || [],
+      externalNodes: data.externalNodes || [],
+      links: data.links || [],
+      bridges: (data.bridges as BridgeInfo[]) || [],
+      upstreams: (data.upstreams as StpUpstream[]) || [],
+      stpDomains: data.stpDomains ?? [],
+      waysUp: data.waysUp ?? [],
+      nodes: data.nodes || [],
+      handLinks: data.handLinks || [],
+      clients: showClients ? data.clients ?? [] : null,
+      expandedClients: expanded,
+      groupClientsByVlan: byVlan,
+      saved: data.layout?.positions ?? {},
+      hidden: new Set((data.hiddenLinks ?? []).map((h) => h.key)),
+      neighbourOverrides: data.neighbourOverrides ?? {},
+      direction,
+    });
+  }, [data, showClients, expanded, byVlan, direction]);
+
+  // The device's view keeps what's within `hops` of it (#305).
+  const view = useMemo(() => {
+    if (!graph || !focus) return graph;
+    const keep = nodesWithinHops(focus, graph.edges, hops);
+    return {
+      ...graph,
+      nodes: graph.nodes.filter((n) => keep.has(n.id)),
+      edges: graph.edges.filter((e) => keep.has(e.source) && keep.has(e.target)),
+    };
+  }, [graph, focus, hops]);
+  const focusInMap = !focus || !!graph?.nodes.some((n) => n.id === focus);
+  // Refit when the view changes what it shows.
+  useEffect(() => {
+    if (focus) setTimeout(() => rf.current?.fitView({ padding: 0.2, duration: 300 }), 120);
+  }, [focus, hops, view?.nodes.length]);
+
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
+  const nodesRef = useRef<Node[]>([]);
+  useEffect(() => { nodesRef.current = nodes; }, [nodes]);
+
+  // Cards already on screen keep where they are, whatever changed: a new link,
+  // a new node or a refresh must not rearrange the map. Only new cards take the
+  // position the graph gives them (next to what they hang from).
+  useEffect(() => {
+    if (!view) return;
+    const fresh = resetting.current;
+    setNodes((prev) => {
+      const here = fresh ? new Map<string, { x: number; y: number }>() : new Map(prev.map((n) => [n.id, n.position]));
+      const position = placeNew(view.nodes, here);
+      return view.nodes.map((n) => ({
+        id: n.id, type: n.kind,
+        position: position(n.id),
+        data: { ...n.data, compact, connectMode: connectMode && (n.kind === 'device' || n.kind === 'manual' || n.kind === 'external') },
+      }));
+    });
+    if (fresh) {
+      resetting.current = false;
+      setTimeout(() => rf.current?.fitView({ padding: 0.12, duration: 300 }), 80);
+    }
+  }, [view, connectMode, compact, setNodes]);
+
+  useEffect(() => {
+    if (!view) return;
+    setEdges(view.edges.map((e) => toFlowEdge(e, anchors, colors, onDeleteEdge, canWrite, curved, ports, connectMode)));
+  }, [view, anchors, colors, onDeleteEdge, canWrite, curved, ports, connectMode, setEdges]);
+
+  // Curved links leaving one side of a card are spread along it, in the order
+  // of where they go, so their lines and labels separate (#367). Worked out
+  // for the whole map, again as cards move. Sides chosen by hand keep theirs.
+  const curveSlots = useMemo(() => {
+    if (!curved) return null;
+    const rects = new Map<string, Rect>();
+    for (const n of nodes) {
+      if (!n.measured?.width || !n.measured?.height) continue;
+      rects.set(n.id, { x: n.position.x, y: n.position.y, w: n.measured.width, h: n.measured.height });
+    }
+    const free = edges.filter((e) => {
+      const d = e.data as TopoEdgeData | undefined;
+      return !d?.sourceSide && !d?.targetSide;
+    });
+    return spreadCurveEnds(rects, free);
+  }, [curved, nodes, edges]);
+
+  /**
+   * Save where every card is, so the arrangement holds for everyone and after a
+   * reload. Called on any edit, not only a drag: drawing a link or adding a
+   * node is when an unsaved map would otherwise be laid out afresh.
+   */
+  const saveArrangement = useCallback(async () => {
+    if (!canWrite) return;
+    const positions: Record<string, { x: number; y: number }> = {};
+    for (const n of nodesRef.current) {
+      if (n.type === 'client' && !movedClients.current.has(n.id)) continue;
+      // Hosts in an opened chip follow the chip (#367); their places aren't kept.
+      if ((n.data as { inChip?: boolean }).inChip) continue;
+      positions[n.id] = { x: Math.round(n.position.x), y: Math.round(n.position.y) };
+    }
+    await topologyApi.saveLayout({ positions }).catch(() => { /* the map still works; it just isn't saved */ });
+  }, [canWrite]);
+
+  const onNodeDragStop = useCallback((_: unknown, _node: Node, moved: Node[]) => {
+    for (const n of moved) if (n.type === 'client') movedClients.current.add(n.id);
+    void saveArrangement();
+  }, [saveArrangement]);
+
+  const linkMutation = useMutation({
+    mutationFn: async (c: { a: HandLinkEnd; b: HandLinkEnd }) => {
+      await saveArrangement();
+      return topologyApi.createHandLink(c.a, c.b);
+    },
+    onSuccess: () => { setLinkError(''); invalidate(); },
+    onError: (e: unknown) => setLinkError((e as { response?: { data?: { error?: string } } })?.response?.data?.error || 'Couldn’t connect them'),
+  });
+
+  const setColor = useCallback((edgeId: string, color: string | null) => {
+    setColorEdits((c) => ({ ...c, [edgeId]: color }));
+    void topologyApi.saveLayout({ colors: { [edgeId]: color } });
+  }, []);
+  const saveHandLink = useCallback((id: number, v: { aPort: string; bPort: string; label: string }) => {
+    void topologyApi.updateHandLink(id, { a_port: v.aPort, b_port: v.bPort, label: v.label }).then(invalidate);
+  }, [invalidate]);
+
+  const setSides = useCallback((edgeId: string, source: Side | null, target: Side | null) => {
+    setAnchorEdits((a) => ({ ...a, [edgeId]: { sourceHandle: source, targetHandle: target } }));
+    void topologyApi.saveLayout({ anchors: { [edgeId]: source || target ? { sourceHandle: source, targetHandle: target } : null } });
+  }, []);
+
+  // Arrange: the cards only. The sides links were told to attach at, and their
+  // colours, stay; Reset layout forgets those too.
+  const arrangeCards = useCallback(async () => {
+    if (!window.confirm(uiText('Arrange the map automatically? Where cards were moved to is forgotten for everything in view, for everyone. The sides links attach to are kept.'))) return;
+    await topologyApi.resetLayout(nodesRef.current.map((n) => n.id), []);
+    movedClients.current.clear();
+    resetting.current = true;
+    invalidate();
+  }, [invalidate]);
+
+  const resetLayout = useCallback(async () => {
+    if (!window.confirm(uiText('Lay the map out automatically again? Where cards were moved to, and which sides links attach to, is forgotten for everything in view.'))) return;
+    await topologyApi.resetLayout(nodesRef.current.map((n) => n.id), edges.map((e) => e.id));
+    movedClients.current.clear();
+    setAnchorEdits(Object.fromEntries(edges.map((e) => [e.id, { sourceHandle: null, targetHandle: null }])));
+    resetting.current = true;
+    invalidate();
+  }, [edges, invalidate]);
+
+  // Hovering a node lights up its connections and dims the rest of the map.
+  const lit = useMemo(() => {
+    if (!hover) return null;
+    const ids = new Set([hover]);
+    const edgeIds = new Set<string>();
+    for (const e of edges) if (e.source === hover || e.target === hover) { ids.add(e.source); ids.add(e.target); edgeIds.add(e.id); }
+    return { ids, edgeIds };
+  }, [hover, edges]);
+  const shownNodes = lit ? nodes.map((n) => ({ ...n, style: { ...n.style, opacity: lit.ids.has(n.id) ? 1 : 0.3 } })) : nodes;
+  const shownEdges = lit ? edges.map((e) => ({ ...e, style: { ...e.style, opacity: lit.edgeIds.has(e.id) ? 1 : 0.12 } })) : edges;
+
+  const nameOfNode = useCallback((id: string) => String(graph?.nodes.find((n) => n.id === id)?.data.name ?? id), [graph]);
+
+  const onConnect = useCallback((c: Connection) => {
+    if (!c.source || !c.target || c.source === c.target) return;
+    const a = endFor(c.source, nameOfNode(c.source));
+    const b = endFor(c.target, nameOfNode(c.target));
+    if (!a || !b) return;
+    linkMutation.mutate({ a, b });
+  }, [linkMutation, nameOfNode]);
+
+  // Clicking a link opens its menu: where it attaches, and removing a hand-drawn one.
+  const onEdgeClick = useCallback((ev: React.MouseEvent, edge: Edge) => {
+    setMenu({ x: ev.clientX, y: ev.clientY, edgeId: edge.id });
+  }, []);
+  const menuEdge = menu ? graph?.edges.find((e) => e.id === menu.edgeId) : undefined;
+
+  const onNodeClick = useCallback((_: unknown, n: Node) => {
+    if (connectMode) return;
+    if (n.type === 'clientGroup') {
+      const dev = String((n.data as { deviceId: string }).deviceId);
+      setExpanded((s) => { const next = new Set(s); if (next.has(dev)) next.delete(dev); else next.add(dev); return next; });
+    } else if (n.type === 'client') {
+      navigate(`/clients/${encodeURIComponent((n.data as { mac: string }).mac)}`);
+    } else if (n.type === 'external' && canWrite) {
+      setEditingNeighbour(n.data as unknown as { id: string; name: string; discoveredName?: string; caps?: string; overrideKind?: string | null } & { id: string });
+    } else if (n.type === 'manual' && canWrite) {
+      const node = (data?.nodes || []).find((x) => `node-${x.id}` === n.id);
+      if (node) setEditing(node);
+    }
+  }, [connectMode, navigate, canWrite, data, setEditingNeighbour]);
+
+  // Double-click opens a device's page; a single click is for arranging.
+  const onNodeDoubleClick = useCallback((_: unknown, n: Node) => {
+    if (n.type === 'device') navigate(`/devices/${n.id}`);
+  }, [navigate]);
+
+  const exportMap = async (format: ExportFormat) => {
+    setExportOpen(false);
+    setExportError('');
+    const viewport = mapRef.current?.querySelector<HTMLElement>('.react-flow__viewport');
+    const flow = rf.current;
+    if (!viewport || !flow) return;
+    const shown = flow.getNodes().filter((n) => !n.hidden);
+    if (!shown.length) return;
+    const scope = focusDevice?.name
+      ?? (currentSiteId != null ? sites?.find((s) => s.id === currentSiteId)?.name : undefined)
+      ?? 'all-sites';
+    setExporting(true);
+    try {
+      await downloadTopology(viewport, flow.getNodesBounds(shown), format, exportFileName(scope, new Date(), format));
+    } catch (e) {
+      setExportError(`The map couldn't be exported: ${(e as Error).message || 'unknown error'}`);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const toggleClients = () => {
+    const next = !showClients;
+    setShowClients(next);
+    setExpanded(new Set());
+    try { localStorage.setItem(SHOW_CLIENTS_KEY, next ? '1' : '0'); } catch { /* private mode */ }
+  };
+
+  if (pickSite) {
+    return (
+      <div className="space-y-4">
+        <div>
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white">{uiText("Network Topology")}</h1>
+          <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">
+            {fleetSize} {uiText("devices in")} {scopeSites.length} {uiText("sites. Choose a site to map, or open a device's own view from its page.")}
+          </p>
+        </div>
+        <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
+          {[...scopeSites].sort((a, b) => a.name.localeCompare(b.name)).map((s) => (
+            <button key={s.id} onClick={() => setCurrentSite(s.id)} className="card p-4 text-left hover:ring-2 transition-shadow" style={{ ['--tw-ring-color' as string]: 'var(--accent)' }}>
+              <div className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--ink-3)' }} />
+                <span className="font-medium truncate" style={{ color: 'var(--ink)' }}>{s.name}</span>
+              </div>
+              <div className="mono text-[11px] mt-1" style={{ color: 'var(--ink-3)' }}>
+                {s.device_count} {uiText(s.device_count === 1 ? "device" : "devices")}
+                {s.device_count - s.online_count > 0 && <span style={{ color: 'var(--bad)' }}> · {s.device_count - s.online_count} offline</span>}
+              </div>
+            </button>
+          ))}
+        </div>
+        <button onClick={() => setDrawAll(true)} className="text-sm underline" style={{ color: 'var(--ink-3)' }}>
+          {uiText("Draw all")} {fleetSize} {uiText("devices anyway")}
+        </button>
+      </div>
+    );
+  }
+
+  if (isLoading || !data) {
+    return <div className="flex items-center justify-center h-96 text-gray-400">{uiText("Loading topology…")}</div>;
+  }
+
+  const hasData = (data?.devices?.length ?? 0) > 0;
+  const links = data?.links ?? [];
+  const hasStp = links.some((l) => l.stp_role);
+  // In a device's view, only the links on its part of the map.
+  const inView = focus && view ? new Set(view.nodes.map((n) => n.id)) : null;
+  const discovered = links.filter((l) => l.link_type !== 'manual'
+    && (!inView || inView.has(String(l.from_device_id)) || (l.to_device_id != null && inView.has(String(l.to_device_id)))));
+
+  return (
+    <div className="space-y-4">
+      {/* Header */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-xl font-bold text-gray-900 dark:text-white">{uiText("Network Topology")}</h1>
+        <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+          <button
+            onClick={toggleClients}
+            className={clsx('flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors',
+              showClients ? 'bg-sky-600 text-white border-sky-700 hover:bg-sky-500'
+                : 'border-gray-300 dark:border-slate-600 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700/40')}
+            title={uiText("Show client devices under the switch port or access point they connect through")}
+          >
+            <Users className="w-4 h-4" />{showClients ? uiText('Hide clients') : uiText('Show clients')}
+          </button>
+          {showClients && (
+            <label className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-slate-300" title={uiText("Open a device's clients into one group per VLAN first")}>
+              <input type="checkbox" checked={byVlan} onChange={toggleByVlan} /> {uiText("By VLAN")}
+            </label>
+          )}
+          {showClients && expanded.size > 0 && (
+            <button className="text-sm text-sky-700 dark:text-sky-300 hover:underline flex items-center gap-1" onClick={() => setExpanded(new Set())}>
+              <ChevronUp className="w-3.5 h-3.5" />{uiText("Collapse clients")}
+            </button>
+          )}
+          <DisplaySettings compact={compact} curved={curved} ports={ports} direction={direction}
+            onCards={chooseCards} onLinks={chooseLinks} onPorts={choosePorts} onDirection={chooseDirection} />
+          <div className="relative">
+            <button className="btn-secondary flex items-center gap-2" onClick={() => setExportOpen((v) => !v)} disabled={exporting || !hasData}
+              title={uiText("Save the whole map, as it's shown now, as an image")}>
+              <Download className="w-4 h-4" />{exporting ? uiText('Exporting…') : uiText('Export')}
+            </button>
+            {exportOpen && (
+              <div className="absolute right-0 mt-1 z-20 w-60 rounded-lg border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-800 shadow-lg py-1 text-sm"
+                onMouseLeave={() => setExportOpen(false)}>
+                <button className="w-full text-left px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-slate-700" onClick={() => void exportMap('png')}>
+                  <div className="text-gray-800 dark:text-slate-100">{uiText("PNG image")}</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400">{uiText("For documents, tickets and chat")}</div>
+                </button>
+                <button className="w-full text-left px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-slate-700" onClick={() => void exportMap('svg')}>
+                  <div className="text-gray-800 dark:text-slate-100">SVG</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400">{uiText("Scales in a browser; drawing tools such as Visio can't edit it")}</div>
+                </button>
+              </div>
+            )}
+          </div>
+          {canWrite && <>
+            <button onClick={() => { void saveArrangement(); setEditing('new'); }} className="btn-secondary flex items-center gap-2" title={uiText("Add something the manager doesn't manage: ISP modem, server, unmanaged switch")}>
+              <Plus className="w-4 h-4" />{uiText("Add node")}
+            </button>
+            <button
+              onClick={() => setConnectMode((v) => !v)}
+              className={clsx(
+                'flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors',
+                connectMode
+                  ? 'bg-purple-600 text-white border-purple-700 hover:bg-purple-500'
+                  : 'border-gray-300 dark:border-slate-600 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700/40'
+              )}
+              title={connectMode ? uiText('Exit connect mode') : uiText('Draw links between devices and your own nodes')}
+            >
+              {connectMode ? <Link2Off className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
+              {connectMode ? uiText('Exit Connect Mode') : uiText('Connect Mode')}
+            </button>
+            <button
+              onClick={() => discoverMutation.mutate()}
+              disabled={discoverMutation.isPending}
+              className="btn-secondary flex items-center gap-2"
+            >
+              <RefreshCw className={clsx('w-4 h-4', discoverMutation.isPending && 'animate-spin')} />
+              {uiText("Discover")}
+            </button>
+            <button onClick={arrangeCards} className="text-sm text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white flex items-center gap-1"
+              title={uiText("Lay the cards out automatically again, each under its uplink. The sides links attach to are kept")}>
+              <Workflow className="w-3.5 h-3.5" />{uiText("Arrange")}
+            </button>
+            <button onClick={resetLayout} className="text-sm text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white flex items-center gap-1"
+              title={uiText("Forget where things were moved to and which sides links attach to, and lay the map out automatically again")}>
+              <RotateCcw className="w-3.5 h-3.5" />{uiText("Reset layout")}
+            </button>
+          </>}
+        </div>
+      </div>
+
+      {focus && (
+        <div className="flex flex-wrap items-center gap-2 p-3 rounded-lg text-sm" style={{ background: 'var(--surface-2)', border: '1px solid var(--line)', color: 'var(--ink-2)' }}>
+          <Crosshair className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--accent)' }} />
+          {focusInMap ? (
+            <span>
+              <Link to={`/devices/${focus}`} className="font-medium underline">{focusDevice?.name ?? uiText('This device')}</Link>
+              {' '}{uiText("and what's within")}
+            </span>
+          ) : (
+            <span>{focusMissing ? uiText('That device isn’t in view.') : uiText("{{0}} isn’t on the map yet.", focusDevice?.name ?? 'This device')}</span>
+          )}
+          {focusInMap && (
+            <span className="inline-flex rounded-md overflow-hidden" style={{ border: '1px solid var(--line)' }}>
+              {[1, 2, 3].map((h) => (
+                <button key={h} onClick={() => setHops(h)} className="px-2 py-0.5 text-xs"
+                  style={{ background: h === hops ? 'var(--surface-3)' : 'transparent', fontWeight: h === hops ? 600 : 400 }}>
+                  {h} {uiText("hop")}{h > 1 ? 's' : ''}
+                </button>
+              ))}
+            </span>
+          )}
+          <button onClick={() => setParams({}, { replace: false })} className="ml-auto text-xs underline" style={{ color: 'var(--ink-3)' }}>
+            {uiText("Whole map")}
+          </button>
+        </div>
+      )}
+
+      {connectMode && (
+        <div className="flex items-center gap-2 p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 text-sm text-purple-700 dark:text-purple-300">
+          <Link2 className="w-4 h-4 flex-shrink-0" />
+          {uiText("Drag from any blue handle to another node to draw a link: devices, your own nodes and neighbours discovery found can all be linked. Click any link to choose which side of each card it attaches to, or to remove a hand-drawn one.")}
+          {linkError && <span className="ml-auto text-red-600 dark:text-red-400">{linkError}</span>}
+        </div>
+      )}
+
+      {graph && graph.orphanCount > 0 && !connectMode && !focus && (
+        <div className="flex items-center gap-2 p-3 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 text-sm text-orange-700 dark:text-orange-300">
+          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          {graph.orphanCount} {uiText("device")}{graph.orphanCount !== 1 ? uiText('s have') : " " + uiText("has")} {uiText("no discovered connections. Use")} <strong className="mx-1">{uiText("Connect Mode")}</strong> {uiText("to draw links, or run")} <strong className="mx-1">{uiText("Discover")}</strong> {uiText("to re-scan.")}
+        </div>
+      )}
+
+      {!hasData ? (
+        <div className="card p-16 flex flex-col items-center gap-4 text-center">
+          <GitBranch className="w-16 h-16 text-gray-300 dark:text-slate-600" />
+          <div>
+            <p className="font-medium text-gray-700 dark:text-slate-300">{uiText("No topology data yet")}</p>
+            <p className="text-sm text-gray-400 dark:text-slate-500 mt-1">
+              {uiText("Add devices and click \"Discover\" to map your network via LLDP neighbors.")}
+            </p>
+          </div>
+          <button onClick={() => discoverMutation.mutate()} disabled={discoverMutation.isPending} className="btn-primary flex items-center gap-2">
+            <RefreshCw className={clsx('w-4 h-4', discoverMutation.isPending && 'animate-spin')} />
+            {uiText("Start Discovery")}
+          </button>
+        </div>
+      ) : (
+        <>
+          {exportError && (
+            <div className="text-sm text-red-600 dark:text-red-400 flex items-center gap-2"><AlertCircle className="w-4 h-4" />{exportError}</div>
+          )}
+          <div ref={mapRef} className="card overflow-hidden" style={{ height: 'max(520px, calc(100vh - 260px))' }}>
+            <CurveEndsContext.Provider value={curveSlots}>
+              <ReactFlow
+                nodes={shownNodes}
+                edges={shownEdges}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                onConnect={connectMode && canWrite ? onConnect : undefined}
+                connectionMode={ConnectionMode.Loose}
+                onEdgeClick={onEdgeClick}
+                onNodeDragStop={onNodeDragStop}
+                onPaneClick={() => setMenu(null)}
+                onNodeClick={onNodeClick}
+                onNodeDoubleClick={onNodeDoubleClick}
+                onNodeMouseEnter={(_, n) => setHover(n.id)}
+                onNodeMouseLeave={() => setHover(null)}
+                onInit={(i) => { rf.current = i; }}
+                nodeTypes={nodeTypes}
+                edgeTypes={edgeTypes}
+                fitView
+                fitViewOptions={{ padding: 0.12, includeHiddenNodes: false }}
+                minZoom={0.08}
+                maxZoom={2.5}
+                deleteKeyCode={null}
+                className={clsx(
+                  'topology-reactflow h-full min-h-[400px] bg-slate-50 dark:bg-slate-800',
+                  theme === 'dark' && 'dark',
+                  connectMode && 'cursor-crosshair'
+                )}
+              >
+                <Controls className="topology-controls !shadow-md" />
+                <MiniMap
+                  className="!shadow-md"
+                  pannable
+                  zoomable
+                  nodeColor={(n) => {
+                    if (n.type === 'device') return statusColor[(n.data as unknown as TopologyDevice).status] || '#94a3b8';
+                    if (n.type === 'manual') return '#8b5cf6';
+                    if (n.type === 'client' || n.type === 'clientGroup') return '#7dd3fc';
+                    return '#94a3b8';
+                  }}
+                />
+                <Background variant={BackgroundVariant.Dots} color="#94a3b8" gap={20} />
+              </ReactFlow>
+            </CurveEndsContext.Provider>
+          </div>
+
+          {/* Legend */}
+          <div className="card px-4 py-3 flex flex-wrap gap-4 text-xs text-gray-500 dark:text-slate-400">
+            <div className="flex items-center gap-1.5"><div className="w-4 h-0.5 bg-gray-400" /><span>{uiText("Discovered (LLDP/CDP/MNDP)")}</span></div>
+            <div className="flex items-center gap-1.5"><div style={{ width: 16, borderTop: '2px dashed #8b5cf6' }} /><span>{uiText("Drawn by hand")}</span></div>
+            {hasStp && (
+              <>
+                <div className="flex items-center gap-1.5"><div className="w-4 h-0.5 bg-blue-500" /><span>{uiText("Root port (uplink)")}</span></div>
+                <div className="flex items-center gap-1.5"><div className="w-4 h-0.5 bg-green-500" /><span>{uiText("Designated port")}</span></div>
+                <div className="flex items-center gap-1.5"><div style={{ width: 16, borderTop: '2px dashed #ef4444' }} /><span>{uiText("Blocked by spanning tree")}</span></div>
+                <div className="flex items-center gap-1.5"><span className="text-amber-500 font-bold">★</span><span>{uiText("Root bridge")}</span></div>
+              </>
+            )}
+            <div className="flex items-center gap-1.5"><div className="w-4 h-4 rounded border-dashed border border-gray-400" /><span>{uiText("Seen by discovery, not managed")}</span></div>
+            <div className="flex items-center gap-1.5"><div className="w-4 h-4 rounded border-dashed border border-violet-500" /><span>{uiText("Your own node")}</span></div>
+            {graph?.edges.some((e) => e.logical === 'tunnel') && (
+              <div className="flex items-center gap-1.5"><div style={{ width: 16, borderTop: '2px dotted #94a3b8' }} /><span>{uiText("Tunnel (WireGuard, EoIP, GRE...)")}</span></div>
+            )}
+            {graph?.edges.some((e) => e.folded?.length) && (
+              <div className="flex items-center gap-1.5"><span className="text-[9px] font-semibold px-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">+3</span><span>{uiText("Also heard on VLANs or VRRP (hover for the list)")}</span></div>
+            )}
+            {graph?.nodes.some((n) => n.data.hosts) && (
+              <div className="flex items-center gap-1.5"><Monitor className="w-3.5 h-3.5 text-slate-500" /><span>{uiText("Computers that send LLDP (click to show each)")}</span></div>
+            )}
+            {showClients && <div className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-sky-500" /><span>{uiText("Clients (click to show each)")}</span></div>}
+            <span className="ml-auto text-gray-400">{uiText("Drag cards to arrange the map (saved for everyone) · click a link to choose where it attaches · hover a device to light up its links")}</span>
+          </div>
+        </>
+      )}
+
+      {/* The spanning trees among the bridges in view, with priorities to set */}
+      {data && (
+        <SpanningTreeCard devices={(data.devices as TopologyDevice[]) || []} bridges={(data.bridges as BridgeInfo[]) || []}
+          domains={data.stpDomains ?? []} canWrite={canWrite} onChanged={invalidate} />
+      )}
+
+      {/* Links drawn by hand, removable from here as well as on the map */}
+      {(data?.hiddenLinks?.length ?? 0) > 0 && (
+        <HiddenLinksTable links={data!.hiddenLinks!} canWrite={canWrite} onShow={(key) => showMutate(key)} />
+      )}
+      {(data?.handLinks?.length ?? 0) > 0 && (
+        <HandLinksTable links={data!.handLinks} graph={graph} canWrite={canWrite} onRemove={(id) => { if (window.confirm(uiText('Remove this hand-drawn link?'))) deleteMutate(id); }} />
+      )}
+
+      {/* Discovered links table */}
+      {discovered.length > 0 && (
+        <div className="card overflow-hidden">
+          <div className="px-4 py-3 border-b border-gray-200 dark:border-slate-700">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{uiText("Discovered Links (")}{discovered.length})</h3>
+          </div>
+          <div className="overflow-x-auto max-h-[480px] overflow-y-auto">
+            <table className="w-full text-sm">
+              <thead className="sticky top-0 bg-white dark:bg-slate-800">
+                <tr className="border-b border-gray-100 dark:border-slate-700">
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("From Device")}</th>
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("Local Port")}</th>
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("Remote Port")}</th>
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("Neighbor")}</th>
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("Neighbor IP")}</th>
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("Protocol")}</th>
+                  <th className="table-header px-4 py-2.5 text-left">{uiText("STP Role")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-slate-700 table-zebra">
+                {discovered.map((link) => (
+                  <tr key={link.id} className="hover:bg-gray-50 dark:hover:bg-slate-700/30">
+                    <td className="px-4 py-2.5 font-medium text-gray-900 dark:text-white">{link.from_device_name || '—'}</td>
+                    <td className="px-4 py-2.5 font-mono text-xs text-gray-500 dark:text-slate-400">{link.from_interface || '—'}</td>
+                    <td className="px-4 py-2.5 font-mono text-xs text-gray-500 dark:text-slate-400">{link.to_interface || '—'}</td>
+                    <td className="px-4 py-2.5 text-gray-700 dark:text-slate-300">{link.to_device_name || link.neighbor_identity || '—'}</td>
+                    <td className="px-4 py-2.5 font-mono text-xs text-gray-500 dark:text-slate-400">{link.neighbor_address || '—'}</td>
+                    <td className="px-4 py-2.5 text-xs">
+                      {link.link_type ? (
+                        <span className={clsx('px-1.5 py-0.5 rounded font-medium uppercase',
+                          link.link_type === 'lldp' && 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
+                          link.link_type === 'cdp'  && 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+                          link.link_type === 'mndp' && 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+                          link.link_type === 'stp'  && 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300',
+                          !['lldp','cdp','mndp','stp'].includes(link.link_type) && 'bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300',
+                        )}>
+                          {link.link_type}
+                        </span>
+                      ) : '—'}
+                    </td>
+                    <td className="px-4 py-2.5 text-xs">
+                      {link.stp_role ? (
+                        <span className={clsx('px-1.5 py-0.5 rounded font-medium',
+                          link.stp_role === 'root' && 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+                          link.stp_role === 'designated' && 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
+                          (link.stp_role === 'alternate' || link.stp_role === 'backup') && 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
+                        )}>
+                          {link.stp_role}
+                        </span>
+                      ) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {menu && menuEdge && (
+        <EdgeMenu
+          at={menu}
+          title={`${nameOfNode(menuEdge.source)} ↔ ${nameOfNode(menuEdge.target)}`}
+          ports={menuEdge.kind === 'discovered' ? menuEdge.label : undefined}
+          sourceName={nameOfNode(menuEdge.source)}
+          targetName={nameOfNode(menuEdge.target)}
+          sourceSide={anchors[menuEdge.id]?.sourceHandle ?? null}
+          targetSide={anchors[menuEdge.id]?.targetHandle ?? null}
+          canWrite={canWrite}
+          onSides={(src, dst) => setSides(menuEdge.id, src, dst)}
+          onRemove={menuEdge.kind === 'hand' ? () => { setMenu(null); onDeleteEdge(menuEdge); } : undefined}
+          color={colors[menuEdge.id] ?? null}
+          onColor={(c) => setColor(menuEdge.id, c)}
+          hand={menuEdge.kind === 'hand' ? (() => {
+            const hl = (data?.handLinks ?? []).find((h) => h.id === menuEdge.deleteId);
+            return { aPort: hl?.aPort ?? '', bPort: hl?.bPort ?? '', label: hl?.label ?? '' };
+          })() : undefined}
+          onSaveHand={menuEdge.kind === 'hand' && menuEdge.deleteId != null ? (v) => { setMenu(null); saveHandLink(menuEdge.deleteId!, v); } : undefined}
+          onHide={menuEdge.kind === 'discovered' ? () => {
+            setMenu(null);
+            const label = `${nameOfNode(menuEdge.source)} ↔ ${nameOfNode(menuEdge.target)}${menuEdge.label ? ` (${menuEdge.label})` : ''}`;
+            hideMutate({ key: menuEdge.id, label });
+          } : undefined}
+          onClose={() => setMenu(null)}
+        />
+      )}
+
+      {editingNeighbour && (
+        <NeighbourEditor neighbour={editingNeighbour} onClose={() => setEditingNeighbour(null)} onSaved={invalidate} />
+      )}
+
+      {editing && (
+        <NodeEditor node={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={invalidate} />
+      )}
+    </div>
+  );
+}

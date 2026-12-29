@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>MikroTik Control Center</title>
+  <defs>
+    <linearGradient id="blue" x2=".85" y2="1">
+      <stop stop-color="#148bff"/>
+      <stop offset=".58" stop-color="#1657df"/>
+      <stop offset="1" stop-color="#152cab"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#blue)"/>
+  <path d="M27 92V36L64 73L101 36V92" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="73" r="13" fill="#68f7ee" stroke="#1556df" stroke-width="5"/>
+  <path d="M27 92h0M101 92h0" stroke="#68f7ee" stroke-width="17" stroke-linecap="round"/>
+</svg>

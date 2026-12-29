@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Alexmen97/mikrotik-control-center/security/advisories/new
+    about: Please report security problems privately here, not in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/Alexmen97/mikrotik-control-center/issues
+    about: Ask a question, share how you use MikroTik Control Center, or talk an idea through.
+  - name: Documentation
+    url: https://github.com/Alexmen97/mikrotik-control-center/tree/main/docs
+    about: Guides for installing, configuring and using MikroTik Control Center.
