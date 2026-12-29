@@ -6,19 +6,32 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versione-1.0.0-2563eb" alt="Versione 1.0.0">
+  <img src="https://img.shields.io/badge/versione-1.0.1-2563eb" alt="Versione 1.0.1">
   <img src="https://img.shields.io/badge/RouterOS-6%20%7C%207-0f766e" alt="RouterOS 6 e 7">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-AGPLv3-475569" alt="Licenza AGPLv3"></a>
 </p>
 
 <p align="center">
   <a href="#installazione">Installazione</a> ·
+  <a href="#novità-della-v101">Novità</a> ·
   <a href="#schermate">Schermate</a> ·
   Documentazione <a href="https://alexmen97.github.io/mikrotik-control-center/latest/it/">Italiano</a> / <a href="https://alexmen97.github.io/mikrotik-control-center/latest/">English</a> ·
   <a href="https://github.com/Alexmen97/mikrotik-control-center/issues">Segnalazioni</a>
 </p>
 
 ![Accesso a MikroTik Control Center v1.0.0](.github/images/Control-Center-Login.png)
+
+## Novità della v1.0.1
+
+Se chiudi la scheda durante una modifica, Change Guard mantiene il blocco del dispositivo fino al termine dell'operazione. Le richieste di modifica senza un limite specifico attendono fino a quattro minuti. Se il monitoraggio del firewall non riceve risposta, la console ti invita a verificare lo stato prima di riprovare.
+
+[Note di rilascio in italiano](docs/it/release-notes.md#v101)
+
+### What's new in v1.0.1
+
+If you close the tab during a change, Change Guard keeps the device locked until the operation finishes. Write requests now wait up to four minutes by default. If firewall monitoring receives no response, the console asks you to check the rule before retrying.
+
+[Release notes in English](docs/release-notes.md#v101)
 
 ## Funzioni principali
 
@@ -48,14 +61,14 @@ Servono Docker con Compose v2 e un server che possa raggiungere l’API RouterOS
 
 ### Immagini Docker precompilate
 
-Per installare la v1.0.0 su Linux AMD64 o ARM64, esegui questi comandi in una cartella vuota.
+Per installare la v1.0.1 su Linux AMD64 o ARM64, esegui questi comandi in una cartella vuota.
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.0/docker-compose.ghcr.yml
-curl -fLo .env https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.0/.env.example
+curl -fLO https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.1/docker-compose.ghcr.yml
+curl -fLo .env https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.1/.env.example
 ```
 
-Personalizza le password e il token come indicato al punto 2 qui sotto e aggiungi `MTM_TAG=1.0.0` al file `.env`. Per seguire la versione stabile più recente usa `MTM_TAG=latest`.
+Personalizza le password e il token come indicato al punto 2 qui sotto e aggiungi `MTM_TAG=1.0.1` al file `.env`. Per seguire la versione stabile più recente usa `MTM_TAG=latest`.
 
 ```bash
 docker compose -f docker-compose.ghcr.yml pull

@@ -1,5 +1,13 @@
 # MikroTik Control Center
 
+## v1.0.1
+
+- **Device writes remain serialized after a disconnect.** If the browser closes or times out, the server holds the device lock until the operation finishes. This prevents overlapping changes and avoids leaving the device busy for up to ten minutes after completion.
+- **Changes have more time to finish.** Requests that modify a device now wait up to four minutes by default. Reads and sign-in still use 30 seconds. Explicit request timeouts take precedence.
+- **Firewall monitoring warns about uncertain results.** If the console receives no response, wait a minute and refresh the page to check the rule before trying again.
+
+No database migration is required. These fixes come from [MikroTik Manager 1.1.50](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/releases/tag/v1.1.50).
+
 ## v1.0.0
 
 Modified on 29 December 2026 by Alessandro Striano.

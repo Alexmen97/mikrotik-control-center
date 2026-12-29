@@ -1,5 +1,13 @@
 # MikroTik Control Center
 
+## v1.0.1
+
+- **Una modifica alla volta anche dopo una disconnessione.** Se chiudi la scheda o scade il tempo di attesa, il server mantiene il blocco del dispositivo fino al termine dell'operazione. Così evita modifiche simultanee e il rischio che il dispositivo resti occupato per altri dieci minuti.
+- **Più tempo per completare le modifiche.** Le richieste di modifica attendono fino a quattro minuti per impostazione predefinita. Per le letture e l'accesso il limite resta di 30 secondi. Se una richiesta specifica un limite diverso, prevale quello.
+- **Avviso nel monitoraggio del firewall.** Se la console non riceve risposta, attendi un minuto e aggiorna la pagina per verificare lo stato della regola prima di riprovare.
+
+L'aggiornamento non richiede migrazioni del database. Le correzioni provengono da [MikroTik Manager 1.1.50](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/releases/tag/v1.1.50).
+
 ## v1.0.0
 
 Modificato il 29 dicembre 2026 da Alessandro Striano.
