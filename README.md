@@ -87,14 +87,36 @@ Il servizio Nginx include l’interfaccia web. Per il primo accesso segui il pun
 
 ## Aggiornamenti
 
-Per aggiornare questa edizione usa questi comandi dalla cartella del progetto.
+Prima di aggiornare, fai un backup dei dati e conserva il file `.env`. Usa la stessa cartella e lo stesso nome di progetto Compose per riutilizzare i volumi esistenti. Se usi InfluxDB, mantieni in `INFLUXDB_ORG` il nome dell’organizzazione già configurata.
+
+### Immagini precompilate
+
+Se usi le immagini `ghcr.io/alexmen97/mikrotik-control-center-*`, la nuova cronologia Git non richiede alcuna migrazione. Nel file `.env`, usa `MTM_TAG=latest` per scaricare la versione stabile più recente oppure indica una versione precisa, come `MTM_TAG=1.0.0`. Per passare a una versione diversa con un tag fisso, aggiorna prima il valore. Consulta le [note della release](https://github.com/Alexmen97/mikrotik-control-center/releases) per eventuali modifiche alla configurazione.
+
+```bash
+docker compose -f docker-compose.ghcr.yml pull
+docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml ps
+```
+
+### Compilazione dai sorgenti con Git
+
+**Solo per i cloni precedenti alla sostituzione della cronologia di `main` nella v1.0.0**, riallinea il ramo una volta. Controlla con `git status` che il ramo attivo sia `main` e la cartella di lavoro sia pulita. Verifica con `git remote get-url origin` che il repository sia `Alexmen97/mikrotik-control-center`. Salva prima eventuali modifiche locali.
+
+```bash
+git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main &&
+git branch -m main main-prima-del-riallineamento &&
+git switch -c main --track origin/main
+```
+
+Il vecchio ramo resta disponibile in locale. Prima di ricompilare, verifica le personalizzazioni con `git diff main-prima-del-riallineamento main` e riporta quelle necessarie. Se uno dei comandi fallisce, fermati e controlla `git status`.
+
+Per i nuovi cloni e per tutti gli aggiornamenti successivi usa questi comandi dalla cartella del progetto.
 
 ```bash
 git pull --ff-only
 docker compose -f docker-compose.yml up -d --build
 ```
-
-Per aggiornare le immagini precompilate, imposta la versione desiderata in `MTM_TAG` e ripeti i comandi `pull` e `up`. Le nuove versioni sono disponibili nella [pagina delle release](https://github.com/Alexmen97/mikrotik-control-center/releases).
 
 ## Licenza
 
