@@ -1,0 +1,2579 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../traffic/">
+      
+      
+        <link rel="next" href="../security/">
+      
+      
+        
+          <link rel="alternate" href="../../change-guard/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Change Guard e integrità della configurazione - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#change-guard-and-config-health" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Change Guard e integrità della configurazione
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../change-guard/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#change-guard-device-side-auto-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change Guard e ripristino automatico sul dispositivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Change Guard e ripristino automatico sul dispositivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#covered-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifiche protette
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-managers-wireguard-tunnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tunnel WireGuard della console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-change-at-a-time-per-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una modifica alla volta per dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-you-see-when-it-fires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cosa vedi quando spara
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storia della guardia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lockout-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Previsione della perdita di accesso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Previsione della perdita di accesso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole di Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overriding-a-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superare un verdetto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-protection-is-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando la protezione è richiesta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capability-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sonda di capacità
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reviewing-a-change-before-applying-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificare una modifica prima di applicarla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrità della configurazione
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integrità della configurazione">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-click-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correzioni di un clic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa controlla?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-note-on-false-positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una nota sui falsi positivi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#change-guard-device-side-auto-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change Guard e ripristino automatico sul dispositivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Change Guard e ripristino automatico sul dispositivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#covered-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifiche protette
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-managers-wireguard-tunnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tunnel WireGuard della console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-change-at-a-time-per-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una modifica alla volta per dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-you-see-when-it-fires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cosa vedi quando spara
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storia della guardia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lockout-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Previsione della perdita di accesso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Previsione della perdita di accesso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole di Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overriding-a-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superare un verdetto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-protection-is-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando la protezione è richiesta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capability-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sonda di capacità
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reviewing-a-change-before-applying-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificare una modifica prima di applicarla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrità della configurazione
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integrità della configurazione">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-click-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correzioni di un clic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa controlla?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-note-on-false-positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una nota sui falsi positivi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="change-guard-and-config-health">Change Guard e integrità della configurazione<a class="headerlink" href="#change-guard-and-config-health" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<p>RouterOS applica ogni comando immediatamente e in modo indipendente. Non offre transazioni, annullamento automatico o verifiche tra oggetti diversi. Una modifica può quindi interrompere la connessione usata per gestire il dispositivo. MikroTik consiglia di tenere pronta una console seriale prima di attivare il filtro VLAN.</p>
+<p>La piattaforma offre tre livelli di protezione. Questa guida spiega come funzionano e come configurarli. Trovi una sintesi nel <a href="https://github.com/Alexmen97/mikrotik-control-center/blob/main/README.md#funzioni-principali">README</a>.</p>
+<h2 id="change-guard-device-side-auto-revert">Change Guard e ripristino automatico sul dispositivo<a class="headerlink" href="#change-guard-device-side-auto-revert" title="Permanent link">&para;</a></h2>
+<p>Per ogni modifica protetta la console segue questa procedura.</p>
+<ol>
+<li>Il dispositivo salva localmente un <strong>punto di ripristino</strong>.</li>
+<li>La console programma il <strong>ripristino automatico</strong> allo scadere del tempo previsto.</li>
+<li>Applica la modifica.</li>
+<li>Verifica che il dispositivo sia raggiungibile <strong>aprendo una nuova connessione</strong>.</li>
+<li>Se la verifica riesce, annulla il ripristino programmato ed elimina il punto di ripristino. Se il dispositivo è irraggiungibile, lo lascia ripristinare autonomamente.</li>
+</ol>
+<p>Il dispositivo salva il punto di ripristino <em>prima</em> di programmare l'operazione. La configurazione ripristinata esclude quindi sia la modifica sia l'operazione programmata. Questo evita un ciclo di ripristini.</p>
+<p>La procedura usa l'API di RouterOS e funziona anche sui dispositivi privi di credenziali SSH.</p>
+<h3 id="covered-changes">Modifiche protette<a class="headerlink" href="#covered-changes" title="Permanent link">&para;</a></h3>
+<p>Ogni scrittura che può togliere un dispositivo dalla rete viene eseguita sotto Change Guard. Alcuni sono anche simulati prima, quindi un cambiamento previsto per tagliare la gestione viene fermato prima che venga applicato; il resto è protetto da auto-ritorno da solo.</p>
+<table>
+<thead>
+<tr>
+<th>Ambito</th>
+<th>Operazioni</th>
+<th>Predetti?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtro di Firewall</td>
+<td>aggiungere, modificare, abilitare/disattivare, spostare, eliminare</td>
+<td>Sì, in ordine di regola (vedere <a href="#firewall-rules">Regole di Firewall</a>)</td>
+</tr>
+<tr>
+<td>Elenco degli indirizzi Firewall</td>
+<td>aggiungere, modificare, abilitare/disattivare, rimuovere</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>firewall IPv6</td>
+<td>filtro, NAT e liste degli indirizzi: aggiungere, modificare, abilitare/disattivare, spostare, eliminare</td>
+<td>No; auto-ritorno solo, richiesto quando la console si connette su IPv6 (vedi <a href="#firewall-rules">Regole di Firewall</a> )</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>VLAN filtraggio per attivare</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>spostare le porte tra bridge, creare un bridge con la mossa, eliminare un bridge vuoto</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>Porte</td>
+<td>PVID e con tag / abbonamento abbonato</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>Porte</td>
+<td>abilitare/disattivare</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>Porte</td>
+<td>MTU, FEC, controllo del flusso, velocità, PoE</td>
+<td>Segnalato quando la porta trasporta la gestione</td>
+</tr>
+<tr>
+<td>Bridge VLAN</td>
+<td>aggiungere, aggiornare, eliminare, copiare da un altro switch</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>Indirizzo</td>
+<td>Indirizzo IP aggiungere, modificare, rimuovere</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>interfacce VLAN</td>
+<td>aggiungere, modificare, abilitare/disattivare, rimuovere</td>
+<td>Sì; una modifica MTU è contrassegnata quando l'interfaccia trasporta la gestione</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>aggiungere percorso statico, rimuovere</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>regole di routing, OSPF, BGP, tabelle di routing, filtri di rotta</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Obbligazione</td>
+<td>creare, modificare, eliminare</td>
+<td>Segnalato quando un membro o il legame porta la gestione</td>
+</tr>
+<tr>
+<td>Servizi</td>
+<td>servizio di gestione abilitare/disattivare</td>
+<td>Sì.</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>aggiungere, modificare, spostare, eliminare</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>WireGuard</td>
+<td>interfaccia abilitare/disattivare, eliminare</td>
+<td>Sì; il tunnel che arriva la console è di sola lettura, sotto</td>
+</tr>
+<tr>
+<td>WireGuard</td>
+<td>interfaccia modifica, peers</td>
+<td>Segnalato quando il tunnel porta la gestione; il tunnel della console è in sola lettura, sotto</td>
+</tr>
+<tr>
+<td>Senza fili</td>
+<td>interfaccia modificare, abilitare/disattivare, eliminare; modifica profilo di sicurezza, eliminare</td>
+<td>Abilitare/disattivare ed eliminare predetto; modifiche contrassegnate quando l'interfaccia trasporta la gestione</td>
+</tr>
+<tr>
+<td>Connessione Wi-Fi gratuita</td>
+<td>setup hotspot, attiva/disattiva server, rimuovere</td>
+<td>Impostazione contrassegnata quando l'interfaccia scelta trasporta la gestione</td>
+</tr>
+</tbody>
+</table>
+<p>"Flagged" significa che il cambiamento non può essere simulato, ma perché tocca qualcosa che la connessione della console passa attraverso, ripristino automatico diventa obbligatorio per esso (vedere <a href="#when-protection-is-required">Quando la protezione è richiesta</a>).</p>
+<h3 id="the-managers-wireguard-tunnel">Tunnel WireGuard della console<a class="headerlink" href="#the-managers-wireguard-tunnel" title="Permanent link">&para;</a></h3>
+<p>Quando la console raggiunge un dispositivo attraverso WireGuard, quel tunnel viene lasciato da solo da qui (#205). E' l'interfaccia WireGuard che o tiene l'indirizzo a cui la console si connette, o riporta il percorso del dispositivo alla console. IPv4 e IPv6 contano entrambi, quindi si trova anche un tunnel IPv6-solo, e così è un dispositivo aggiunto dal nome host (l'indirizzo effettivamente raggiunto è quello cercato).</p>
+<ul>
+<li>La pagina WireGuard lo segna <strong>Protetto</strong>, dice perché, e mostra l'interfaccia e ogni peer su di essa in sola lettura: nessun spegnimento, editing o cancellazione, e nessun aggiunta di peers. Il peer che trasporta l'indirizzo della console è contrassegnato <em>Manager</em>.</li>
+<li>La API rifiuta qualsiasi cambiamento a quell'interfaccia o ai suoi coetanei, tra cui spostare un altro peer su di esso, con la ragione.</li>
+</ul>
+<p>Modificarlo sul dispositivo stesso (WinBox o il terminale), o spostare la gestione dal tunnel prima. Altre interfacce WireGuard funzionano come prima, sotto Change Guard.</p>
+<p>Se il dispositivo non traccia le connessioni, la console non può vedere il proprio indirizzo lì, quindi il peer che lo trasporta non può essere singled out (<em>Forse manager</em>X su ogni peer). Il tunnel è protetto in entrambi i casi.</p>
+<p>La creazione di un legame sposta anche l'appartenenza ai porti membri VLAN sul legame, e la cancellazione dà ai porti il loro VLAN indietro. Prima di 0.24.44 una porta taggato su una VLAN divenne un legame che non era, e che VLAN ha smesso di attraversare il collegamento.</p>
+<p>Ogni cambiamento custodito richiede pochi secondi più di uno non protetto: il dispositivo salva prima un punto di ripristino, e la console dimostra che può ancora connettersi prima di disarmare.</p>
+<h3 id="one-change-at-a-time-per-device">Una modifica alla volta per dispositivo<a class="headerlink" href="#one-change-at-a-time-per-device" title="Permanent link">&para;</a></h3>
+<p>Mentre viene applicata o verificata una modifica protetta, altre scritture allo stesso dispositivo vengono rifiutate con HTTP 409 e <code>code: "device_busy"</code>. Un revert ripristina un backup preso prima del suo cambiamento, quindi una scrittura che scivolava tra sarebbe annullata con esso. Le letture, la diagnostica e i record della console (locazione, monitoraggio) non sono influenzati.</p>
+<h3 id="what-you-see-when-it-fires">Cosa vedi quando spara<a class="headerlink" href="#what-you-see-when-it-fires" title="Permanent link">&para;</a></h3>
+<p>Finale verificato alla fine di un CRS che esegue RouterOS 7.23.3 eliminando deliberatamente l'indirizzo di gestione di un interruttore:</p>
+<div class="highlight"><pre><span></span><code>T+0      restore point saved, revert scheduler armed, change applied
+T+0s     device drops off the network
+T+40s    manager gives up after 4 fresh connection attempts and reports back
+T+120s   device restores its own backup and reboots
+T+3m     device is back, change undone, scheduler and restore point gone
+</code></pre></div>
+<p>La richiesta ritorna <strong>HTTP 200</strong> con <code>guard.auto_reverting: true</code> e il messaggio <em>"Contatto con il dispositivo è stato perso durante l'applicazione di questa modifica. Si sta ristabilindo e dovrebbe tornare a breve."</em> — deliberatamente non un errore.</p>
+<p>Questo è importante. I cambiamenti più pericolosi sever la connessione stessa che li trasporta, così il API tempo di chiamata fuori anche se il cambiamento è riuscito sul dispositivo. <strong>L'accessibilità, non l'eccezione, decide il risultato.</strong> Un cambiamento che lancia mentre il dispositivo è ancora raggiungibile è un vero fallimento, e la guardia è disarmata immediatamente in modo che nulla si riavvia per nulla.</p>
+<p>L'eccezione è un cambiamento che non riesce a far parte della pista: un legame mezzo costruito, una entrata VLAN rimossa ma non ri-aggiunta, un ripristino che si è fermato al centro. Il dispositivo non è poi in né il vecchio stato né quello nuovo, quindi la deviazione è lasciata armata e lo rimette (#281). Un passo che il dispositivo chiaramente respinto prima che qualcosa fosse scritto è un fallimento ordinario; una risposta perduta conta come eventualmente applicato.</p>
+<p>Anche la console non manterrà un cambiamento una volta che il revert è entro 20 secondi dal licenziamento, o oltre: cancellarlo poi correrebbe il revert. Lascia correre il ritorno e lo dice. Per annullare un revert esso disabilita il programmatore, lo legge di nuovo disabilitato, e solo allora lo rimuove, in modo che una risposta persa non può essere scambiata per una deviazione che ha già iniziato.</p>
+<h3 id="guard-history">Storia della guardia<a class="headerlink" href="#guard-history" title="Permanent link">&para;</a></h3>
+<p>Ogni cambiamento protetto viene registrato per dispositivo:</p>
+<table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>committed</code></td>
+<td>Cambio applicato, dispositivo confermato raggiungibile, guardia disarmata e provata scomparsa</td>
+</tr>
+<tr>
+<td><code>reverted</code></td>
+<td>Contatto perso; il dispositivo è stato lasciato per ripristinare se stesso</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Cambiamento respinto dal dispositivo; niente applicato, guardia disarmata</td>
+</tr>
+<tr>
+<td><code>uncertain</code></td>
+<td>Cambiare applicato e il dispositivo è raggiungibile, ma il programmatore di deviazione non poteva essere confermato rimosso, o era già andato, in modo che il rivert potrebbe già essere eseguito. Il dispositivo può ripristinare (o aver ripristinato) la sua configurazione precedente; l'interfaccia utente dà il tempo e dice quale.</td>
+</tr>
+</tbody>
+</table>
+<p>Il disarmo è contato solo una volta che la console ha riletto i programmatori del dispositivo e ha visto il ritorsione andato. Una lettura fallita è un fallimento, non una lista vuota: prima di 0.24.36 una lettura timed-out potrebbe registrare <code>committed</code> mentre il revert rimase armato e successivamente annullare il cambiamento. Mentre una deviazione può ancora sparare, il dispositivo rimane bloccato contro altre modifiche protette.</p>
+<h3 id="settings">Impostazioni<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
+<p><strong>Impostazioni → General → Cambia Guardia</strong> ha tutti e tre (solo admins; prima di 0.48.0 possono essere impostati solo attraverso l'API).</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>change_guard_enabled</code></td>
+<td><code>true</code></td>
+<td>Interruttore Master. Quando spento, le modifiche di routine sorvegliate si applicano senza rete di sicurezza, e le modifiche che hanno bisogno di protezione (vedi sotto) sono rifiutate.</td>
+</tr>
+<tr>
+<td><code>change_guard_mode</code></td>
+<td><code>binary</code></td>
+<td>Vedi di seguito.</td>
+</tr>
+<tr>
+<td><code>change_guard_timeout_sec</code></td>
+<td><code>120</code></td>
+<td>Quanto tempo il dispositivo aspetta prima di salvarsi.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scegliere una modalità:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Modalità</th>
+<th>Che cosa fa il revert</th>
+<th>Riavviati?</th>
+<th>Le esigenze di accesso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>binary</code> (default)</td>
+<td>Ripristina una <code>/system backup</code> presa poco prima della modifica: l'intera configurazione, esattamente</td>
+<td><strong>Sì.</strong></td>
+<td>il permesso <code>policy</code> (il gruppo <code>full</code> ha esso)</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td>Rimette solo i menu che il cambiamento potrebbe toccare, esattamente</td>
+<td>No.</td>
+<td>il gruppo <code>write</code> è sufficiente</td>
+</tr>
+</tbody>
+</table>
+<p><code>binary</code> rimette tutto, qualunque sia il cambiamento fatto, al costo di un riavvio quando si accende.</p>
+<p><code>script</code> evita il riavvio (#258). Prima della modifica legge i menu che tipo di cambiamento può toccare e scrive un ripristino per esattamente quelli, tenuti sul dispositivo come <code>/system script</code> voci che il programmatore di ritorsione funziona:</p>
+<ul>
+<li>righe il cambiamento modificato sono impostati di nuovo ai loro vecchi valori, righe che ha cancellato vengono aggiunti indietro, e le righe che ha creato vengono rimosse (in abbinamento agli id interni di RouterOS, che sopravvivono alle modifiche);</li>
+<li>filtro firewall e NAT sono ricostruiti nel loro vecchio ordine, e solo se ogni regola potrebbe essere aggiunta indietro;</li>
+<li>il programmatore si rimuove prima, quindi una volta viene eseguito un revert.</li>
+</ul>
+<p>Copre le modifiche di bridge e di porta (VLAN, PVID, porte in movimento tra bridge, VLAN, obbligazioni), impostazioni della porta, indirizzi IP, rotte statiche, servizi, filtro firewall, NAT e elenchi di indirizzi. Qualsiasi altra modifica (comandi di rigonfiamento, firmware, protocolli di routing, WireGuard, wireless, hotspot) è protetta con un punto di ripristino binario invece, anche in modalità script, e il record di guardia lo dice. I dispositivi RouterOS 6 utilizzano sempre binari.</p>
+<p>Prima che la modalità di script 0.48.0 abbia salvato una <code>/export</code> completa e l'ha importata in revert. <code>/import</code> si ferma al suo primo errore, e un'esportazione completa inizia aggiungendo oggetti che già esistono, in modo che il ritorsione si sia fermata sulle sue prime linee e non abbia ripristinato nulla. Se avessi impostato <code>change_guard_mode</code> a <code>script</code>, le modifiche non erano protette fino a questa versione.</p>
+<p><strong>Scegliere un timeout:</strong> deve superare il tempo necessario alla console per verificare la raggiungibilità — circa 40 secondi attraverso quattro tentativi di connessione — con margine per un dispositivo lento. Troppo corto e un dispositivo sano ritorna un buon cambiamento; troppo lungo e un'estrazione dura più a lungo di quello che deve.</p>
+<h2 id="lockout-prediction">Previsione della perdita di accesso<a class="headerlink" href="#lockout-prediction" title="Permanent link">&para;</a></h2>
+<p>Invece di bloccare le operazioni che qualcuno una volta deciso erano pericolosi, la piattaforma legge lo stato del dispositivo dal vivo, risolve come la console effettivamente raggiunge il dispositivo, simula il cambiamento proposto contro quel modello, e segnala qualsiasi invariante che capovolge da soddisfatto per violato.</p>
+<p>Due dettagli rendono il risultato preciso piuttosto che semplicemente prudente:</p>
+<ul>
+<li>La <strong>indirizzo della console</strong>, come lo vede il dispositivo, è letta dal monitoraggio della connessione del dispositivo, piuttosto che essere trattata come inconoscibile dietro NAT. Quando altri host (uno strumento di monitoraggio, WinBox) sono collegati alla porta API, la console sceglie la propria sessione dalla sua porta sorgente; se non può, lo dice e funziona dal gateway predefinito invece di indovinare.</li>
+<li>Solo ciò che è necessario è letto dal dispositivo: le connessioni alla sua porta API, e le rotte il cui prefisso copre l'indirizzo della console (il dispositivo sceglie il più lungo di quelli, e includono sempre la rotta predefinita). Un router che trasporta una tavola BGP completa utilizzata per ogni percorso e ogni connessione tracciata, che potrebbe richiedere minuti; lo stesso vale per il controllo del tunnel della pagina WireGuard (#313).</li>
+<li>La <strong>ingressi porta</strong> è presa dal tavolo di inoltro del bridge, quindi è la porta che il traffico arriva effettivamente, non un'ipotesi da topologia.</li>
+</ul>
+<p>Cosa segue il modello:</p>
+<ul>
+<li>l'indirizzo, l'interfaccia che lo tiene, e la porta madre di un'interfaccia VLAN, quindi disabilitando <code>ether1</code> sotto <code>vlan10</code> è catturato;</li>
+<li>il bridge e la sua tavola VLAN, tra cui un'interfaccia VLAN raggiunta attraverso una porta di accesso la cui PVID è quella VLAN (tagged alla CPU, non montata sul filo);</li>
+<li>un legame che tiene l'indirizzo, sotto la sua interfaccia VLAN, o come la porta di ingresso;</li>
+<li>la porta che tiene l'indirizzo, o la porta madre della sua interfaccia VLAN, essendo spostata in un bridge, dove avrebbe smesso di ricevere la gestione (#281);</li>
+<li>il percorso di ritorno a un manager off-subnet: quello che il dispositivo avrebbe effettivamente scelto (prefisso più lungo, quindi la distanza) nella tabella di routing (VRF) la sessione di gestione utilizza (il API servizio <code>vrf</code>X, o VRF la sua interfaccia è in, altrimenti <code>main</code>), quindi un percorso predefinito altrove non conta, e un percorso buco nero non conta come nessun ritorno. Il router è richiesto per le rotte che coprono l'indirizzo della console in ogni tabella; la tabella viene scelta in seguito. Un percorso in qualsiasi altra tabella non è trattato come incidere sulla gestione, e se la tabella non può essere confermata (ad esempio <code>/ip/vrf</code> è illeggibile) i rapporti di controllo incerti;</li>
+<li>il servizio API e la catena firewall di input.</li>
+</ul>
+<p>Una lettura fallita durante il controllo non viene mai presa come "niente lì": il controllo non riesce, e il cambiamento quindi richiede auto-ritorno. Le modifiche VLAN sono simulate con lo stesso codice di pianificazione che il dispositivo usa, in modo che la previsione e la scrittura non possano essere in disaccordo su quali file cambiano. (Prima di 0.24.49 una porta elencata sia come taggata che non montata per una VLAN è stata simulata sia come; la scrittura lascia intasata).</p>
+<p>L'avvertimento che ne risulta nomina il meccanismo:</p>
+<blockquote>
+<p><strong>Questa modifica è prevista per ridurre l'accesso alla gestione a LAB-NW-100G.</strong>
+La gestione arriva senza precedenti <code>sfp28-1</code> ( PVID 1) — il gateway MAC è imparato lì —
+ma VLAN 1 non ha bridge VLAN elenco <code>bridge1</code> come membro non registrato.</p>
+</blockquote>
+<h3 id="firewall-rules">Regole di Firewall<a class="headerlink" href="#firewall-rules" title="Permanent link">&para;</a></h3>
+<p>La catena di input viene valutata come RouterOS lo fa, vince la prima partita, per la connessione che la console apre realmente: una nuova connessione TCP dal suo indirizzo alla porta API, arrivando sull'interfaccia che tiene l'indirizzo di gestione. Sono seguite liste di indirizzi, elenchi di interfacce e salti in catene personalizzate. Tutto ciò che il controllo non può valutare (tcp-flags, limiti di tasso, segni, tempo) conta come "forse", e una regola che forse corrisponde rende la risposta "non può dire" piuttosto che una supposizione.</p>
+<p>Quindi, abilitare una regola di goccia messa in scena con il gioco, spostando una goccia sopra la regola che accetta la console, eliminando che accetta la regola, o rimuovendo o disabilitando l'ingresso della console in una lista di indirizzi accettati viene catturato prima che venga applicato. La configurazione predefinita di RouterOS è compresa correttamente: consente al traffico LAN di raggiungere la fine della catena, quindi appending a drop-all a esso è previsto come un lockout.</p>
+<p>Viene controllata solo la tabella del filtro IPv4. Le regole nella tabella grezzo non sono, e un gestore che collega IPv6 non è affatto interessato dal filtro IPv4. I cambiamenti del firewall IPv6 (#312) non sono prevedibili: quando la console si connette al dispositivo tramite l'indirizzo IPv4 non può toccare la sua connessione, e vengono eseguiti con il ripristino automatico come al solito. Quando si collega con l'indirizzo IPv6 o con il nome host, è necessario per loro il ripristino automatico. Se il dispositivo ha il monitoraggio della connessione disattivato (RouterOS lo attiva solo una volta che esistono regole firewall), l'indirizzo della console non è noto, quindi le regole per un numero di indirizzi di origine come "non può
+"dillo".</p>
+<h3 id="overriding-a-verdict">Superare un verdetto<a class="headerlink" href="#overriding-a-verdict" title="Permanent link">&para;</a></h3>
+<p>Decisamente imbarazzante. La API richiede <code>confirm_lockout: true</code> nel corpo di richiesta, e l'interfaccia utente richiede di digitare il nome del dispositivo. Il cambiamento poi funziona sotto Change Guard indipendentemente, quindi un override è una decisione di <em>affidarsi a</em> auto-ritorno - per non bypassare la protezione.</p>
+<h3 id="when-protection-is-required">Quando la protezione è richiesta<a class="headerlink" href="#when-protection-is-required" title="Permanent link">&para;</a></h3>
+<p>Auto-revert è obbligatorio, non è il miglior sforzo, per un cambiamento che:</p>
+<ul>
+<li>ha confermato oltre un avvertimento di blocco,</li>
+<li>la previsione è stata contrassegnata come un avvertimento, o</li>
+<li>non poteva essere analizzato (lo stato del dispositivo non poteva essere letto), o</li>
+<li>dipende da qualcosa che il controllo non poteva valutare, tra cui un controllo che non è riuscito a eseguire, o un cambio di porta su un bridge in cui la gestione portuale arriva non è noto.</li>
+</ul>
+<p>Un backup di ripristino, e spostando le porte in un bridge dopo aver confermato che un indirizzo su di loro smetterà di funzionare, sempre ne ha bisogno. Un ripristino funziona ancora quando Change Guard è spento in Impostazioni, e dice che è corsa senza auto-ritorno.</p>
+<p>Una lettura fallita di qualsiasi parte dello stato del dispositivo conta come "non può essere analizzata". Prima di 0.24.44 una lettura fallita è stata trattata come un tavolo vuoto, che potrebbe produrre un sicuro "sicuro".</p>
+<p>Se il dispositivo non può braccio ripristino automatico per uno di questi (l'utente API non può salvare un backup o aggiungere un programmatore, il flash è pieno, o Change Guard è spento), il cambiamento è <strong>rifiutato prima che tutto venga applicato</strong>, con HTTP 422 e <code>code: "guard_required"</code>X. Fino a 0.24.36 corse non protetto e lo disse solo dopo. Comandi in blocco con Change Guard spuntati seguono la stessa regola: un dispositivo che non può braccio è contrassegnato fallito, che conta verso l'arresto-su-fallimento.</p>
+<p>La finestra di dialogo di blocco controlla questo prima di confermare, in modo da non promette mai protezione il dispositivo non può dare:</p>
+<div class="highlight"><pre><span></span><code>POST /api/devices/:id/change-guard/check   -&gt;  { "ready": true, "mode": "binary", "reason": null }
+</code></pre></div>
+<p>Il controllo fa quello che fa una vera guardia, con nomi di getta: salva un punto di ripristino e aggiunge un scheduler, quindi rimuove entrambi.</p>
+<p>Una violazione preesistente è riportata separatamente da uno che il vostro cambiamento causerebbe. Questa distinzione conta: se un invariante è già rotto, quel controllo non può rilevare una nuova rottura, e il verdetto lo dice piuttosto che implicare un risultato pulito. Un avvertimento preesistente che il vostro cambiamento avrebbe fatto i conti critici come causato dal cambiamento.</p>
+<h3 id="capability-probe">Sonda di capacità<a class="headerlink" href="#capability-probe" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>POST /api/devices/:id/change-guard/probe
+</code></pre></div>
+<p>Segnala quali meccanismi di sicurezza un dispositivo realmente supporta, testato sul dispositivo piuttosto che assunto. Non distruttivo — crea e rimuove un programmatore innocuo e non lascia nulla indietro.</p>
+<p>Stabilisce anche se <code>/system history</code> può ripristinare un cambiamento senza un riavvio. Misurata su RouterOS 7.23 sul binario API:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/system/history/print</code></td>
+<td>opere</td>
+</tr>
+<tr>
+<td><code>/system/history/undo</code></td>
+<td>nessun comando</td>
+</tr>
+<tr>
+<td><code>/undo numbers=&lt;id&gt;</code></td>
+<td>parametro sconosciuto</td>
+</tr>
+<tr>
+<td><code>/undo</code></td>
+<td>lavori — ritorna l'azione più recente, nessun riavvio</td>
+</tr>
+</tbody>
+</table>
+<p>Undo è quindi reale, ma <strong>untargeted</strong>, e non può sostituire il ripristino automatico: un interruttore di uomo morto deve sparare una volta che la console ha già perso il contatto, e l'emissione di un disordine richiede il contatto che è stato appena perso. Il ripristino binario rimane il default.</p>
+<h2 id="reviewing-a-change-before-applying-it">Verificare una modifica prima di applicarla<a class="headerlink" href="#reviewing-a-change-before-applying-it" title="Permanent link">&para;</a></h2>
+<p>La maggior parte delle forme di modifica hanno un pulsante <strong>Cambiamenti di recensione</strong> accanto a Save (#255). È opzionale: Salva funziona esattamente come prima, e la recensione appare solo quando lo chiedi.</p>
+<p>Le modifiche della recensione eseguono il modulo attraverso lo stesso codice di Save, contro il dispositivo live, ma nulla viene inviato: ogni scrittura viene registrata invece, e nulla viene salvato nel gestore. Una finestra mostra quindi:</p>
+<ul>
+<li><strong>Variazioni</strong>: ogni elemento che sarebbe stato aggiunto, cambiato o rimosso. Una modifica elenca ogni impostazione con il suo valore attuale e quello nuovo. Una rimozione mostra che l'elemento viene rimosso. Le impostazioni del dispositivo sono già elencate come "Set pronto" piuttosto che come modifiche.</li>
+<li><strong>Comandi</strong>: lo stesso scrive dei comandi dei terminali RouterOS, con un pulsante Copia. Gli articoli sono selezionati per nome, o per il loro interno id dove il menu non ha nomi, mai per commento.</li>
+<li><strong>La previsione di Change Guard</strong>: un avviso o un blocco previsto appare in cima, lo stesso verdetto che Save vi darà, senza che il cambiamento venga rifiutato.</li>
+</ul>
+<p>Passphrases, chiavi e password sono mostrati come <em>(nascosto)</em>, sia come valori che nei comandi. Il pulsante di applicazione della finestra, etichettato come il modulo (<strong>Aggiungi VLAN</strong>, <strong>Salva la regola</strong>), si applica attraverso il normale Salva, con Change Guard come al solito. Chiudilo per tornare al modulo.</p>
+<p>La recensione è disponibile su:
+- <strong>VLAN:</strong> aggiungere e modificare.
+- <strong>Porte:</strong> l'editor di porta (configurazioni di collegamento e ruolo VLAN).
+- <strong>Indirizzi e percorsi IP:</strong> aggiungendo e modificando un indirizzo in posizione. Una rete o un indirizzo di trasmissione ( 192.168.33.0 /24, 192.168.33.255 /24) è rifiutato, con un indirizzo host suggerito. Così è un percorso la cui destinazione non è un indirizzo IPv4 o prefisso (10.100.32.256/24), o il cui gateway legge come indirizzo, ma non è uno.
+- Regole di routing <strong>Routing:</strong>, istanze e aree OSPF, connessioni BGP, filtri di route, tabelle di routing.
+- Filtro <strong>Firewall:</strong> e regole NAT, e liste di indirizzi.
+- <strong>Le code di larghezza di banda.</strong>
+- server <strong>DHCP:</strong>, pool e locazioni statiche.
+- Impostazioni <strong>DNS:</strong> e record statici.
+- <strong>NTP e WireGuard:</strong>   NTP impostazioni, e WireGuard interfacce e coetanei.
+- Impostazioni di interfaccia <strong>Senza fili:</strong> su un AP.</p>
+<p>I comandi e i modelli Bulk mostrano già i loro comandi prima di eseguire, e così fare Config Health correzioni.</p>
+<p>Un'anteprima è registrata nel registro di audit come <code>PREVIEW</code> seguito dalla richiesta, quindi non si sbaglia per un cambiamento.</p>
+<h2 id="config-health">Integrità della configurazione<a class="headerlink" href="#config-health" title="Permanent link">&para;</a></h2>
+<p>Un audit programmato, di sola lettura per le configurazioni RouterOS accetta senza reclamo e poi tranquillamente non riesce a onorare. Ogni ricerca spiega cosa fa alla rete, come risolverlo, quanto tempo è stato presente e collega la relativa documentazione MikroTik.</p>
+<p>I risultati appaiono nella parte superiore della scheda <strong>Configurazione</strong> del dispositivo e nella <em>Cose da gestire</em>X del cruscotto.</p>
+<h3 id="one-click-fixes">Correzioni di un clic<a class="headerlink" href="#one-click-fixes" title="Permanent link">&para;</a></h3>
+<p>I risultati con una correzione nettamente corretta hanno un pulsante <strong>Risolvilo.</strong> (#239). Mostra prima il cambiamento esatto, poi lo gestisce sotto Change Guard, e l'audit corre di nuovo in seguito in modo che il risultato chiarisca:</p>
+<table>
+<thead>
+<tr>
+<th>Trovare</th>
+<th>Risolto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spanning albero su un bridge</td>
+<td><code>/interface/bridge set &lt;bridge&gt; protocol-mode=rstp</code></td>
+</tr>
+<tr>
+<td>Bridge corsa classico STP</td>
+<td><code>/interface/bridge set &lt;bridge&gt; protocol-mode=rstp</code></td>
+</tr>
+<tr>
+<td>interfaccia VLAN il cui VLAN il bridge non è contrassegnato in</td>
+<td>Aggiunge il bridge alle porte contrassegnate di VLAN, creando l'ingresso se non c'è. Una VLAN che fa parte di un ingresso multi-VLAN è lasciato per voi per cambiare sul dispositivo</td>
+</tr>
+<tr>
+<td>Porta di accesso ancora in altri VLAN</td>
+<td>Salva la porta come accesso di nuovo, come fa l'editor portuale: rimane intasato nel suo PVID E'... VLAN e lascia l'uno all'altro. VLAN in una riga di gamma che copre anche PVID è lasciato, e il risultato dice quale</td>
+</tr>
+</tbody>
+</table>
+<p>Gli altri non hanno pulsante, e dire perché: la maggior parte hanno più di una soluzione ragionevole (movi l'indirizzo o porta fuori dal bridge? abbassare la MTU o alzare la L2 MTU?), e dispositivo-mode può essere cambiato solo al dispositivo. Il loro consiglio è invariato.</p>
+<h3 id="what-it-checks">Che cosa controlla?<a class="headerlink" href="#what-it-checks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Trovare</th>
+<th>Conseguenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indirizzo IP su una porta di schiava del bridge</td>
+<td>L'indirizzo è servito dal bridge, o non affatto</td>
+</tr>
+<tr>
+<td>interfaccia VLAN su una porta slave bridge</td>
+<td>L'interfaccia non riceve nulla; la gestione può essere irraggiungibile</td>
+</tr>
+<tr>
+<td>interfaccia VLAN aggiunta come una porta del bridge, a meno che non sia una porta del bordo</td>
+<td>BPDUs uscire taggato, che 802.1w non consente</td>
+</tr>
+<tr>
+<td>schiavo di Bond che è anche una porta di bridge</td>
+<td>percorso di inoltro non definito; il legame perde silenziosamente i membri</td>
+</tr>
+<tr>
+<td>interfaccia VLAN il cui VLAN il bridge non è contrassegnato in</td>
+<td>L'interfaccia è su e non porta nulla</td>
+</tr>
+<tr>
+<td>Gestione sopravvissuta solo a una entrata dinamica VLAN</td>
+<td>Funziona oggi; scompare il momento in cui una porta ammette solo cornici taggati</td>
+</tr>
+<tr>
+<td>Porta in no VLAN su un bridge filtrante</td>
+<td>Collegamenti in alto, poi ogni cornice è calata</td>
+</tr>
+<tr>
+<td>Ingresso bridge multi-VLAN con porte non montate</td>
+<td>Ambiguo; RouterOS avverte e lo applica comunque</td>
+</tr>
+<tr>
+<td>PVID accanto a <code>frame-type=admit-only-vlan-tagged</code></td>
+<td>La PVID è memorizzata ma non applicata</td>
+</tr>
+<tr>
+<td>Porta di accesso (impegna solo cornici non montate) ancora elencata in altri VLAN</td>
+<td>L'interruttore continua a inviarne la VLAN e a cadere ciò che torna contrassegnato. Un set per accedere prima che 1.0.4 fosse lasciato come questo</td>
+</tr>
+<tr>
+<td>Diversi bridge in competizione per l'offload hardware su un dispositivo con un chip di commutazione (non su un CHR o x86, che non hanno, #673)</td>
+<td>Una silenziosa ricade indietro a CPU in avanti</td>
+</tr>
+<tr>
+<td>Routing tra VLAN sulla CPU di un chip di commutazione che può farlo in hardware</td>
+<td>Inter... VLAN il traffico scorre a una frazione della velocità dei porti; vedi <a href="../devices/#routing-between-vlans-in-hardware">Routing tra VLAN in hardware</a></td>
+</tr>
+<tr>
+<td>MTU sopra L2MTU</td>
+<td>Grandi cornici cadute senza errore</td>
+</tr>
+<tr>
+<td>Duplicare l'indirizzo su due interfacce nello stesso VRF</td>
+<td>Solo uno può rispondere; che non è indicato dalla configurazione. <code>/32</code> gli indirizzi, compresi gli indirizzi senza prefisso, sono esclusi solo quando la rete riportata differisce dall'indirizzo. VRF appartenenza segue ordinato VRF ingressi (RouterOS 7 <code>/ip/vrf</code> o RouterOS 6 <code>/ip/route/vrf</code> ) e liste di interfaccia; interfacce senza espliciti VRF sono controllati insieme in <code>main</code>. Se l'adesione non può essere determinata, l'audit lo segnala come non confermato invece.</td>
+</tr>
+<tr>
+<td>Firewall differisce dalla sua <a href="../devices/#zones">zone</a></td>
+<td>Una regola è stata aggiunta, modificata o rimossa al di fuori MTM, quindi la tabella non fa più ciò che dice la matrice</td>
+</tr>
+<tr>
+<td>La porta in entrata respingerebbe la gestione dei frame arriva in</td>
+<td><code>admit-only-vlan-tagged</code> su una porta che trasporta una gestione non registrata lo scende all'ingresso, mentre ogni riga VLAN elenca ancora la porta</td>
+</tr>
+<tr>
+<td>Spanning tree off su un bridge con diversi porti attivi</td>
+<td>Niente ferma un loop; il secondo cavo che qualcuno collega diventa una tempesta di trasmissione</td>
+</tr>
+<tr>
+<td>Bridge running classic STP piuttosto che RSTP</td>
+<td>La convergenza richiede decine di secondi in cui RSTP prende sotto uno</td>
+</tr>
+<tr>
+<td>Spegnimento albero con interruttori su due o più porte (criticale)</td>
+<td>Un cavo randagio tra questi interruttori è un loop niente qui si romperà</td>
+</tr>
+<tr>
+<td>Radice di spanning-tree scelta dal più basso MAC (priorità di default su ogni bridge)</td>
+<td>Aggiungere o sostituire un interruttore e la radice può muoversi ad esso; l'albero si riconverga intorno a una scatola nessuno ha scelto</td>
+</tr>
+<tr>
+<td>Un punto di accesso è la radice dell'albero di spanning su altri switch</td>
+<td>Il suo reboot o il collegamento lembo riconverte l'intero albero</td>
+</tr>
+<tr>
+<td>Il dispositivo-mode blocca il programmatore</td>
+<td>Change Guard non può armare il suo automatico disfare, in modo che i cambiamenti che potrebbero tagliare la gestione sono rifiutati</td>
+</tr>
+<tr>
+<td>Blocchi di movimento dispositivo bandwidth-test, sniffer, hotspot o fetch</td>
+<td>Il test di larghezza di banda, la cattura dei pacchetti, la procedura guidata guest WiFi o l'adozione attraverso questo dispositivo non sono consentiti con "non consentite da dispositivo-mode"</td>
+</tr>
+<tr>
+<td>RouterOS ha contrassegnato il dispositivo</td>
+<td>RouterOS ha trovato la configurazione che considera sospetto; dispositivo-mode non può cambiare fino a quando non è sgomberato</td>
+</tr>
+</tbody>
+</table>
+<p>Cambiando <a href="https://help.mikrotik.com/docs/spaces/ROS/pages/93749258/Device-mode">dispositivo-mode</a> ha bisogno di qualcuno al dispositivo: RouterOS chiede una pressione del pulsante o un ciclo di alimentazione per confermare.</p>
+<h3 id="settings_1">Impostazioni<a class="headerlink" href="#settings_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_health_enabled</code></td>
+<td><code>true</code></td>
+<td>Esegue l'audit in piedi</td>
+</tr>
+<tr>
+<td><code>config_health_interval_min</code></td>
+<td><code>60</code></td>
+<td>Cadence per dispositivo — una sola snapshot di sola lettura rispetto alla API</td>
+</tr>
+</tbody>
+</table>
+<p>Entrambi sono sotto <strong>Impostazioni → General → Configurazione Salute</strong>. Prima di 0.24.37 il programmatore non li ha mai letti, quindi l'audit ha sempre funzionato orariamente qualsiasi cosa abbiano detto.</p>
+<h3 id="a-note-on-false-positives">Una nota sui falsi positivi<a class="headerlink" href="#a-note-on-false-positives" title="Permanent link">&para;</a></h3>
+<p>Le regole sono calibrate contro hardware reale piuttosto che documentazione da sola. Ad esempio, RouterOS 7 trasferisce un indirizzo configurato su una porta slave del bridge sul bridge stesso (<code>actual-interface</code>), in modo che la configurazione delle scorte funzioni - e viene segnalato come informativo piuttosto che critico. Allo stesso modo, una porta che appartiene a no VLAN è riportata solo quando è in realtà attiva, perché una porta non montata che trasporta nessuna configurazione non è un difetto.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2369 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../antenna-aligner/">
+      
+      
+        <link rel="next" href="../user-manager/">
+      
+      
+        
+          <link rel="alternate" href="../../network-services/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Servizi di rete - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#network-services" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Servizi di rete
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../network-services/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dhcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DHCP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wireguard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WireGuard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WireGuard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-config-and-qr-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurazione client e codice QR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tunnels-and-ppp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tunnel e PPP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tunnel e PPP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ppp-users-and-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPP utenti e sessioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mlag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MLAG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netinstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Netinstall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Netinstall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voci
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installazione di un dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging-syslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrazione (syslog)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NetFlow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discovery-and-snmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery e SNMP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discovery e SNMP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applying-snmp-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applicazione delle impostazioni SNMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snmp-contact-and-location-per-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SNMP contatto e posizione per dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dhcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DHCP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ntp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wireguard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WireGuard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WireGuard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-config-and-qr-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurazione client e codice QR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tunnels-and-ppp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tunnel e PPP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tunnel e PPP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ppp-users-and-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPP utenti e sessioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mlag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MLAG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netinstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Netinstall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Netinstall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voci
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installazione di un dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging-syslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrazione (syslog)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#netflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NetFlow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discovery-and-snmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery e SNMP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discovery e SNMP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applying-snmp-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applicazione delle impostazioni SNMP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snmp-contact-and-location-per-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SNMP contatto e posizione per dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="network-services">Servizi di rete<a class="headerlink" href="#network-services" title="Permanent link">&para;</a></h1>
+<p>DHCP, DNS, NTP, WireGuard, routing, tunnels e PPP, MLAG, logging, NetFlow e scoperta, vista attraverso la rete piuttosto che un dispositivo alla volta. <strong>Servizi di rete → Panoramica</strong> è una tabella di cui i dispositivi funzionano cosa: ricerca, ordina da qualsiasi servizio, e fare clic su una riga per aprire il dispositivo.</p>
+<p>La panoramica e la vista dei dispositivi NetFlow mostrano che cosa è stata letta da ogni dispositivo e quando, rinfrescando qualcosa di più vecchio di dieci minuti in background; <strong>Rifiuti</strong> legge di nuovo ogni dispositivo. Su una grande rete la pagina si riempie in pochi secondi piuttosto che contattare ogni dispositivo in una sola volta (vedere <a href="../scaling/#pages-that-show-something-from-every-device">Scalatura</a>).</p>
+<p>DHCP, DNS e NTP mostrano un dispositivo alla volta, scelto nella parte superiore della pagina. Quando il sito o il gruppo selezionato ha un solo dispositivo, è scelto per voi (da <a href="https://github.com/ronchan44">@ronchan44</a> E'... #464 ), e così è il router per <strong>PPP Utenti e sessioni</strong> quando ce n'e' solo uno.</p>
+<p>La maggior parte di esso scrive al dispositivo (Routing, Tunnels &amp; PPP e MLAG solo leggere). Le modifiche passano attraverso <a href="../change-guard/">Cambia la guardia</a> dove potrebbero influenzare la raggiungibilità.</p>
+<h2 id="dhcp">DHCP<a class="headerlink" href="#dhcp" title="Permanent link">&para;</a></h2>
+<p>Server, pool di indirizzi e locazioni, per dispositivo. Una lista di locazione mostra il primo 100; <strong>Mostra tutto</strong> elenca il resto.</p>
+<ul>
+<li><strong>Lease statiche IPv4</strong> elenca le prenotazioni di un dispositivo: aggiungene una con <strong>Statistiche</strong>, rimuoverne una con il pulsante di cancellazione. Gli affitti dinamici sono sulla pagina <a href="../clients/">Client</a>, che conosce molto di più su ogni cliente.</li>
+<li><strong>Piscine</strong> e <strong>server</strong> possono essere creati, modificati e rimossi. Quando un altro dispositivo gestito nello stesso sito già esegue un server DHCP, la pagina avverte prima di aggiungerne uno, poiché due su una rete escono gli indirizzi di clashing. I dispositivi in altri siti non sono contati. Prima di 1.1.32 e 1.2.0-beta.69 erano, quindi una configurazione multi-sito ha sempre mostrato l'avvertimento.</li>
+<li>Una statica <strong>Rilegatura IPv6</strong> è abbinata alla DUID del cliente, non al suo indirizzo MAC, e assegna un prefisso. Prima di 0.24.51 il modulo ha chiesto un indirizzo MAC, che RouterOS ha rifiutato.</li>
+</ul>
+<p>Un server DHCP legato a un'interfaccia che cambia in seguito VLAN è un modo comune per distribuire gli indirizzi sul segmento sbagliato; l'elenco delle locazioni è il modo più veloce per notare.</p>
+<p><strong>DHCP Uso della pool</strong>, in cima alla pagina (e su Wireless → Panoramica), mostra quanto sia pieno ogni pool di indirizzi IPv4 attraverso la rete, letto su ogni sondaggio lento (#156): giallo dall'80%, rosso dal 95%. Una pool che si esaurisce è un fallimento tranquillo, dal momento che i client si connettono ma non ottenere indirizzo, quindi una pool quasi completa è anche elencato sul cruscotto. Pulire la gamma o accorciare il tempo di locazione.</p>
+<h2 id="dns">DNS<a class="headerlink" href="#dns" title="Permanent link">&para;</a></h2>
+<p>La configurazione del risolutore su ogni dispositivo, più le voci statiche.</p>
+<ul>
+<li>Le voci <strong>Statico DNS</strong> sono gestite per dispositivo, comprese le voci regexp. Le tipologie di record sono proprie di RouterOS: A, AAAA, CNAME, MX (con preferenza), NS, TXT, SRV (con porta, priorità e peso) e FWD (per poi quel nome ad un altro server DNS). RouterOS non ha un record statico PTR. Prima di prima 0.24.51 MX, NS e SRV Gli obiettivi sono entrati nel campo sbagliato e il record non è stato creato.</li>
+<li><strong>cache flush</strong> cancella la cache del risolutore su un dispositivo, che vale la pena di fare dopo aver cambiato un server a monte o una voce statica.</li>
+<li><strong>Server a monte DNS</strong> sono modificati una voce alla volta (#207): digitare un indirizzo e premere Invio o incollare un elenco; × rimuove uno. Sono accettati solo gli indirizzi IP. I server DNS di un dispositivo, sotto la sua scheda <strong>Configurazione</strong>, funzionano allo stesso modo.</li>
+<li><strong>DNS su HTTPS (DoH)</strong> (#468, 1.1): dare al router un server DoH URL, come <code>https://cloudflare-dns.com/dns-query</code> o <code>https://dns.google/dns-query</code>X, e invia le sue ricerche là sopra HTTPS invece che ai server a monte. Lascialo vuoto per la semplice DNS. Il router deve ancora cercare il proprio nome del server DoH, quindi mantenere un server a monte (o un record A statico per quel nome); la pagina avverte quando non c'è nè. <strong>Verificare il certificato del server</strong> è raccomandato: il recente RouterOS lo controlla contro le sue radici attendibili integrate, e la pagina dice quando un router non ha nessuno, in qual caso la CA del server
+  il certificato deve essere importato prima o ogni ricerca fallisce.</li>
+</ul>
+<h2 id="ntp">NTP<a class="headerlink" href="#ntp" title="Permanent link">&para;</a></h2>
+<p>configurazione client e server. Preoccupa più attenzione di quanto di solito ottiene: un dispositivo con l'orologio sbagliato produce registri che non possono essere correlati, certificati che appaiono invalidi — vedi <a href="../alerting/#certificate-expiry">Avvisi</a> — e il lavoro programmato che spara al momento sbagliato.</p>
+<p><strong>Server NTP</strong> sono modificati una voce alla volta, come i server DNS; gli indirizzi e i nomi host (<code>pool.ntp.org</code>) sono entrambi accettati.</p>
+<p><a href="../devices/">Modelli di configurazione</a> può inviare gli stessi server NTP a molti dispositivi contemporaneamente.</p>
+<p>Su RouterOS 6 il server NTP viene fornito con il pacchetto ntp opzionale, quindi un dispositivo stock mostra solo il client. Il suo client assume fino a due indirizzi IP più qualsiasi numero di nomi, e la sua modalità segue dai server: unicast quando alcuni sono impostati, trasmessi quando nessuno sono. Prima di prima 0.24.51 Risparmio NTP le impostazioni su un tale dispositivo non sono riuscite con un errore 500.</p>
+<h2 id="wireguard">WireGuard<a class="headerlink" href="#wireguard" title="Permanent link">&para;</a></h2>
+<p>Interfacce e coetanei per dispositivo: creare, modificare, abilitare, disabilitare e rimuovere. Le chiavi pubbliche di Peer e gli indirizzi consentiti sono mostrati in modo che un tunnel possa essere controllato contro l'estremo senza lasciare la piattaforma.</p>
+<p>Ogni dispositivo nel sito che ha WireGuard ottiene la propria carta. Dispositivi senza di esso sono elencati sotto; <strong>Mostrare / aggiungere l'interfaccia</strong> apre una scheda per uno in modo da poter aggiungere un'interfaccia.</p>
+<p>Il mangime persistente di un coetaneo è in pochi secondi; lascialo vuoto per spegnere Keepalive.</p>
+<h3 id="client-config-and-qr-code">Configurazione client e codice QR<a class="headerlink" href="#client-config-and-qr-code" title="Permanent link">&para;</a></h3>
+<p><strong>Vista</strong> (l'occhio) su un peer mostra la <code>.conf</code>X del client e un codice QR per eseguire la scansione nell'app WireGuard, quando il router mantiene la chiave privata del client per quel peer. Pari realizzati con WinBox E'... WireGuard mago fare, e così i colleghi fatti qui con <strong>Generare una coppia di tasti client ora</strong> ( #444 ):</p>
+<ul>
+<li>La coppia chiave è fatta nel tuo browser. La chiave pubblica entra in pari, e la chiave privata viene salvata sul router con l'indirizzo del client, DNS e endpoint, come fa WinBox. Chiunque può leggere la configurazione del router può leggerla.</li>
+<li><strong>Host client endpoint</strong> è dove il client raggiunge questo router. Si inizia come l'indirizzo di gestione, che spesso non è l'indirizzo che il cliente dovrebbe utilizzare, quindi controllalo. La porta di ascolto del router viene aggiunta a meno che non ne dia uno.</li>
+<li><strong>Cliente consentito IPs</strong> è ciò che il cliente invia attraverso il tunnel. L'abbattimento dal tunnel completo ha bisogno di RouterOS 7.21 o più tardi.</li>
+<li>Accendendolo quando la modifica di un peer sostituisce la chiave del peer, quindi il client che utilizza il vecchio ha bisogno della nuova configurazione.</li>
+</ul>
+<p>Un peer la cui chiave privata non è sul router non ha alcuna configurazione da mostrare; View dice così. Gli operatori e gli amministratori vedono View; gli account di sola lettura non ricevono mai chiavi private.</p>
+<h2 id="routing">Routing<a class="headerlink" href="#routing" title="Permanent link">&para;</a></h2>
+<p><strong>Servizi di rete → Routing</strong> elenca tutti i coetanei BGP e OSPF vicini di tutta la rete, o il sito selezionato (#279): il dispositivo, l'indirizzo del peer, AS o router ID, se è in su, quanto tempo per, e quando è cambiato l'ultima volta. I coetanei sono elencati per primo. Sono letti con il sondaggio lento di ogni dispositivo, quindi un cambiamento si presenta all'interno di quell'intervallo. Configura BGP e OSPF sulla scheda <strong>Routing</strong> di un dispositivo e attiva l'avviso <strong>Pari di rout</strong> (<a href="../alerting/">Avvisi</a>) da indicare quando una sessione scende.</p>
+<ul>
+<li>
+<p><strong>BGP:</strong> una riga per connessione configurata (una <code>peer</code> su RouterOS 6). E 'in su quando la sua sessione è stabilita; una connessione con nessuna sessione è <em>Idle</em>, uno ancora cercando è <em>collegamento</em>, e uno disabilitato è <em>disabili</em>. L'aggiunta di una connessione BGP sulla scheda Routing di un dispositivo richiede il nome, l'indirizzo remoto, AS remoto, il ruolo e l'AS locale. Su RouterOS 7.20 e successivamente una connessione appartiene ad un'istanza BGP, che trasporta l'AS locale: l'istanza del dispositivo viene utilizzata (si sceglie quando ha più), e su un dispositivo con nessuno, si crea una <code>default</code> con l'AS locale che si immette. Su 7.0 a 7.19
+locale AS va sulla connessione stessa, e su RouterOS 6 un peer è aggiunto. Prima di 0.59.1 l'aggiunta di una connessione è fallita su 7.20 e successivamente con <em>mancante = instance =</em>.</p>
+</li>
+<li>
+<p><strong>OSPF:</strong> una fila per il prossimo. RouterOS dimentica un vicino una volta che smette di sentirlo, quindi la console mantiene l'ultima fila e la segna <em>giù</em>. Un vicino andato per una settimana è caduto dalla lista. <em>2-Way</em> conta come up: su un LAN, due router che non sono né DR né BDR ferma lì per design.</p>
+</li>
+</ul>
+<h2 id="tunnels-and-ppp">Tunnel e PPP<a class="headerlink" href="#tunnels-and-ppp" title="Permanent link">&para;</a></h2>
+<p><strong>Servizi di rete → Tunnels &amp; PPP</strong> elenca, attraverso la rete o il sito selezionato (#310), ogni peer IPsec, server PPPoE, client PPPoE, sessione PPP attiva e tunnel EoIP, GRE e IPIP. Mostra l'indirizzo locale e remoto di ciascuno, il suo stato, quanto tempo è stato su e quando è cambiato l'ultima volta. I problemi sono elencati per primo. Tutto è letto con il sondaggio lento di ogni dispositivo, in una richiesta in batch, quindi un cambiamento mostra entro tale intervallo; <strong>Rifiuti</strong> chiede un sondaggio fresco. Oltre a PPP (sotto), impostate questi sul dispositivo.</p>
+<table>
+<thead>
+<tr>
+<th>Tipologia</th>
+<th>Una riga per</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPsec</td>
+<td>peer configurato, tra cui quelli dinamici un tunnel EoIP o GRE con un segreto IPsec crea</td>
+<td>un peer che lo abbina è <em>stabilita</em>. Un peer passivo con nessuno collegato è <em>in attesa</em>, non giù</td>
+</tr>
+<tr>
+<td>Server PPPoE</td>
+<td>server (nome di servizio su un'interfaccia)</td>
+<td>ha sessioni; con nessuno è <em>in attesa</em></td>
+</tr>
+<tr>
+<td>PPP sessione</td>
+<td>sessione attiva in <code>/ppp active</code> (PPPoE, L2TP, SSTP, OpenVPN...)</td>
+<td>sempre: viene rimossa una sessione terminata</td>
+</tr>
+<tr>
+<td>client PPPoE</td>
+<td>interfaccia client</td>
+<td>è collegato</td>
+</tr>
+<tr>
+<td>EoIP, GRE, IPIP</td>
+<td>interfaccia del tunnel</td>
+<td>è in corsa</td>
+</tr>
+</tbody>
+</table>
+<p>Un peer attivo IPsec è abbinato al peer configurato il cui indirizzo è la partita più specifica, come fa RouterOS; un peer che prende molti client (<code>0.0.0.0/0</code>) mostra quanti sono collegati. RouterOS non dice quale server PPPoE è attiva una sessione, quindi con più di un server il conte li copre tutti. I segreti (il segreto IPsec su un tunnel EoIP o GRE) non vengono mai memorizzati o visualizzati e le password PPP non vengono lette affatto. Fino a 5.000 sessioni sono conservate per dispositivo, e la pagina mostra i primi 500 che corrispondono ai filtri.</p>
+<h3 id="ppp-users-and-sessions">PPP utenti e sessioni<a class="headerlink" href="#ppp-users-and-sessions" title="Permanent link">&para;</a></h3>
+<p><strong>PPP Utenti e sessioni</strong>, nella parte superiore della pagina, legge un router dal vivo: i suoi server PPPoE, che è collegato, e i suoi utenti PPP (<code>/ppp secret</code>). Scegliere il router o premere <strong>gestire</strong> su un server PPPoE o PPP fila di sessione. Gli operatori e gli amministratori possono:</p>
+<ul>
+<li><strong>Scollegamento</strong> a sessione. Il suo cliente di solito si compone direttamente indietro; spegnere l'utente prima per tenerlo fuori. Una sessione il cui indirizzo è un dispositivo gestito chiede di nuovo, dal momento che la fine taglia la console fuori da quel dispositivo fino a quando non si riconnette.</li>
+<li><strong>Spegnere o accendere un utente.</strong> Off lo interrompe l'accesso; una sessione che è già rimasta fino a quando non lo scollega. Ogni utente mostra se è collegato, il suo ultimo chiamante e quando è stato effettuato l'ultima registrazione.</li>
+<li><strong>Attiva o disattiva un server PPPoE.</strong> Off termina ogni sessione PPPoE sul router, quindi chiede prima.</li>
+</ul>
+<p>Le modifiche dell'utente e del server sono eseguite sotto <a href="../change-guard/">Cambia la guardia</a> e possono essere riesaminate prima; ogni azione è nel registro di audit. Le password non sono lette.</p>
+<h2 id="mlag">MLAG<a class="headerlink" href="#mlag" title="Permanent link">&para;</a></h2>
+<p><strong>Servizi di rete → MLAG</strong> mostra ogni coppia MLAG (#376), ed è nella barra laterale solo una volta che un dispositivo in vista ha un bridge con una porta peer MLAG. Per ogni coppia: sia stato, ruolo, priorità e impostazioni dei coetanei, il collegamento tra pari e quanti dei suoi membri sono in alto, e le obbligazioni MLAG affiancate da <code>mlag-id</code>, con il dispositivo a valle ogni partner LACP è. I due coetanei sono trovati dalla scoperta vicina sul collegamento tra pari, e il primario è mostrato sulla sinistra. È letto con il sondaggio lento, e solo su dispositivi con MLAG.</p>
+<p>Tra i due coetanei, la <strong>collegamento tra colleghi</strong> ha un blocco proprio, dal momento che è la prima cosa da controllare quando MLAG va storto:</p>
+<ul>
+<li><strong>Membri fianco a fianco:</strong> ogni porta fisica del collegamento peer su entrambi gli interruttori, su o giù (e "non attivo" quando il collegamento è up ma LACP non l'ha preso), con la velocità, il conteggio dei collegamenti di RouterOS e gli errori nelle ultime 24 ore. Le due estremità di ogni cavo sono accoppiate alla scoperta vicina, o per nome quando la scoperta non dice.</li>
+<li><strong>VLAN trasportato</strong>, con VLAN 1 chiamato fuori, dal momento che la sincronizzazione host ne ha bisogno, e qualsiasi VLAN che è su un legame MLAG, ma mancante dal collegamento peer.</li>
+<li><strong>LACP partner:</strong> partner di ogni lato dovrebbe essere l'altro pari. Un altro significa che il collegamento tra pari è collegato ad un altro dispositivo, che è un risultato critico.</li>
+<li><strong>Ultima lembo:</strong> l'ultima volta che un membro è andato giù che la console ha visto (mantiene 7 giorni), contrassegnato <strong>(rivela)</strong> quando uno dei coetanei riavviato intorno a allora, quindi una vera patta si distingue da una finestra di manutenzione.</li>
+</ul>
+<p>Una coppia è <strong>critico critico</strong> quando ha un risultato critico, <strong>avvertimento</strong> quando ha solo avvertimenti, e <strong>sano</strong> altrimenti. Un legame su entrambi i coetanei che non sono mai stati visti, per esempio uno impostato per un interruttore che non è ancora via cavo, mostra come grigio <strong>inutilizzato</strong> e non è un problema. Un legame che è stato su e ora è giù su entrambi i coetanei rimane rosso, con un avvertimento.</p>
+<p>Controlla, prima peggio:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Severo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un pari non è <em>collegato</em></td>
+<td>critico critico</td>
+</tr>
+<tr>
+<td>Entrambi i coetanei primari (cervello split), o entrambi secondari</td>
+<td>critico critico</td>
+</tr>
+<tr>
+<td>Il collegamento peer è in calo / alcuni dei suoi membri non sono attivi</td>
+<td>critico / avvertimento</td>
+</tr>
+<tr>
+<td>One <code>mlag-id</code> con diversi partner LACP sui due coetanei (cabled to two device)</td>
+<td>critico critico</td>
+</tr>
+<tr>
+<td>Il partner del peer link LACP non è l'altro peer</td>
+<td>critico critico</td>
+</tr>
+<tr>
+<td>Una <code>mlag-id</code> su un solo peer (single-homed)</td>
+<td>avvertimento</td>
+</tr>
+<tr>
+<td>Una <code>mlag-id</code> che era su, ora giù su entrambi i pari</td>
+<td>avvertimento</td>
+</tr>
+<tr>
+<td>A VLAN su un MLAG legame che non è taggato sul link peer, VLAN 1 incluso. Gli host in esso non possono sincronizzare tra i pari: la "peer non ha sincronizzato" tempesta</td>
+<td>avvertimento</td>
+</tr>
+<tr>
+<td><code>mlag-heartbeat</code>, <code>mlag-init-delay</code>, <code>mlag-lacp-fallback</code> o la versione RouterOS differiscono</td>
+<td>avvertimento</td>
+</tr>
+<tr>
+<td>Stato o ruolo cambiato nelle ultime 24 ore (il primo valore che la console legge non conta)</td>
+<td>avvertimento</td>
+</tr>
+<tr>
+<td>Timeout battito cardiaco nell'ultima ora (critical over 30), guasti di sincronizzazione host nell'ultima ora, collegamento peer down nelle ultime 24 ore, dai registri dei dispositivi</td>
+<td>avvertimento</td>
+</tr>
+</tbody>
+</table>
+<p>L'avviso <strong>MLAG degradato</strong> (<a href="../alerting/">Avvisi</a>) segnala i risultati critici. E' su per impostazione predefinita, e non fa niente su una rete senza MLAG.</p>
+<h2 id="netinstall">Netinstall<a class="headerlink" href="#netinstall" title="Permanent link">&para;</a></h2>
+<p><strong>Servizi di rete → Netinstall</strong> reinstalla RouterOS su un dispositivo da un router che esegue il pacchetto netinstall di MikroTik (#310), invece di un PC con lo strumento Netinstall. Il pacchetto ha bisogno di RouterOS 7.24 o versioni successive, e non è fatto per i dispositivi SMIPS. Il dispositivo installato deve essere sullo stesso segmento di strato 2 di quel router, ed etherboot ad esso. <strong>Una riformatta di installazione che dispositivo</strong>: ciò che è tenuto dipende dall'entrata (sotto).</p>
+<p>A causa di questo, ogni cambiamento qui (installare o rimuovere il pacchetto, le voci, la cache, l'avvio di un'installazione) ha bisogno di un amministratore per il sito del router: un amministratore dei dispositivi, o un amministratore del sito lì. Gli operatori e gli spettatori vedono la pagina in sola lettura.</p>
+<p>La pagina elenca i dispositivi in vista in tre gruppi:</p>
+<ul>
+<li><strong>Server Netinstall</strong>: dispositivi con il pacchetto installato. Ognuno è letto dal vivo: le sue voci, i dispositivi che hanno etherbooted ad esso, e la sua cache.</li>
+<li><strong>È possibile eseguire Netinstall</strong>: <strong>Installa il pacchetto</strong> lo installa. Il dispositivo si riavvia per farlo, e si mostra come un server una volta che è tornato e inquinato. L'installazione del pacchetto non cambia nient'altro: il dispositivo non risponde a etherboot finché non viene aggiunta una voce. <strong>Rimuovere il pacchetto</strong> su un server lo toglie di nuovo, anche con un riavvio. O viene rifiutato mentre un altro cambiamento di pacchetto è in attesa sul dispositivo, o quando il suo flash è troppo pieno. Quando l'ultimo aggiornamento del dispositivo ha trovato un RouterOS più recente, RouterOS può installare che anche mentre si applica il cambiamento (un interruttore di prova è passato da 7.25 a 7.25.1 in questo modo), quindi la console chiede prima. Tick <strong>Anche upgrade
+  RouterOS</strong> per andare avanti, o aggiornarlo da <a href="../firmware/">Firmware</a> Prima.</li>
+<li><strong>Non è possibile eseguire Netinstall</strong>: più vecchio di 7.24, SMIPS, o non ancora inquinato.</li>
+</ul>
+<h3 id="entries">Voci<a class="headerlink" href="#entries" title="Permanent link">&para;</a></h3>
+<p>Una voce rende il server risposta etherboot su un'interfaccia. <strong>Ogni voce deve nominare l'indirizzo MAC del dispositivo che installa, o avere Wait on</strong>, quindi ogni installazione è iniziata da questa pagina. Senza uno qualsiasi dispositivo su quel segmento che etherboots sarebbe riformattato, in modo che la console rifiuta di salvare o abilitare uno, e bandiere uno fatto al di fuori di esso in rosso. Una nuova voce ha Wait on e FlashFig off.</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Che cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indirizzo MAC</td>
+<td>Installare solo questo dispositivo. RouterOS non può cancellarlo più tardi: eliminare l'entrata e aggiungere un nuovo</td>
+</tr>
+<tr>
+<td>Campo d'azione</td>
+<td>Gli indirizzi consegnati durante l'installazione, al massimo 256</td>
+</tr>
+<tr>
+<td>Versione RouterOS</td>
+<td>Empty installa l'ultima nel canale di aggiornamento del server</td>
+</tr>
+<tr>
+<td>Pacchetti extra</td>
+<td>Installato con RouterOS, che è sempre installato</td>
+</tr>
+<tr>
+<td>Dopo l'installazione</td>
+<td>Riavvia, chiudi o non fai niente.</td>
+</tr>
+<tr>
+<td>Mantenere la vecchia configurazione</td>
+<td>Mette la configurazione del dispositivo e gli utenti indietro dopo l'installazione (i file e i contenitori non sono tenuti). Off con <strong>Applicare la configurazione predefinita</strong> per un dispositivo pulito</td>
+</tr>
+<tr>
+<td>Installare ogni dispositivo solo una volta</td>
+<td>Ignora un dispositivo di nuovo dopo che è stato installato, fino al riavvio del server</td>
+</tr>
+<tr>
+<td>Aspetta.</td>
+<td>Tenere ogni dispositivo che etherboots fino alla sua installazione è iniziata qui</td>
+</tr>
+<tr>
+<td>Risposta etherboot / FlashFig</td>
+<td>A cosa risponde l'iscrizione</td>
+</tr>
+</tbody>
+</table>
+<p>Le voci sono scritte sotto <a href="../change-guard/">Cambia la guardia</a>, e <strong>Cambiamenti di recensione</strong> mostra i comandi prima. I file Script e mode non sono ancora offerti.</p>
+<h3 id="installing-a-device">Installazione di un dispositivo<a class="headerlink" href="#installing-a-device" title="Permanent link">&para;</a></h3>
+<p>Un dispositivo che etherboots a un server è elencato sotto <strong>Dispositivi visti</strong>, con il suo modello, l'architettura e il progresso. L'elenco si aggiorna ogni cinque secondi mentre ha dispositivi in esso. Quando l'indirizzo MAC è uno di un dispositivo gestito ha, il dispositivo è chiamato. <strong>Reinstallare...</strong> inizia l'installazione. È possibile scegliere una versione e pacchetti, e ti chiede di digitare l'indirizzo MAC del dispositivo prima.</p>
+<h3 id="cache">Cache<a class="headerlink" href="#cache" title="Permanent link">&para;</a></h3>
+<p>Installa i file scaricabili da MikroTik quando un'installazione ne ha bisogno. <strong>Scarica i file</strong> li fetches prima, quindi le installazioni non aspettano e funzionano senza accesso a Internet. L'intestazione mostra dove si trova la cache. Su un dispositivo con una cartella <code>flash</code> (una CRS309, diciamo) la cartella principale è RAM, quindi i file ci utilizzano RAM e sono andati dopo un riavvio. Su altri dispositivi utilizzano flash. <strong>Cartella di cache</strong> lo indica invece su un disco, un'unità USB o un disco RAM (<code>/disk add type=tmpfs</code>).</p>
+<p>Flash e RAM non sono mai riempiti. Prima di abilitare una voce, i file vengono scaricati o viene avviata un'installazione, la console stima il download (circa 20 MB per RouterOS, più i pacchetti extra) e si rifiuta quando non si adatta. Mantiene il 5% di flash libero, e almeno 32 MB di RAM.</p>
+<h2 id="logging-syslog">Registrazione (syslog)<a class="headerlink" href="#logging-syslog" title="Permanent link">&para;</a></h2>
+<p>Dove ogni dispositivo invia i suoi registri — azioni remote e le regole che selezionano quali argomenti vanno a loro. Le regole possono essere regolate senza eliminarle.</p>
+<p>Sull'attuale RouterOS 7, un'azione remota con una struttura e gravità viene inviata in formato syslog (<code>remote-log-format=syslog</code>), e <strong>BSD syslog</strong> sceglie lo stile di timestamp BSD su ISO 8601. Il vecchio RouterOS prende le stesse impostazioni nella sua forma. Le azioni integrate (memoria, disco, eco, telecomando) possono essere modificate ma non rinominate o modificate in un altro tipo. Prima di 0.24.51 aggiungere un'azione non riuscita su ogni dispositivo.</p>
+<p>Questo è separato dagli eventi che la piattaforma si raccoglie. La piattaforma legge <code>/log/print</code> sulla propria cadenza, indipendentemente dal fatto che si inoltrano i registri ovunque.</p>
+<h2 id="netflow">NetFlow<a class="headerlink" href="#netflow" title="Permanent link">&para;</a></h2>
+<p>Configurazione degli esportatori su ogni dispositivo, e il collettore costruito nella piattaforma. Vedere <a href="../traffic/">Analisi del traffico</a> per quello che è fatto con i dati.</p>
+<p>L'interruttore <strong>Sessioni</strong> su ogni dispositivo mantiene una riga per connessione dai suoi flussi, su <strong>Sicurezza → <a href="../sessions/">Sessioni</a></strong>. È l'impostazione di MikroTik Control Center; nulla è scritto al dispositivo.</p>
+<h2 id="discovery-and-snmp">Discovery e SNMP<a class="headerlink" href="#discovery-and-snmp" title="Permanent link">&para;</a></h2>
+<p>Impostazioni del protocollo di scoperta del vicino (LLDP, CDP, MNDP) per dispositivo, e la configurazione SNMP.</p>
+<p>Discovery è ciò che popola la mappa della topologia e trova i dispositivi da adottare. Spegnerlo su un dispositivo rende quel dispositivo invisibile ai suoi vicini — e questa piattaforma.</p>
+<p>La sezione LLDP copre tutti i dispositivi online presenti nel sito attuale: router, switch, wireless AP e qualsiasi altra cosa che esegue RouterOS. Utilizzare le schede per restringere ad un tipo. <strong>Abilita'</strong> e <strong>Disattivare</strong> toccano solo i dispositivi elencati.</p>
+<p>La API è <code>GET /api/network-services/lldp</code> e <code>PUT /api/network-services/lldp</code> con <code>{"enabled": true, "device_types": ["wireless_ap"]}</code>. Lasciare fuori <code>device_types</code> per colpire ogni tipo. Il vecchio <code>/api/routers/lldp</code> e <code>/api/switches/lldp</code> funzionano ancora.</p>
+<h3 id="applying-snmp-settings">Applicazione delle impostazioni SNMP<a class="headerlink" href="#applying-snmp-settings" title="Permanent link">&para;</a></h3>
+<p>La sezione SNMP copre tutti i dispositivi online presenti nel sito corrente: router, switch, wireless AP e qualsiasi altra cosa che esegue RouterOS (utilizzato per coprire solo router e switch). Utilizzare le schede per restringere l'elenco a un tipo.</p>
+<p>Scegliere dove un cambiamento va con <strong>Scegli i dispositivi</strong> (uno o più, con Seleziona tutto), quindi <strong>Applicare a selezionato</strong>, o utilizzare <strong>Applicare a tutti</strong>. Nulla viene spinto automaticamente, e Applica ti chiede di confermare le modifiche esatte e i dispositivi che vanno al primo.</p>
+<p><strong>Il modulo mostra quello che i dispositivi scelti hanno ora</strong>, o, con nessuno scelto, quello che ogni dispositivo elencato ha. Un'impostazione che non tutti condividono mostra come <em>differisce</em> (il cursore si siede al centro) invece di un default di make-up.</p>
+<p><strong>Solo quello che cambia viene inviato.</strong> Il modulo ricorda quali campi li hai modificati e li mette in evidenza; tutto il resto viene lasciato come è su ogni dispositivo, quindi impostare una destinazione di trappola non riscrive anche la comunità di ciascun dispositivo o accendere o spegnere SNMP. <strong>Ripristino</strong> scarta le modifiche. Un nome comunitario che un dispositivo non ha è <strong>aggiunto</strong> accanto a quelli esistenti; nulla viene rinominato o rimosso. Prima di 0.24.37 il modulo è stato riempito da un dispositivo e ogni campo è stato inviato, quindi Applica copiato comunità, versione e on/off di quel dispositivo all'intera rete, rinominando
+la prima comunità di ogni dispositivo.</p>
+<p>Un'eccezione: l'interruttore <strong>Abilitare SNMP</strong>. Mostra lo stato dei dispositivi prescelti, quindi con un dispositivo scelto può leggere <em>su</em> mentre gli altri sono spenti. <strong>Applicare a tutti</strong> poi invia l'interruttore come mostrato troppo, e la conferma dice quanti dispositivi si accende o spegne. Prima di 1.1.32 e 1.2.0-beta.69 è stato lasciato fuori, quindi SNMP è rimasto fuori sugli altri.</p>
+<p>Per SNMPv3, lasciare la password di privacy vuota mantiene quella corrente e mantiene l'utente crittografato. Ha usato solo per far cadere l'utente all'autenticazione.</p>
+<p>La API è <code>GET /api/network-services/snmp</code> (ogni tipo di dispositivo) e <code>PUT /api/network-services/snmp</code>, che ha bisogno di <code>device_ids</code>: un elenco di id del dispositivo, o <code>"all"</code> (opzionale con <code>device_types</code>). Solo le impostazioni del corpo sono cambiate, ad esempio <code>{"device_ids": [8, 12], "trap_target": "10.0.0.5"}</code>. Il vecchio <code>/api/routers/snmp</code> e <code>/api/switches/snmp</code> funzionano ancora.</p>
+<h3 id="snmp-contact-and-location-per-device">SNMP contatto e posizione per dispositivo<a class="headerlink" href="#snmp-contact-and-location-per-device" title="Permanent link">&para;</a></h3>
+<p>Il target di contatto, la posizione e la trappola può usare variabili, riempite per dispositivo:</p>
+<table>
+<thead>
+<tr>
+<th>Variabile</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{identity}</code></td>
+<td>IdentitÃ RouterOS (<code>/system identity</code>). <code>{$systemidentity}</code> funziona anche</td>
+</tr>
+<tr>
+<td><code>{name}</code></td>
+<td>Nome del dispositivo nel gestore</td>
+</tr>
+<tr>
+<td><code>{ip}</code></td>
+<td>Indirizzo di gestione</td>
+</tr>
+<tr>
+<td><code>{model}</code>, <code>{serial}</code></td>
+<td>Dal dispositivo</td>
+</tr>
+<tr>
+<td><code>{site}</code></td>
+<td>Nome del sito</td>
+</tr>
+<tr>
+<td><code>{location}</code></td>
+<td>La posizione del dispositivo, o l'indirizzo del suo sito se non ha nessuno</td>
+</tr>
+</tbody>
+</table>
+<p>Ad esempio, contattare <code>{identity}@example.com</code> o la posizione <code>{site} / {location}</code>. Una variabile sconosciuta viene rifiutata prima che tutto sia scritto.</p>
+<p>Il modulo ricorda l'ultima destinazione di contatto, posizione e trappola che hai applicato, variabili e tutto il resto, e li mostra quando ritorni (la tabella mostra il valore di ogni dispositivo riempito). Un valore ricordato non viene inviato a meno che non lo cambi o premi <strong>Mandalo.</strong> sotto il campo, ed è così che si applica lo stesso modello ai dispositivi aggiunti in seguito.</p>
+<p>Un campo vuoto mantiene il valore attuale di ogni dispositivo. Prima di 0.24.26 un campo vuoto lo sovrascrive con nulla.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

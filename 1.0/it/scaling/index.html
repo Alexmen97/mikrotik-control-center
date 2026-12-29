@@ -1,0 +1,2192 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../sessions/">
+      
+      
+        <link rel="next" href="../alerting/">
+      
+      
+        
+          <link rel="alternate" href="../../scaling/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Polling e scalabilità - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#polling-and-scaling" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Polling e scalabilità
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../scaling/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il modello
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-polls-time-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dove va il tempo di un sondaggio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sessions-kept-open-between-polls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessioni tenute aperte tra sondaggi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reads-sent-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reads inviate insieme
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-that-show-something-from-every-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagine che mostrano qualcosa da ogni dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-on-a-large-fleet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagine su una grande rete
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-it-keeping-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sta tenendo il passo?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-devices-are-being-missed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quali dispositivi sono mancati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Altri lavoratori
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reducing-the-work-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ridurre il lavoro stesso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volume degli eventi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behaviour-worth-knowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il comportamento vale la pena sapere
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clearing-a-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cancellare un backlog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-work-and-timezones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lavoro programmato e fusi orari
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il modello
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-polls-time-goes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dove va il tempo di un sondaggio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sessions-kept-open-between-polls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessioni tenute aperte tra sondaggi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reads-sent-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reads inviate insieme
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-that-show-something-from-every-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagine che mostrano qualcosa da ogni dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-on-a-large-fleet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagine su una grande rete
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-it-keeping-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sta tenendo il passo?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-devices-are-being-missed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quali dispositivi sono mancati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Altri lavoratori
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reducing-the-work-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ridurre il lavoro stesso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volume degli eventi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behaviour-worth-knowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il comportamento vale la pena sapere
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clearing-a-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cancellare un backlog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-work-and-timezones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lavoro programmato e fusi orari
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="polling-and-scaling">Polling e scalabilità<a class="headerlink" href="#polling-and-scaling" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<p>Come funziona il poller, come dire se sta mantenendo in alto, e cosa cambiare quando non è.</p>
+<h2 id="the-model">Il modello<a class="headerlink" href="#the-model" title="Permanent link">&para;</a></h2>
+<p>Ogni dispositivo è inquinato su tre cadenze, spedito attraverso code di backup Redis:</p>
+<table>
+<thead>
+<tr>
+<th>Polloncino</th>
+<th>Predefinito</th>
+<th>Collezioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Veloce.</td>
+<td>30.</td>
+<td>Traffico di interfaccia, risorse, client, stato</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>60</td>
+<td>Eventi di log del dispositivo</td>
+</tr>
+<tr>
+<td>Piano.</td>
+<td>5 min</td>
+<td>Interfacce, VLAN, informazioni di sistema, wireless, STP</td>
+</tr>
+</tbody>
+</table>
+<p>Gli intervalli sono impostati in <strong>Impostazioni → Polling</strong> (le impostazioni predefinite sopra), e un sito o un singolo dispositivo possono sovrascriverli, insieme alla scansione MAC, alle istantanee di configurazione e se i backup includono password e chiavi (#261). Le vincite più specifiche: l'impostazione di un dispositivo, poi il suo sito, poi quello globale. Un sito dietro un link lento o misurato può essere inquinato delicatamente senza rallentare il resto.</p>
+<ul>
+<li><strong>Un sito:</strong> Siti → il pulsante di modifica del sito → <strong>Polling e backup</strong>. Questo è il solito posto: i dispositivi dietro lo stesso link lento sono normalmente nello stesso sito.</li>
+<li><strong>Un dispositivo:</strong> per la strana uscita (un'unità su un link di backup LTE, ad esempio), <strong>Modifica dispositivo → Avanzato: inquinamento e backup</strong>, che mostra ogni valore in vigore e da dove viene. Le stesse impostazioni sono nella scheda Panoramica del dispositivo, in una scheda <strong>Polling e backup</strong> che elenca ogni valore e se proviene da questo dispositivo, il suo sito o l'impostazione globale. <strong>Modifica</strong> funziona come dettagli fisici: tick <strong>set per questo dispositivo</strong> su quelli da cambiare, quindi <strong>Salva</strong> o <strong>Annullamento</strong>.</li>
+</ul>
+<p>Gli override prendono un amministratore dei dispositivi o l'amministratore del sito. Prima di 0.51.0 gli intervalli globali in Impostazioni sono stati salvati ma mai utilizzati: i sondaggi hanno eseguito ogni 30 secondi, 5 minuti e 1 minuto qualsiasi cosa abbiano detto.</p>
+<p>Tutto ciò che dipende dalla cadenza segue il proprio dispositivo: un dispositivo conta come stantio dopo tre sondaggi rapidi mancati (almeno 3 minuti), i collegamenti topologici sono calati dopo quattro sondaggi lenti mancati (almeno 20 minuti), e la headroom aggiunge il proprio tasso veloce-poll di ogni dispositivo.</p>
+<p>Il tasso di incidenza non è il tasso di connessione. I lavoratori elaborano lavori con una limitata convalutazione, quindi ciò che conta è se si drenano più velocemente di quanto il programma si riempia.</p>
+<h2 id="where-a-polls-time-goes">Dove va il tempo di un sondaggio<a class="headerlink" href="#where-a-polls-time-goes" title="Permanent link">&para;</a></h2>
+<p><strong>Impostazioni → Polling → Dove va il tempo di un sondaggio veloce</strong> divide un sondaggio veloce in tre parti (#301):</p>
+<ul>
+<li><strong>Collegamento</strong>: il handshake TCP, il handshake TLS (una firma RSA sulla CPU del router) e il login. Alcuni viaggi rotondi, quindi su un link lento questo è spesso la maggior parte del sondaggio.</li>
+<li><strong>Attendere sul dispositivo</strong>: i viaggi rotondi per le letture, e il router rispondendoli.</li>
+<li><strong>Database e elaborazione</strong>: tutto su questo server.</li>
+</ul>
+<p>Mostra le medie dei dispositivi, e sotto di loro la <strong>sondaggi veloci più lenti</strong>, ogni dispositivo con la propria divisione e una barra, quindi un sito lento può essere pinned sul suo collegamento (collegamento e attesa lungo), il suo router (aspettando lungo su un collegamento veloce) o questo server (la parte grigia). Hover un sondaggio fallito per il suo errore.</p>
+<p>Sotto di loro, <strong>Questo server, dura 15 secondi</strong> dice quanto tempo il ciclo dell'evento è stato bloccato al massimo, e quante domande sono state tenute in attesa di una connessione del database in una sola volta (#442). Si gira ambra da 2 secondi bloccati o 10 domande in attesa: ogni sondaggio in esecuzione allora è più lento del suo dispositivo, e una lunga stalla spinge sondaggi oltre il loro limite di tempo. La stessa lettura è registrata come una linea <code>[Load]</code> nel registro di backend quando attraversa quei segni, quindi una stalla in un dato momento può essere abbinata a ciò che altro stava correndo.</p>
+<h2 id="sessions-kept-open-between-polls">Sessioni tenute aperte tra sondaggi<a class="headerlink" href="#sessions-kept-open-between-polls" title="Permanent link">&para;</a></h2>
+<p>Misurata sulla rete di riferimento, il collegamento ha richiesto 150 a 300 ms per sondaggio su una LAN, contro 3 a 25 ms per i comandi, e oltre una WAN ciascuna delle sue escursioni rotonde aggiunge la latenza del link. Un dispositivo lo paga su ogni sondaggio veloce, log e lento.</p>
+<p><strong>Impostazioni → Polling → Tenere le sessioni aperte tra sondaggi</strong> mantiene una sessione API aperta per dispositivo e lo riutilizza. È <strong>off by default</strong>: sessioni di lunga durata ad ogni dispositivo sono un cambiamento nel modo in cui la console si comporta sulla rete, quindi è per voi di accendere. Quando è su:</p>
+<ul>
+<li>un dispositivo ha fino a tre sessioni, una per i sondaggi veloci, log e lenti (corrono su code separate e spesso allo stesso momento);</li>
+<li>una sessione viene riutilizzata solo mentre è sana e l'indirizzo del dispositivo, la porta, il login e TLS l'impostazione sono invariate; qualsiasi errore o timeout lo chiude piuttosto che consegnarlo, e un sondaggio che trova la sua sessione occupato si collega da solo;</li>
+<li>il numero di serie viene ricontrollato ogni dieci minuti su una sessione riutilizzata;</li>
+<li>sessioni inattivo per undici minuti sono chiuse, e il mangime TCP li tiene aperti attraverso NAT e firewall tra sondaggi;</li>
+<li>spegnerlo chiude le sessioni aperte al prossimo sondaggio di ogni dispositivo.</li>
+</ul>
+<p>Sulla rete di riferimento ha preso sondaggi veloci da circa 800 ms a 100 a 400 ms; ciò che rimane è la raccolta stessa.</p>
+<p>I sondaggi lenti non aspettano più la scansione della console ARP (si riempie di indirizzi per i vicini che non pubblicizzano nessuno). Una volta scadeva sul programma del sondaggio lento, quindi ogni sondaggio lento di ogni dispositivo ha aspettato fino a 12 secondi per una scansione fresca; dove la scansione non può essere eseguita (Docker Desktop, o no NET_RAW) che era tutto 12. I sondaggi ora utilizzano l'ultima scansione finita mentre il prossimo corre in background. Sulla rete di riferimento un sondaggio lento è passato da 12.5 s a ben sotto un secondo.</p>
+<h2 id="reads-sent-together">Reads inviate insieme<a class="headerlink" href="#reads-sent-together" title="Permanent link">&para;</a></h2>
+<p>Un sondaggio veloce fa circa dieci letti (interfacce e i loro contatori, risorse, ARP, DHCP, il tavolo host bridge, registrazioni wireless, PoE). Una volta andavano uno dopo l'altro, ciascuno in attesa dell'ultimo a rispondere: dieci viaggi rotondi. Ora vengono inviate insieme, ognuna con il proprio tag, e le risposte vengono riordinate quando arrivano (#301). Più di una WAN che è un viaggio rotondo al posto di dieci, circa 450 ms salvati per sondaggio su un link di 50 ms. Su una LAN, dove domina il proprio lavoro del router, i dispositivi di riferimento hanno guadagnato 10 al 25%.</p>
+<p>Solo le letture vengono inviate in questo modo, e solo all'interno di un sondaggio; una lettura che fallisce (un menu che il dispositivo non ha) fallisce da solo, come ha fatto prima, e qualsiasi risposta che non si adatta a cadere la connessione. <strong>Impostazioni → Polling → Invia le letture insieme</strong> lo spegne.</p>
+<h2 id="pages-that-show-something-from-every-device">Pagine che mostrano qualcosa da ogni dispositivo<a class="headerlink" href="#pages-that-show-something-from-every-device" title="Permanent link">&para;</a></h2>
+<p>Alcune pagine mostrano ciò che solo il dispositivo può dire (server DHCP, impostazioni del flusso di traffico, partiture di sicurezza del cruscotto). Hanno usato per contattare ogni dispositivo su ogni carico. Ora mostrano l'ultima lettura da ogni dispositivo, con quando, e aggiorna le voci di età superiore a 10-15 minuti in background, otto dispositivi alla volta. Una piccola rete si accorge a malapena: la pagina aspetta un momento per quei rinfreschi. Una grande riceve subito l'ultima vista conosciuta, e si riempie come la pagina ricontrolla ogni pochi secondi mentre si aggiorna. <strong>Rifiuti</strong> legge di nuovo ogni dispositivo (ancora otto alla volta), e una modifica effettuata sulla pagina scende la voce cache del dispositivo
+così si mostra subito (#302).</p>
+<p>Azioni Bulk che contattano ogni dispositivo ("Controllare tutti gli aggiornamenti", "Sync all", implementando un SSID a diversi punti di accesso) anche eseguire otto dispositivi alla volta.</p>
+<h2 id="pages-on-a-large-fleet">Pagine su una grande rete<a class="headerlink" href="#pages-on-a-large-fleet" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Scegliere un dispositivo.</strong> Ogni drop-down che elenca i dispositivi (Eventi, Backup, Client, le pagine dei Servizi di rete, la scheda Strumenti del dispositivo, Copia VLAN, Ospite WiFi e altri) può essere digitato in: ogni parola digitata deve apparire nel nome del dispositivo, indirizzo, sito, modello o identità, quindi "amsterdam crs" si restringe direttamente agli switch di quel sito. Freccia chiavi e Invio scegliere, Escape si chiude, e digitando sul drop-down chiuso inizia una ricerca (#304).</li>
+<li><strong>Carte da pesca</strong> elencare i dispositivi che necessitano di attenzione prima (offline, poi altri problemi, poi aggiornamenti in sospeso) e fermarsi a dieci, con un link al resto. La striscia dei dispositivi si ferma a due file di piastrelle. Il banner di aggiornamento nomina sei dispositivi per linea e conta il resto. Le liste che possono eseguire a lungo (le cose da gestire, la capacità quando espanso, i dispositivi non inquinati di recente) tengono un'altezza fissa e una pergamena (#303).</li>
+<li><strong>Topologia</strong> chiede un sito su una grande rete, e una pagina del dispositivo apre la sua parte della mappa (<a href="../topology/#one-site-or-one-device-at-a-time">Topologia</a>, #305).</li>
+</ul>
+<h2 id="is-it-keeping-up">Sta tenendo il passo?<a class="headerlink" href="#is-it-keeping-up" title="Permanent link">&para;</a></h2>
+<p><strong>Impostazioni → Polling</strong>, o <code>GET /api/system/poller</code>.</p>
+<p>Il numero da leggere è <strong>camera da letto</strong> — capacità di servizio divisa per richiesta:</p>
+<div class="highlight"><pre><span></span><code>arrival   sum over devices of 1 / that device's fast-poll interval
+service   worker concurrency / mean poll duration
+headroom  service / arrival
+</code></pre></div>
+<p>Sotto <strong>1.0</strong> il backlog cresce ogni ciclo e i dispositivi vanno stanti. Consolatamente al di sopra di esso, la rete è inquinata in orario.</p>
+<p><strong>La camera da letto da solo non è sufficiente</strong>, motivo per cui il backlog e la stima dello scarico si siedono accanto a esso. Descrive il flusso — se i lavoratori possono mantenere la <em>da qui</em> — ed è cieco lavorare già in coda. Un headroom sano accanto a un grande backlog significa capacità è eccellente, ma si sta ancora lavorando attraverso una coda.</p>
+<p>Un singolo <code>status</code> riassume tutto: <code>ok</code>, <code>draining</code>, o <code>saturated</code>.</p>
+<h2 id="which-devices-are-being-missed">Quali dispositivi sono mancati<a class="headerlink" href="#which-devices-are-being-missed" title="Permanent link">&para;</a></h2>
+<p>La stessa pagina elenca i dispositivi non inquinati di recente, e distingue due stati che sembrano identici dall'esterno:</p>
+<ul>
+<li><strong>non tentato di recente</strong> — il poller non l'ha raggiunto</li>
+<li><strong>ha risposto con...</strong> — è stato raggiunto e non ha risposto</li>
+</ul>
+<p><code>device_poll_stats</code> registra il tentativo e il successo separatamente per dispositivo e per tipo, con durata e ultimo errore. La loro differenza è quella distinzione.</p>
+<h2 id="tuning">Tuning<a class="headerlink" href="#tuning" title="Permanent link">&para;</a></h2>
+<p>Tutte queste sono variabili di ambiente e hanno bisogno di un riavvio del contenitore.</p>
+<table>
+<thead>
+<tr>
+<th>Variabile</th>
+<th>Predefinito</th>
+<th>Effetti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POLLER_CONCURRENCY</code></td>
+<td>12</td>
+<td>Lavoratori per coda. La prima leva quando la testata è bassa</td>
+</tr>
+<tr>
+<td><code>POLLER_INTERVAL_MS</code></td>
+<td>10000</td>
+<td>Tempo di pianificazione: quanto spesso controlla ciò che è dovuto. I sondaggi funzionano a intervalli propri; questo deve essere breve quanto il più breve di loro (10 s è il più breve sondaggio veloce)</td>
+</tr>
+<tr>
+<td><code>POLLER_JOB_TIMEOUT_MS</code></td>
+<td>45000</td>
+<td>Il soffitto su un sondaggio, quindi un dispositivo morto non può contenere un lavoratore. Un sondaggio che passa oltre è annullato e la sua connessione chiusa</td>
+</tr>
+<tr>
+<td><code>POLLER_JOB_RETENTION_SEC</code></td>
+<td>3600</td>
+<td>Quanto tempo sono i lavori finiti</td>
+</tr>
+<tr>
+<td><code>POLLER_JOB_RETENTION_COUNT</code></td>
+<td>5000</td>
+<td>Quanti posti di lavoro finiti vengono mantenuti</td>
+</tr>
+<tr>
+<td><code>REDIS_MAXMEMORY</code></td>
+<td>512.</td>
+<td>Ceiling su Redis</td>
+</tr>
+</tbody>
+</table>
+<p>Alzi la concurrenza prima. Lunghezza gli intervalli di sondaggio secondo (in Impostazioni, o per i siti che ne hanno bisogno) — riduce la freschezza, che è la cosa che stai pagando per.</p>
+<p><strong>Quando un sondaggio colpisce il limite di tempo.</strong> Un sondaggio veloce che esegue fuori tempo conta come un sondaggio fallito (il dispositivo va offline se continua a succedere). Un sondaggio lento che esce dal tempo è semplicemente annullato; non dice nulla se il dispositivo è in su, quindi non segna mai il dispositivo offline. Qualsiasi outage aperto è chiuso dal prossimo sondaggio di successo. Prima di 0.24.37 un sondaggio che ha colpito il limite mantenuto in esecuzione dopo che era stato considerato come fallito, e quando ha finito ha segnato il dispositivo online senza chiudere l'outage che aveva aperto, in modo che il tempo di up del dispositivo continuava a cadere mentre era in su.</p>
+<h2 id="more-workers">Altri lavoratori<a class="headerlink" href="#more-workers" title="Permanent link">&para;</a></h2>
+<p>Un backend esegue i sondaggi <code>POLLER_CONCURRENCY</code> alla volta. Quando la testata rimane bassa dopo l'aumento, eseguire lavoratori extra sondaggio accanto a esso (#301):</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>workers<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--scale<span class="w"> </span><span class="nv">poller</span><span class="o">=</span><span class="m">3</span>
+</code></pre></div>
+<p>Ogni contenitore <code>poller</code> esegue i sondaggi <code>POLLER_CONCURRENCY</code> contemporaneamente contro gli stessi Redis e Postgres, e nient'altro: no API, nessun programma, nessun rollout firmware, report o backup, che rimangono con il backend. I loro aggiornamenti dal vivo raggiungono il browser attraverso il backend. <strong>Impostazioni → Polling</strong> conta tutti i lavoratori del processo (<em>Lavoratori: 36, in 3 processi</em>), e la headroom utilizza il totale. Per lasciare tutti i polling ai lavoratori, impostare <code>POLLER_ROLE=api</code> sul backend in <code>.env</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>POLLER_ROLE</code></th>
+<th>Corri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all</code> (default)</td>
+<td>La API, il programma e i lavoratori del sondaggio</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td>Il API e il programma; i sondaggi vanno ai contenitori <code>poller</code></td>
+</tr>
+<tr>
+<td><code>worker</code></td>
+<td>Sondaggi solo lavoratori (quali i set di servizi <code>poller</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Vale la pena sapere:</p>
+<ul>
+<li>Con le sessioni tenute aperte, sono tenute per processo, e i sondaggi di un dispositivo vanno a qualsiasi lavoratore è libero, così con diversi lavoratori meno sondaggi trovano la loro sessione aperta, e un dispositivo può tenere fino a tre sessioni per lavoratore. Un sacco di lavoratori è ancora il modo più veloce attraverso una grande rete; un dispositivo che può prendere solo alcune sessioni API è il caso di guardare.</li>
+<li>I lavoratori leggono i segreti del backend dal volume <code>app_data</code> (solo per leggere), e iniziano una volta che il backend è sano, quindi le sue migrazioni sono in esecuzione.</li>
+<li>Il pre-costruito <code>docker-compose.ghcr.yml</code> ha lo stesso servizio <code>poller</code>.</li>
+</ul>
+<h2 id="reducing-the-work-itself">Ridurre il lavoro stesso<a class="headerlink" href="#reducing-the-work-itself" title="Permanent link">&para;</a></h2>
+<p>Aumentare la convalutazione cambia quanto può essere fatto in una sola volta. Spegnere un collettore cambia quanto c'è da fare, che è la leva più grande su una grande rete: ogni collettore è un giro per dispositivo per ciclo.</p>
+<p><strong>Impostazioni → Polling → Collezionisti.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Collezionista</th>
+<th>Cadence</th>
+<th>Il costo di spegnerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client collegati</td>
+<td>rapido sondaggio</td>
+<td>Nessun elenco client, traffico per cliente o impronte digitali</td>
+</tr>
+<tr>
+<td>La scoperta del vicino</td>
+<td>sondaggio lento</td>
+<td>La topologia smette di aggiornarsi; nessuna scoperta automatica</td>
+</tr>
+<tr>
+<td>Tronchi dei dispositivi</td>
+<td>proprio 60s sondaggio</td>
+<td>Nessun evento; gli avvisi di registro vanno in silenzio. La sessione è saltata completamente</td>
+</tr>
+<tr>
+<td>Certificati</td>
+<td>sondaggio lento</td>
+<td>Nessun inventario del certificato o avvertenze di scadenza</td>
+</tr>
+<tr>
+<td>DNS cache di risoluzione dei router</td>
+<td>sondaggio veloce, router che rispondono a DNS solo</td>
+<td>Le destinazioni, i registri del firewall e le sessioni non sono nominati dalle cache dei router</td>
+</tr>
+</tbody>
+</table>
+<p>Misurata sulla rete di riferimento, disattivando i client e i registri:</p>
+<div class="highlight"><pre><span></span><code>logs   694 ms  -&gt;    1 ms     (returns before connecting)
+fast   562 ms  -&gt;  211 ms     (-62%)
+</code></pre></div>
+<p>Ognuno costa la funzione che alimenta, e i dati già raccolti si ferma essere rinfrescati piuttosto che scomparire — le pagine mostreranno figure che tranquillamente età. Questo è il commercio.</p>
+<h2 id="event-volume">Volume degli eventi<a class="headerlink" href="#event-volume" title="Permanent link">&para;</a></h2>
+<p>Gli eventi sono linee di registro del dispositivo, e sono la tabella più grande da un ampio margine sulla maggior parte delle installazioni.</p>
+<p><code>retention_events_days</code> (default 30) viene applicato orariamente, eliminando in lotti in modo che una prima esecuzione su un'installazione a lungo termine non tiene serrature per la durata.</p>
+<p>Fino a v0.24.19 che l'impostazione esisteva e non era letto da nulla, così gli eventi sono cresciuti senza limite. Se si sta aggiornando da una vecchia costruzione, aspettarsi un grande one-off eliminare sul primo ciclo di sondaggio dopo l'aggiornamento — 109,649 righe su una rete di cinque dispositivi che era in esecuzione per 36 giorni.</p>
+<h2 id="behaviour-worth-knowing">Il comportamento vale la pena sapere<a class="headerlink" href="#behaviour-worth-knowing" title="Permanent link">&para;</a></h2>
+<p><strong>Un dispositivo già in coda non è nuovamente inciso.</strong> Deduplication è per lavoro id, quindi un backlog non può mescolare: un sondaggio eccezionale per dispositivo e tipo, comunque a lungo aspetta.</p>
+<p><strong>I sondaggi periodici non sono ricuciti nel lavoro.</strong> Il programma <em>è</em> la retry — un dispositivo che non ha risposto è improbabile rispondere un secondo più tardi, e una retry occupa un lavoratore il resto dei dispositivi ha bisogno.</p>
+<p><strong>I sondaggi in coda di Stale vengono scartati</strong>, all'avvio e ogni cinque minuti. Un sondaggio periodico che ha atteso più a lungo della propria cadenza non vale nulla: in esecuzione produce una lettura del ciclo successivo sarebbe comunque necessario. Lo scarto è sicuro proprio perché il lavoro è periodico — il programma riemerge entro un intervallo.</p>
+<p><strong>La storia del lavoro è legata.</strong> Redis funziona con <code>noeviction</code>X piuttosto che una politica LRU di proposito: le serrature di lavoro di BullMQ e le chiavi di controllo bloccate portano TTL, e sfrattando una causa di elaborazione duplicata o una tempesta di lavoro stallato. Un soffitto di memoria protegge l'host; la ritenzione mantiene l'utilizzo molto sotto di esso.</p>
+<h2 id="clearing-a-backlog">Cancellare un backlog<a class="headerlink" href="#clearing-a-backlog" title="Permanent link">&para;</a></h2>
+<p><strong>Impostazioni → Inquinamento → Cancella coda</strong>, o <code>POST /api/system/poller/drain</code>.</p>
+<p>Niente e' perso. Il programmatore ri-enqueues tutto ciò che è ancora dovuto sulla sua prossima zecca, quindi il costo è al massimo un intervallo di freschezza.</p>
+<h2 id="scheduled-work-and-timezones">Lavoro programmato e fusi orari<a class="headerlink" href="#scheduled-work-and-timezones" title="Permanent link">&para;</a></h2>
+<p>Le attività programmate vengono valutate nella zona temporale impostata sotto <strong>Impostazioni → Generale</strong>, non nel contenitore. Il contenitore corre UTC, quindi senza questo non impostato di backup per 02:00 avrebbe fuoco alle 02:00 UTC ovunque tu sia — e il giorno sbagliato abbastanza a est.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

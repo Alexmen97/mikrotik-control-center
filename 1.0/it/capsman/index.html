@@ -1,0 +1,1949 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../cellular/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+          <link rel="alternate" href="../../capsman/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CAPsMAN - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#capsman" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CAPsMAN
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../capsman/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#device-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ruoli del dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-caps-are-matched-to-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come CAPs sono abbinati ai dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si ottiene
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protezione della scrittura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-capsman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostare CAPsMAN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiti attuali
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-capsman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy CAPsMAN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roaming-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storia del roaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#device-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ruoli del dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-caps-are-matched-to-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come CAPs sono abbinati ai dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si ottiene
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protezione della scrittura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-capsman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostare CAPsMAN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiti attuali
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-capsman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy CAPsMAN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roaming-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storia del roaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="capsman">CAPsMAN<a class="headerlink" href="#capsman" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<p>Un punto di accesso fornito da CAPsMAN non possiede nessuna configurazione wireless propria — il controller lo possiede. Leggendo l'AP ritorna direttamente vuoto SSID, sicurezza e banda, che rende un punto di accesso perfettamente sano aspetto rotto.</p>
+<p>La piattaforma modella invece il rapporto del controller.</p>
+<h2 id="device-roles">ruoli del dispositivo<a class="headerlink" href="#device-roles" title="Permanent link">&para;</a></h2>
+<p>Ogni dispositivo è classificato da <code>/interface/wifi/capsman</code> e <code>/interface/wifi/cap</code>, e per CAPsMAN legacy da <code>/caps-man/manager</code> e <code>/interface/wireless/cap</code> (vedere <a href="#legacy-capsman">Legacy CAPsMAN</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>standalone</code></td>
+<td>Ha le radio, le gestisce da solo</td>
+</tr>
+<tr>
+<td><code>cap</code></td>
+<td>Le radio sono fornite da un controller</td>
+</tr>
+<tr>
+<td><code>controller</code></td>
+<td>Esegue CAPsMAN; non ha radio proprie</td>
+</tr>
+<tr>
+<td><code>controller_cap</code></td>
+<td>Esegue CAPsMAN <strong>e</strong> ha radio proprie: sotto di sé (una disposizione MikroTik supportata), o impostata localmente su un punto di accesso che è anche un controller</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Nessun hardware wireless</td>
+</tr>
+</tbody>
+</table>
+<p>Il ruolo viene rilevato, non dedotto da <code>device_type</code>. Ciò conta perché un controller dedicato è solitamente classificato come router, e <code>device_type</code> è un'etichetta un tipo umano piuttosto che un fatto sull'hardware. La scheda Radio e la sezione wireless seguono il ruolo rilevato.</p>
+<p>Un dispositivo che non ha un ruolo wireless (<code>none</code>X) viene controllato di nuovo circa una volta al giorno, e su un manuale <strong>Traduzione:</strong>, quindi un router in cui CAPsMAN viene acceso dopo che è stato aggiunto diventa un controller (#365). Un controllo in cui il dispositivo non ha risposto, o ha risposto con un errore diverso da "nessun tale comando", non è registrato.</p>
+<p>Un ruolo registrato cambia solo quando due controlli di fila concordano. Fino ad allora il dispositivo mantiene il suo ruolo, e un controller mantiene la sua lista di CAPs e radio. Una cattiva lettura dopo un riavvio trasformato controller di lavoro in <code>none</code> e spostato i loro client indietro su di loro (#365). Un controller in cui CAPsMAN è veramente spento mostra come <code>none</code> dopo il prossimo sondaggio lento (circa 5 minuti), o un secondo <strong>Traduzione:</strong>.</p>
+<h2 id="how-caps-are-matched-to-devices">Come CAPs sono abbinati ai dispositivi<a class="headerlink" href="#how-caps-are-matched-to-devices" title="Permanent link">&para;</a></h2>
+<p>Il controller enumera ogni radio che gestisce — locale e remoto — attraverso <code>/interface/wifi/radio</code>, ciascuno con una <code>radio-mac</code>. Quelle MACs sono abbinate a ogni interfaccia MAC nella rete.</p>
+<p>MAC piuttosto che l'indirizzo IP, deliberatamente: una MAC è l'identità hardware e la rete unica, mentre un indirizzo è unico solo all'interno di un dominio di trasmissione. Un'installazione con diversi segmenti che riutilizzano lo stesso indirizzo avrebbe altrimenti attribuito una radio al dispositivo sbagliato completamente.</p>
+<p>Due raffinazioni provengono da vere distribuzioni:</p>
+<ul>
+<li>Un controller <strong>rispecchia ogni interfaccia di CAP localmente</strong>, quindi la radio MAC di CAP appare in modo autentico su due dispositivi. Una radio che il controller segnala come <code>local: false</code> vive su una CAP per definizione, quindi il controller non è mai una risposta valida per esso.</li>
+<li>Una radio MAC spesso differisce dall'interfaccia del dispositivo MAC nell'ottavo finale, quindi la ricerca rientra in un prefisso a cinque ottetti mantenendo l'esatta OUI.</li>
+</ul>
+<p>Una CAP che è <strong>non</strong> nella rete è di superficie come non gestita piuttosto che nascosta — che è di solito il motivo per cui un punto di accesso sembra mancare.</p>
+<h2 id="what-you-get">Che cosa si ottiene<a class="headerlink" href="#what-you-get" title="Permanent link">&para;</a></h2>
+<p>La <strong>Pannello CAPsMAN</strong> sulla pagina Wireless elenca ogni controller con i punti di accesso che esso prevede, una riga per radio: l'AP vive su (collegato), nome dell'interfaccia, fornito SSID, canale operativo, client connessi e stato.</p>
+<p>Due dettagli sono letti dal controller piuttosto che dalla CAP, perché la CAP non li conosce:</p>
+<ul>
+<li><strong>SSID</strong> — tenuto sullo mirror del controller dell'interfaccia.</li>
+<li><strong>Conti dei client</strong> — una tabella di registrazione propria di CAP è vuota quando il traffico viene elaborato centralmente. I conti provengono dalla tabella di registrazione con ogni cliente attribuito alla sua radio seguendo <code>master-interface</code>, dal momento che i client si registrano sulla AP virtuale che trasporta la SSID piuttosto che sulla radio fisica.</li>
+</ul>
+<p><strong>I client sono visualizzati sul punto di accesso a cui sono collegati</strong>, anche quando il controller è quello che li elenca (#365). Con il traffico elaborato sul controller, la sua tabella di registrazione nomina ogni CAP radio dalla copia del controller (<code>WAP-5Ghz</code>). L'elenco client, i dettagli del cliente, il grafico della densità AP e la mappa della topologia mettono il client sulla CAP che la radio vive, sulla propria interfaccia CAP per esso (<code>wifi2_5Ghz</code>), con la via CAP come percorso di connessione. Un client su un AP virtuale, come un guest SSID, si sposta anche alla CAP e mantiene il nome dell'interfaccia del controller. Se la CAP non è una
+dispositivo gestito, il cliente rimane sul controller.</p>
+<p>Un controller con radio proprie (<code>controller_cap</code>) è elencato con i propri client. Le sue copie delle sue interfacce CAPs tengono i client CAPs, e quelle sono contate sulla CAPs.</p>
+<p><strong>Un controller senza radio non è un punto di accesso.</strong> Ha una sua sezione sulla pagina Wireless, e non è contata in <strong>Totale AP</strong> o elencata nella tabella <strong>Punti di accesso</strong>. In <strong>Utilizzo del canale</strong>, la copia del controller di una radio CAP viene lasciata fuori quando la CAP è un dispositivo gestito, dal momento che l'entrata di CAP mostra quella radio. Se la CAP non è gestita, la copia è l'unica vista di quella radio, quindi rimane, raggruppata sotto il suo controller.</p>
+<h2 id="write-protection">Protezione della scrittura<a class="headerlink" href="#write-protection" title="Permanent link">&para;</a></h2>
+<p>Una radio provvista è di proprietà del controller, quindi una scrittura locale a esso è o respinta o silenziosamente sostituita alla prossima disposizione — mentre l'API segnala il successo.</p>
+<p>Cinque percorsi rifiutano o saltano le radio provviste, nominando il controller nell'errore: la distribuzione di massa SSID, l'interfaccia creano, la modifica dell'interfaccia, l'eliminazione dell'interfaccia e la configurazione della rete degli ospiti.</p>
+<h2 id="set-up-capsman">Impostare CAPsMAN<a class="headerlink" href="#set-up-capsman" title="Permanent link">&para;</a></h2>
+<p><strong>Impostare CAPsMAN</strong> sulla pagina Wireless rende un dispositivo un controller con una SSID, su entrambe le bande o una, dalla richiesta di Ron in #438. Scegliere il dispositivo, quindi inserire:</p>
+<ul>
+<li><strong>SSID</strong> e <strong>password</strong> (WPA2, più WPA3 su wifi);</li>
+<li>i client Wi-Fi <strong>bridge</strong> si uniscono, sul controller e su ogni AP, quindi ogni AP ha bisogno di un bridge con questo nome;</li>
+<li>la <strong>Paese</strong>, opzionale, come RouterOS lo chiama (<code>United States</code>; MTM imposta il caso ogni CAPsMAN vuole);</li>
+<li><strong>radio</strong>: <strong>2.4 GHz e 5 GHz</strong>, <strong>2.4 GHz solo</strong> o <strong>5 GHz solo</strong>. Con entrambi, tick <strong>Un diverso SSID su 5 GHz</strong> per dare 5 GHz radio un nome proprio, con la stessa password;</li>
+<li><strong>ruolo</strong>: <strong>Controller e AP</strong>, dove le sue radio trasmettono anche la SSID (solo lalegacy CAPsMAN, vedi sotto), o <strong>Controller solo</strong>.</li>
+</ul>
+<p>Funziona sia su CAPsMAN, e chiede quale quando il dispositivo ha entrambi. Un controller wifi gestisce solo wifi-package AP, e un'eredità unica wireless AP.</p>
+<p>Cosa fa sul dispositivo:</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>wifi</th>
+<th>legacy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una configurazione di nome <code>mtm-capsman</code> con la SSID, password e bridge</td>
+<td><code>/interface wifi configuration</code></td>
+<td><code>/caps-man configuration</code>, con inoltro locale</td>
+</tr>
+<tr>
+<td>Una regola di provisioning, ha commentato <code>mtm capsman</code>, che lo dà ad ogni radio, o di una band's</td>
+<td><code>/interface wifi provisioning</code>, abbinamento <code>supported-bands</code></td>
+<td><code>/caps-man provisioning</code>, abbinamento <code>hw-supported-modes</code></td>
+</tr>
+<tr>
+<td>Una diversa SSID su 5 GHz solo: una seconda configurazione, <code>mtm-capsman-5ghz</code> e regola, ha commentato <code>mtm capsman 5ghz</code>, per 5 radio GHz; la prima regola poi prende 2.4 GHz</td>
+<td>gli stessi menu</td>
+<td>gli stessi menu</td>
+</tr>
+<tr>
+<td>CAPOMANO</td>
+<td><code>/interface wifi capsman</code></td>
+<td><code>/caps-man manager</code></td>
+</tr>
+<tr>
+<td>Controller e AP solo: il proprio CAP, appuntito a <code>127.0.0.1</code></td>
+<td>(non offerto)</td>
+<td><code>/interface wireless cap</code>, con i wlan della band scelta</td>
+</tr>
+</tbody>
+</table>
+<p>L'esecuzione di nuovo sullo stesso dispositivo cambia gli stessi elementi. Lasciare la password vuota per mantenere l'unica impostata. Passando a <strong>Controller solo</strong> si spegne la sua CAP, e le sue radio tornano alle proprie impostazioni. Il cambiamento viene eseguito sotto <a href="../change-guard/">Cambia la guardia</a>, e <strong>Cambiamenti di recensione</strong> mostra prima le scritture.</p>
+<ul>
+<li>Altri AP si uniscono accendendo la loro CAP, con scoperta sulla stessa rete. Il mago non li cambia.</li>
+<li>RouterOS utilizza la prima regola di provisioning che corrisponde a una radio. Con entrambe le bande, il dispositivo è già arrivato prima del nuovo, e il modulo lo dice. Con una band, la nuova regola va prima, in modo che le radio della band prendano la SSID e l'altra band continua a corrispondere le regole già lì. In questo modo si può provare una rete 5 GHz senza toccare la 2.4 GHz.</li>
+<li>Con una band e <strong>Controller e AP</strong> su CAPsMAN legacy, solo i wlans propri del dispositivo di quella band si uniscono al controller. I wlan dell'altra band tengono le loro impostazioni.</li>
+<li>Con una diversa SSID su 5 GHz, entrambe le regole vanno prima del dispositivo. Slegarlo, o scegliere una banda, rimuove nuovamente la regola e la configurazione 5 GHz.</li>
+<li>RouterOS applica regole di provisioning quando una radio si unisce. Su CAPsMAN legacy, quando le regole cambiano, la configurazione prevede le radio che hanno già aderito di nuovo, in modo da prendere la nuova SSID; i loro client ricollegano. Su wifi CAPsMAN, i punti di accesso che hanno già aderito prendono le nuove regole quando si collegano successivo.</li>
+<li>Un controller legacy che serve anche le proprie radio li conta come propri sulla pagina Wireless, i client inclusi, e Impostazioni wireless segna quei wlans <strong>CAPsMAN</strong> con la SSID il controller mette in aria.</li>
+</ul>
+<h2 id="current-limits">Limiti attuali<a class="headerlink" href="#current-limits" title="Permanent link">&para;</a></h2>
+<p><strong>Sul CAPsMAN wifi, il controller non serve le proprie radio.</strong> Un controller wifi non può gestire le proprie radio attraverso la propria CAP (la documentazione wifi di MikroTik dice così). RouterOS offre solo un modo per fornirli, <code>/interface wifi radio provision</code>. Questo sostituisce le impostazioni di ogni radio, il suo virtuale AP incluso, e non ritornano quando la regola va: su un test wAP ax, hanno dovuto essere ricostruiti da un backup. Così il mago offre solo <strong>Controller solo</strong> sul wifi. Per mettere le proprie radio del controller sulla SSID, impostarle a mano. Altri AP si uniscono come al solito,
+E CAPsMAN non e' interessato.</p>
+<p><strong>Modificare il provisioning, le configurazioni e le interfacce di un controller esistente non è offerto</strong>, a parte la configurazione sopra. Una configurazione CAPsMAN si applica ad ogni punto di accesso legato ad esso contemporaneamente — la versione a livello dei dispositivi del fallimento <a href="../change-guard/">Cambia la guardia</a> esiste per prevenire.</p>
+<h2 id="legacy-capsman">Legacy CAPsMAN<a class="headerlink" href="#legacy-capsman" title="Permanent link">&para;</a></h2>
+<p>Anche il CAPsMAN originale (<code>/caps-man</code>X, dal pacchetto <code>wireless</code>) è supportato (#250). Più vecchi 802.11n e 802.11ac gruppo 1 punti di accesso (RB951, hAP ac lite, cAP ac e simili) possono essere solo CAPs di questo, spesso gestiti da un CHR.</p>
+<ul>
+<li><strong>Controllore:</strong> un dispositivo con <code>/caps-man manager</code> abilitato è un controller, anche quando ha anche il nuovo menu <code>wifi</code>, come ogni dispositivo RouterOS 7.24. Un controller può eseguire sia CAPsMANs subito (più recente AP su uno, eredità AP sull'altro); entrambi sono letti, e le loro radio e client sono elencati insieme.</li>
+<li><strong>Radio e AP:</strong> letto da <code>/caps-man interface</code> e abbinato ai punti di accesso di MAC, allo stesso modo del nuovo CAPsMAN. La pagina Wireless e il pannello CAPsMAN li mostrano senza alcuna differenza.</li>
+<li><strong>Client:</strong> in base a CAPsMAN legacy solo il controller elenca i client (<code>/caps-man registration-table</code>); la tabella del punto di accesso rimane vuota. Sono letti dal controller con il loro segnale, il traffico e l'ultimo indirizzo conosciuto, chiamato dal commento dato loro quando DHCP non li nomina. Un cliente su una delle radio di un punto di accesso gestito viene mostrato su quel punto di accesso. Uno su un'interfaccia virtuale, o su un punto di accesso che non è gestito, è mostrato sul controller.</li>
+<li><strong>La CAP:</strong> un punto di accesso il cui <code>/interface wireless cap</code> è abilitato è un CAP. Le interfacce che porta al controller sono contrassegnate come gestite da CAPsMAN e mostrano la SSID dal controller piuttosto che le impostazioni proprie, inutilizzate dell'AP.</li>
+</ul>
+<p>I dispositivi classificati prima di questo è stato aggiunto vengono controllati ancora una volta, quindi un controller legacy esistente viene trovato dopo l'aggiornamento.</p>
+<p>Sviluppato contro #250 Il giornalista CHR e RB951Ui-2HnD uscita (RouterOS 7.24.5 ). Non e' stato eseguito contro RouterOS 6.</p>
+<h2 id="roaming-history">Storia del roaming<a class="headerlink" href="#roaming-history" title="Permanent link">&para;</a></h2>
+<p>La storia dell'associazione del cliente viene ricostruita dai registri dei punti di accesso a <code>GET /api/clients/:mac/roaming?range=24h</code>, e mostrata nella pagina dei dettagli del cliente.</p>
+<p>Roaming avviene tra sondaggi, quindi una vista basata su sondaggio non può mai vederlo — il registro è l'unico record che un cliente si è mosso, quando, e a quale segnale. Le sessioni sono ricostruite dalle linee di RouterOS, tra cui ogni gruppo o cambiamento AP e la ragione di disconnessione.</p>
+<p>Le sessioni con sei o più roam all'ora sono contrassegnate. Un client che rimbalza tra le radio di solito indica le soglie di roaming piuttosto che un cliente difettoso: le celle sovrapposte a segnale simile non danno alcun motivo per preferire uno.</p>
+<p>Nulla di nuovo è raccolto — questo legge gli eventi già raccolti, quindi funziona retroattivamente su qualsiasi storia di registro esiste. Richiede l'accesso alle associazioni per poter essere abilitato sui punti di accesso.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

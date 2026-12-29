@@ -1,3 +1,451 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>None./</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="None"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/"/>
+    </url>
+    <url>
+        <loc>Noneadoption/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneadoption/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/adoption/"/>
+    </url>
+    <url>
+        <loc>Noneai-connections/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneai-connections/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/ai-connections/"/>
+    </url>
+    <url>
+        <loc>Nonealerting/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonealerting/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/alerting/"/>
+    </url>
+    <url>
+        <loc>Noneantenna-aligner/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneantenna-aligner/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/antenna-aligner/"/>
+    </url>
+    <url>
+        <loc>Noneapi/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneapi/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/api/"/>
+    </url>
+    <url>
+        <loc>Nonearchitecture/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonearchitecture/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/architecture/"/>
+    </url>
+    <url>
+        <loc>Nonebackups/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonebackups/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/backups/"/>
+    </url>
+    <url>
+        <loc>Nonecapsman/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecapsman/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/capsman/"/>
+    </url>
+    <url>
+        <loc>Nonecellular/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecellular/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/cellular/"/>
+    </url>
+    <url>
+        <loc>Nonecertificates/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecertificates/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/certificates/"/>
+    </url>
+    <url>
+        <loc>Nonechange-guard/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonechange-guard/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/change-guard/"/>
+    </url>
+    <url>
+        <loc>Noneclients/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneclients/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/clients/"/>
+    </url>
+    <url>
+        <loc>Nonecommands/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecommands/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/commands/"/>
+    </url>
+    <url>
+        <loc>Noneconfiguration/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneconfiguration/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/configuration/"/>
+    </url>
+    <url>
+        <loc>Nonedevices/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonedevices/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/devices/"/>
+    </url>
+    <url>
+        <loc>Nonefirewall-events/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonefirewall-events/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/firewall-events/"/>
+    </url>
+    <url>
+        <loc>Nonefirmware/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonefirmware/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/firmware/"/>
+    </url>
+    <url>
+        <loc>Nonejump-hosts/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonejump-hosts/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/jump-hosts/"/>
+    </url>
+    <url>
+        <loc>Nonenetwork-services/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonenetwork-services/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/network-services/"/>
+    </url>
+    <url>
+        <loc>Noneplatform-backup/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneplatform-backup/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/platform-backup/"/>
+    </url>
+    <url>
+        <loc>Nonerelease-notes/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonerelease-notes/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/release-notes/"/>
+    </url>
+    <url>
+        <loc>Nonescaling/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonescaling/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/scaling/"/>
+    </url>
+    <url>
+        <loc>Nonesecurity/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesecurity/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/security/"/>
+    </url>
+    <url>
+        <loc>Nonesessions/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesessions/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/sessions/"/>
+    </url>
+    <url>
+        <loc>Nonesites/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesites/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/sites/"/>
+    </url>
+    <url>
+        <loc>Nonessh-keys/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonessh-keys/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/ssh-keys/"/>
+    </url>
+    <url>
+        <loc>Nonesso-oidc/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesso-oidc/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/sso-oidc/"/>
+    </url>
+    <url>
+        <loc>Nonetopology/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonetopology/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/topology/"/>
+    </url>
+    <url>
+        <loc>Nonetraffic/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonetraffic/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/traffic/"/>
+    </url>
+    <url>
+        <loc>Noneuser-manager/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneuser-manager/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/user-manager/"/>
+    </url>
+    <url>
+        <loc>Nonewireless/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonewireless/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/wireless/"/>
+    </url>
+    <url>
+        <loc>Noneit/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="None"/>
+    </url>
+    <url>
+        <loc>Noneit/adoption/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/adoption/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneadoption/"/>
+    </url>
+    <url>
+        <loc>Noneit/ai-connections/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/ai-connections/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneai-connections/"/>
+    </url>
+    <url>
+        <loc>Noneit/alerting/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/alerting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonealerting/"/>
+    </url>
+    <url>
+        <loc>Noneit/antenna-aligner/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/antenna-aligner/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneantenna-aligner/"/>
+    </url>
+    <url>
+        <loc>Noneit/api/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneapi/"/>
+    </url>
+    <url>
+        <loc>Noneit/architecture/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonearchitecture/"/>
+    </url>
+    <url>
+        <loc>Noneit/backups/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/backups/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonebackups/"/>
+    </url>
+    <url>
+        <loc>Noneit/capsman/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/capsman/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecapsman/"/>
+    </url>
+    <url>
+        <loc>Noneit/cellular/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/cellular/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecellular/"/>
+    </url>
+    <url>
+        <loc>Noneit/certificates/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/certificates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecertificates/"/>
+    </url>
+    <url>
+        <loc>Noneit/change-guard/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/change-guard/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonechange-guard/"/>
+    </url>
+    <url>
+        <loc>Noneit/clients/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/clients/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneclients/"/>
+    </url>
+    <url>
+        <loc>Noneit/commands/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/commands/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonecommands/"/>
+    </url>
+    <url>
+        <loc>Noneit/configuration/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneconfiguration/"/>
+    </url>
+    <url>
+        <loc>Noneit/devices/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/devices/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonedevices/"/>
+    </url>
+    <url>
+        <loc>Noneit/firewall-events/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/firewall-events/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonefirewall-events/"/>
+    </url>
+    <url>
+        <loc>Noneit/firmware/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/firmware/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonefirmware/"/>
+    </url>
+    <url>
+        <loc>Noneit/jump-hosts/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/jump-hosts/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonejump-hosts/"/>
+    </url>
+    <url>
+        <loc>Noneit/network-services/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/network-services/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonenetwork-services/"/>
+    </url>
+    <url>
+        <loc>Noneit/platform-backup/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/platform-backup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneplatform-backup/"/>
+    </url>
+    <url>
+        <loc>Noneit/release-notes/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/release-notes/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonerelease-notes/"/>
+    </url>
+    <url>
+        <loc>Noneit/scaling/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/scaling/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonescaling/"/>
+    </url>
+    <url>
+        <loc>Noneit/security/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesecurity/"/>
+    </url>
+    <url>
+        <loc>Noneit/sessions/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/sessions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesessions/"/>
+    </url>
+    <url>
+        <loc>Noneit/sites/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/sites/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesites/"/>
+    </url>
+    <url>
+        <loc>Noneit/ssh-keys/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/ssh-keys/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonessh-keys/"/>
+    </url>
+    <url>
+        <loc>Noneit/sso-oidc/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/sso-oidc/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesso-oidc/"/>
+    </url>
+    <url>
+        <loc>Noneit/topology/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/topology/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonetopology/"/>
+    </url>
+    <url>
+        <loc>Noneit/traffic/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/traffic/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonetraffic/"/>
+    </url>
+    <url>
+        <loc>Noneit/user-manager/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/user-manager/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Noneuser-manager/"/>
+    </url>
+    <url>
+        <loc>Noneit/wireless/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="it" href="Noneit/wireless/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonewireless/"/>
+    </url>
 </urlset>

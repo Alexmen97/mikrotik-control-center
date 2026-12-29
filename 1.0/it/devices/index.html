@@ -1,0 +1,3497 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../clients/">
+      
+      
+        
+          <link rel="alternate" href="../../devices/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Dispositivi - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#devices" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dispositivi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../devices/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#adding-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiunta di dispositivi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aggiunta di dispositivi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devices-without-the-api-enabled-ssh-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi con API disattivata (solo SSH)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indirizzi IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importing-from-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importazione da CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credenziali dei dispositivi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Credenziali dei dispositivi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-the-login-for-many-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificare le credenziali di più dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-routeros-login-the-manager-uses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credenziali RouterOS usate dalla console
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-device-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elenco dei dispositivi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Elenco dei dispositivi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#device-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nomi di dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colori di stato
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Colori di stato">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Salute dell'hardware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devices-that-go-offline-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi che vanno offline di proposito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#availability-uptime-and-reboots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disponibilità, uptime e riavviamenti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resetting-a-devices-outage-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ripristinare il conteggio di un dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schede del dispositivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schede del dispositivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#editing-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifica delle impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indirizzi IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bandwidth-queues-and-fasttrack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coda di larghezza di banda e FastTrack
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grafici del dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole firewall rapide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regole firewall rapide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#brute-force-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protezione contro la forza bruta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Zone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#turning-zones-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zone di rotazione su
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le regole
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applying" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applicare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#while-zones-are-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mentre le zone sono in corso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ports-and-the-faceplate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Porte e la placca
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Porte e la placca">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-ports-mtu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una porta MTU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-cycling-a-poe-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alimentare una porta PoE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-a-ports-vlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifica della VLAN di una porta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-ports-between-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Porte traslocanti tra bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vlans-in-the-switch-chips-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLAN nella tabella del chip di commutazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vlan-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        interfacce VLAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ponti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q-in-q-and-mvrp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-in-Q e MVRP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-ports-spanning-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'albero di una porta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8021x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        802.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-between-vlans-in-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing tra VLAN in hardware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Itinerari
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Itinerari">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole di routine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strumenti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Strumenti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#torch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Torcia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Admin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#syncing-and-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sincronizzazione e inquinamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#adding-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiunta di dispositivi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aggiunta di dispositivi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devices-without-the-api-enabled-ssh-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi con API disattivata (solo SSH)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indirizzi IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importing-from-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importazione da CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credenziali dei dispositivi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Credenziali dei dispositivi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-the-login-for-many-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificare le credenziali di più dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-routeros-login-the-manager-uses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credenziali RouterOS usate dalla console
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-device-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elenco dei dispositivi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Elenco dei dispositivi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#device-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nomi di dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colori di stato
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Colori di stato">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-health" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Salute dell'hardware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devices-that-go-offline-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi che vanno offline di proposito
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#availability-uptime-and-reboots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disponibilità, uptime e riavviamenti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resetting-a-devices-outage-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ripristinare il conteggio di un dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schede del dispositivo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schede del dispositivo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#editing-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifica delle impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indirizzi IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bandwidth-queues-and-fasttrack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coda di larghezza di banda e FastTrack
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grafici del dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-firewall-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole firewall rapide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regole firewall rapide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#brute-force-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protezione contro la forza bruta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Zone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#turning-zones-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zone di rotazione su
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le regole
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applying" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applicare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#while-zones-are-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mentre le zone sono in corso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ports-and-the-faceplate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Porte e la placca
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Porte e la placca">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-ports-mtu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una porta MTU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-cycling-a-poe-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alimentare una porta PoE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-a-ports-vlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifica della VLAN di una porta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-ports-between-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Porte traslocanti tra bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vlans-in-the-switch-chips-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLAN nella tabella del chip di commutazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vlan-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        interfacce VLAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ponti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q-in-q-and-mvrp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q-in-Q e MVRP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-ports-spanning-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'albero di una porta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8021x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        802.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-between-vlans-in-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing tra VLAN in hardware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Itinerari
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Itinerari">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole di routine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strumenti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Strumenti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#torch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Torcia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Admin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#syncing-and-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sincronizzazione e inquinamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="devices">Dispositivi<a class="headerlink" href="#devices" title="Permanent link">&para;</a></h1>
+<p>L'elenco dei dispositivi è il punto di partenza per gestire la rete. Questa guida spiega come aggiungere dispositivi, cosa mostra ogni scheda e quali operazioni modificano la configurazione.</p>
+<h2 id="adding-devices">Aggiunta di dispositivi<a class="headerlink" href="#adding-devices" title="Permanent link">&para;</a></h2>
+<p>Usa <strong>Sistemi wireless</strong> per bridge PTP/PtMP esterni, antenne e CPE. La pagina offre un filtro dedicato e la scheda <strong>Allineamento antenna</strong> per monitorare entrambe le estremità del collegamento. Puoi riclassificare un dispositivo in Modifica dispositivo. Vedi la <a href="../antenna-aligner/">guida all'allineamento</a>.</p>
+<p><strong>Dispositivi → Scopri</strong> rileva gli apparati MikroTik visibili ai dispositivi gestiti tramite LLDP, CDP e MNDP. Con <strong>Adotta dispositivo</strong> la piattaforma configura prima gli apparati alle impostazioni di fabbrica e registra direttamente quelli già configurati. Vedi <a href="../adoption/">Adozione dei dispositivi</a>.</p>
+<p>Se il rilevamento non trova il dispositivo, usa <strong>+ Aggiungi dispositivo</strong>. Inserisci l'indirizzo e le credenziali. Puoi scegliere un <a href="#device-credentials">profilo di credenziali</a> per riutilizzare nome utente e password.</p>
+<p>In <strong>Sito</strong> seleziona il <a href="../sites/">sito</a> di destinazione. La console propone quello corrente o il primo del gruppo visualizzato. Un account con accesso all'intera rete può scegliere <strong>Nuovo sito…</strong> e associarlo a un gruppo (cliente) nuovo o esistente (#306). Se esiste un solo sito, compare <strong>Aggiungi a un nuovo sito…</strong>. Il sito resta disponibile anche se l'aggiunta del dispositivo fallisce. Usa lo stesso nome al prossimo tentativo.</p>
+<p>Puoi usare un IP LAN, un IP pubblico, un indirizzo IPv6 o un nome host (DNS locale o DDNS del router tramite <code>/ip cloud</code>). Se incolli un URL completo come <code>https://203.0.113.5:8729/</code>, la console riporta automaticamente la porta nel campo Porta API. Anche l'API accetta un indirizzo con porta, purché non sia indicata una seconda porta diversa.</p>
+<p>Lascia vuoto il campo <strong>Porta API</strong> per provare <strong>prima API-SSL (8729)</strong>. La console passa all'API in chiaro (8728) solo se API-SSL è disattivata, bloccata dal firewall o priva di certificato. Se API-SSL rifiuta l'accesso o presenta un certificato diverso da quello memorizzato, la console interrompe il tentativo. Prima della versione 1.0.1 la console provava entrambe le porte contemporaneamente e trasmetteva la password in chiaro anche quando API-SSL funzionava. Se specifichi una porta direttamente o nel profilo di credenziali, la console la usa. L'API in chiaro invia le credenziali a ogni interrogazione. Puoi passare ad API-SSL dalla <a href="../security/#encrypted-management-api-ssl">pagina Sicurezza</a>, dove sono elencati i dispositivi sulla porta 8728. Se scegli la porta 8728 per un indirizzo pubblico, compare un avviso.</p>
+<p><strong>Forza aggiunta senza verificare la connettività</strong> salva il dispositivo con lo stato sconosciuto senza connettersi. Se no API la porta è stata specificata nel modulo, indirizzo o preimpostazione delle credenziali, memorizza la porta <code>0</code> fino a quando un sondaggio può connettersi: il sondaggio prova API-SSL prima, poi la API in chiaro quando API-SSL non è disponibile, e salva la porta di lavoro. Un esplicito API-SSL la scelta utilizza la sua porta standard corrispondente invece. Una porta specificata viene mantenuta come indicato. Se <strong>La API non è ancora abilitata su questo dispositivo</strong> è anche legato, il primo sondaggio utilizza invece SSH; i sondaggi successivi riprendono l'API come descritto di seguito.</p>
+<p>Sul primo collegamento di successo, un seriale del dispositivo <strong>forza-aggiunto</strong> viene controllato prima che venga raccolto. I sondaggi falliti lo lasciano sconosciuto e in attesa fino a quando non si collega; le statistiche di inquinamento conservano i dettagli di guasto. I controlli di sincronizzazione manuale e API sono disponibili dopo che il primo sondaggio ha successo. Se corrisponde a un dispositivo nello stesso sito, il nuovo record viene rimosso quando il dispositivo esistente è online. In caso contrario, le nuove impostazioni di connessione vengono unite nel record esistente, mantenendo la sua storia e combinando i tag; il nuovo record viene rimosso. Un dispositivo esistente disabilitato rimane disabilitato. Abbinamenti in un altro sito, più partite o conflitti
+pin di identità disabilitare il nuovo dispositivo e registrare un evento per un amministratore invece. Se il dispositivo non segnala un seriale, nessun duplicato può essere identificato in questo modo.</p>
+<p>Quando si entra in una porta, una scatola <strong>API-SSL (crittografato)</strong> appare sotto di essa. È legato per 8729 e chiaro per qualsiasi altro porta. Segnalalo quando api-ssl viene eseguito su un'altra porta: una porta inoltrata attraverso NAT per raggiungere diversi dispositivi dietro un indirizzo, ad esempio, o una rete in cui 8729 è bloccata (#257). La scatola è anche in Modifica dispositivo. Prima di 0.46.0, qualsiasi porta diversa da 8729 è stata presa per essere la semplice API, e il dispositivo ha registrato errori TLS. I porti al di fuori del 1–65535 sono rifiutati.</p>
+<h3 id="devices-without-the-api-enabled-ssh-only">Dispositivi con API disattivata (solo SSH)<a class="headerlink" href="#devices-without-the-api-enabled-ssh-only" title="Permanent link">&para;</a></h3>
+<p>Molte flotte iniziano con i servizi RouterOS API (<code>api</code>, <code>api-ssl</code>) disattivati. Tick <strong>La API non è ancora abilitata su questo dispositivo</strong> in Add Device, o mettere <code>yes</code> nella colonna <code>ssh_only</code> di una <a href="#importing-from-csv">CSV Importazione</a> (#174).</p>
+<p>A meno che non venga selezionato l'aggiunta di forza, la console prova prima l'API, e se risponde, il dispositivo viene aggiunto normalmente. Se non lo fa, la console accede invece a più di SSH. Questo legge l'identità del dispositivo, il modello, la versione RouterOS e il numero di serie (il serial cattura ancora i duplicati), e pin la sua chiave host SSH. Lo stesso login viene utilizzato per SSH ora e provato sul API più tardi. Anche una preimpostazione delle credenziali funziona: SSH il login viene utilizzato, o il suo API login quando non ha SSH Uno. Con forza aggiungere, nessuna connessione viene controllata fino al primo sondaggio, che utilizza SSH.</p>
+<p>Il dispositivo è elencato come <strong>SSH ONLY</strong> nella colonna API. Fino a quando l'API è attiva:</p>
+<ul>
+<li>Comandi alla rinfusa <strong>Questi lavori:</strong>, modelli di comando, terminale, backup e cronologia di configurazione. La console controlla tramite SSH ogni minuto che il dispositivo è in funzione. Un outage avvisa come al solito, e il nome, la versione e il modello rimangono corrente.</li>
+<li><strong>Questi aspettano l'API:</strong> stato live e grafici, client, porte, VLAN e le altre schede del dispositivo, aggiornamenti del firmware e Change Guard. La pagina del dispositivo mostra solo Panoramica e storia di conflitto, con una nota che spiega il perché.</li>
+</ul>
+<p>Per attivare l'API, eseguire un comando o un modello di massa su questi dispositivi con <strong>Cambia la guardia</strong>, poiché Change Guard ha bisogno dell'API stessa. Per esempio:</p>
+<div class="highlight"><pre><span></span><code>/ip service enable api-ssl
+</code></pre></div>
+<p>È inoltre possibile creare un utente separato per la console allo stesso tempo. Se lo fai, impostalo come login API del dispositivo in Modifica dispositivo.</p>
+<p>La console prova l'API ogni minuto, o ogni 15 minuti dopo un login rifiutato, quindi una password sbagliata non riempie il registro del router. Una volta API risposte, il dispositivo diventa ordinario: API-SSL è preferito, il suo certificato è pinned, un'avvio completo della sincronizzazione, e un evento è registrato. <strong>Check API</strong> sulla pagina del dispositivo prova subito e dice perché ha fallito, se lo ha fatto.</p>
+<h3 id="ipv6-addresses">Indirizzi IPv6<a class="headerlink" href="#ipv6-addresses" title="Permanent link">&para;</a></h3>
+<p>Immettere un indirizzo IPv6 con o senza staffe: <code>2001:db8::1</code> e <code>[2001:db8::1]</code> sia il lavoro, e <code>[2001:db8::1]:8729</code> mette 8729 nel campo API Port.</p>
+<p>Raggiungere i dispositivi IPv6 è <strong>off by default</strong>, perché cambia come Docker imposta la rete dell'host. Accendere solo se si dispone di dispositivi è possibile raggiungere solo su IPv6.</p>
+<p><strong>Prima di accenderlo</strong>, controlla l'host:</p>
+<ul>
+<li><strong>Ha IPv6 stesso.</strong> Se <code>curl -6 https://ipv6.google.com</code> non riesce sull'host, la console non può raggiungere nemmeno i dispositivi IPv6.</li>
+<li><strong>Docker 27 o più tardi.</strong> Check con <code>docker version</code>.</li>
+<li><strong><code>accept_ra=2</code> sulla sua interfaccia di rete.</strong> Docker consente l'inoltro di IPv6 quando crea una rete IPv6 e la maggior parte delle distribuzioni Linux smette di accettare annunci di router. Un host che ottiene il suo indirizzo IPv6 e il suo percorso predefinito automaticamente può perdere la propria connettività IPv6. Impostare <code>accept_ra</code> a 2 lo mantiene, ad esempio per <code>eth0</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">'net.ipv6.conf.eth0.accept_ra = 2'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/sysctl.d/99-docker-ipv6.conf
+sudo<span class="w"> </span>sysctl<span class="w"> </span>--system
+</code></pre></div>
+<p>Gli host con un indirizzo IPv6 statico e un gateway non hanno bisogno di questo.</p>
+<p><strong>Per accenderlo</strong>, aggiungi questa linea a <code>.env</code> accanto al tuo file di composizione:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">ENABLE_IPV6</span><span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>poi ricreare lo stack. I tuoi dati sono conservati, e la console è a terra per circa un minuto:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+<p>Con le immagini pre-costruite, aggiungere <code>-f docker-compose.ghcr.yml</code> a entrambi i comandi.</p>
+<p>Per disattivarlo, rimuovere la riga ed eseguire gli stessi due comandi.</p>
+<p>L'interfaccia web UI (nginx) e il backend ascoltano sia IPv4 che IPv6 all'interno dei loro contenitori ogni volta che il kernel dell'host ha IPv6, sia che questa impostazione sia attiva. Con esso, accettano connessioni IPv6 direttamente, tra cui da un proxy inverso del proprio. Su un host avviato con IPv6 disabilitati ascoltano solo IPv4.</p>
+<p>Utilizzare <code>down</code> poi <code>up</code> piuttosto che semplicemente <code>up -d</code>. Docker deve ricostruire la rete quando questa impostazione cambia. Le versioni Compose recenti lo fanno su una semplice <code>up -d</code>, ma quelle più vecchie possono mantenere la vecchia rete e non applicare il cambiamento. <code>down</code> poi <code>up</code> funziona su tutti loro.</p>
+<p>I dispositivi IPv4 funzionano allo stesso modo.</p>
+<div class="admonition note">
+<p class="admonition-title">Raggiungibile su un VPN ma non sopra il suo IP pubblico?</p>
+<p>La lista <code>IP → Services</code>X di RouterOS limita ogni servizio (<code>api</code>, <code>api-ssl</code>) da una lista di indirizzi <strong>"Available From"</strong>. Accetta la connessione TCP da qualsiasi luogo, quindi silenziosamente lo abbassa mid-login se la fonte non è in quella lista — che si presenta qui come "Il dispositivo ha chiuso la connessione durante il login," non un normale errore rifiutato / timed-out. Se un dispositivo si collega a fine WireGuard (o un altro VPN) ma non dal suo IP pubblico, controlla quel campo: o aggiunge la gamma raggiungibile, o lasciala limitata e continuare a usare la VPN, che è la scelta più sicura per la gestione di Internet.</p>
+</div>
+<p><strong>Provare</strong> esegue una rinfusa aggiungere in ogni dispositivo scoperto come un lavoro lato server. Sopravvive a una scheda del browser chiusa e segnala i progressi e i guasti per dispositivo.</p>
+<p>Un dispositivo scoperto che è già gestito è contrassegnato <strong>gestito</strong> con il nome di quel dispositivo, e non è offerto per l'aggiunta. È riconosciuto da uno qualsiasi del suo MACs ovunque, o dal suo indirizzo o nome quando il dispositivo gestito è nello stesso sito del dispositivo che l'ha sentito, o ha raggiunto lo stesso modo (lo stesso host intermedio, o entrambi direttamente). Così i siti dietro i propri host intermedio possono riutilizzare gli stessi indirizzi privati: i dispositivi di un nuovo sito non sono presi per un altro sito (#640).</p>
+<h3 id="importing-from-csv">Importazione da CSV<a class="headerlink" href="#importing-from-csv" title="Permanent link">&para;</a></h3>
+<p><strong>Importazione CSV</strong> nella pagina Dispositivi aggiunge fino a 500 dispositivi da un foglio di calcolo.</p>
+<ol>
+<li>Nella finestra di dialogo import, fare clic su <strong>Scarica il modello</strong>.</li>
+<li>Aprila in Excel o Google Sheets. Ha una colonna per campo e alcune righe di esempio.</li>
+<li>Sostituisci le righe di esempio con i tuoi dispositivi, uno per riga, e salvare come CSV.</li>
+<li>Scegliere il file nella stessa finestra di dialogo.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Colonna</th>
+<th>Requisito</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip_address</code></td>
+<td>Obbligatorio</td>
+<td>L'indirizzo IP del dispositivo o il nome host</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Facoltativo</td>
+<td>Se vuoto usa l'indirizzo</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Facoltativo</td>
+<td><code>router</code>, <code>switch</code>, <code>ap</code>, <code>wisp</code> o <code>other</code>.</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>Credenziali</td>
+<td>Il nome di un salvato <a href="#device-credentials">preimpostazione delle credenziali</a></td>
+</tr>
+<tr>
+<td><code>username</code>, <code>password</code></td>
+<td>Credenziali</td>
+<td>Il login RouterOS, se non si utilizza una preimpostazione</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>Facoltativo</td>
+<td>La porta API. Prova a vuoto API-SSL (8729), poi 8728</td>
+</tr>
+<tr>
+<td><code>api_ssl</code></td>
+<td>Facoltativo</td>
+<td><code>yes</code> quando <code>port</code> corre api-ssl su una porta diverso da 8729, <code>no</code> per la API in chiaro su 8729</td>
+</tr>
+<tr>
+<td><code>ssh_username</code>, <code>ssh_password</code></td>
+<td>Facoltativo</td>
+<td>Solo se SSH utilizza un login diverso. Se vuoto usa le credenziali precedenti</td>
+</tr>
+<tr>
+<td><code>ssh_only</code></td>
+<td>Facoltativo</td>
+<td><code>yes</code> quando l'API non è ancora abilitata; vedi <a href="#devices-without-the-api-enabled-ssh-only">SSH solo</a></td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>Facoltativo</td>
+<td>I tag esistenti. Creali sotto Impostazioni → Tag primo</td>
+</tr>
+<tr>
+<td><code>site</code></td>
+<td>Facoltativo</td>
+<td>Il <a href="../sites/">sito</a> si unisce, per nome, a uno che non esiste ancora (conti a tutto il mondo).</td>
+</tr>
+<tr>
+<td><code>site_group</code></td>
+<td>Facoltativo</td>
+<td>Il <a href="../sites/#groups">gruppo</a> (cliente) un nuovo sito entra, fatto se è nuovo. Leggi anche come <code>customer</code> o <code>client</code></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>Facoltativo</td>
+<td>Tutto quello che ti piace</td>
+</tr>
+</tbody>
+</table>
+<p>Una colonna <code>group</code> viene letta come tag, come sempre è stato; la finestra di dialogo lo dice. Il gruppo di un sito che già esiste è lasciato così com'è. La finestra di dialogo elenca i siti che un'importazione farà.</p>
+<p>Per diversi tag su un dispositivo, separarli con una barra verticale: <code>branch|lab</code>.</p>
+<p>Ogni dispositivo ha bisogno di un login: un preset, o un nome utente e una password. Una riga <code>ssh_only</code> può invece usare <code>ssh_username</code> e <code>ssh_password</code>. <code>port</code> e <code>ssh_port</code> possono essere aggiunti come colonne supplementari se le tue non sono le impostazioni predefinite (8728 e 22).</p>
+<p>Il file viene controllato prima che venga inviato qualcosa. Ogni riga mostra come pronto, saltato o un problema, con il motivo. Le righe saltate sono:</p>
+<ul>
+<li>dispositivi già gestiti</li>
+<li>le righe di esempio del modello, se sono state lasciate in (utilizzano <code>192.0.2.x</code>, un intervallo di indirizzi riservato per esempi)</li>
+</ul>
+<p>Le colonne possono essere separate da virgole, semicoloni (che Excel utilizza in molti paesi) o schede. Le colonne sconosciute sono elencate e ignorate.</p>
+<p>L'importazione viene eseguita come lo stesso lavoro lato server di <strong>Provare</strong>, in modo che la scheda può essere chiusa.</p>
+<div class="admonition note">
+<p class="admonition-title">Le credenziali vengono memorizzate crittografate</p>
+<p>Le password API sono criptate a riposo con la chiave di <code>ENCRYPTION_KEY</code>. Perdere tale chiave significa re-entrare ogni password del dispositivo; vedere <a href="../configuration/">Configurazione</a>.</p>
+</div>
+<h2 id="device-credentials">Credenziali dei dispositivi<a class="headerlink" href="#device-credentials" title="Permanent link">&para;</a></h2>
+<p><strong>Operazioni → Credenziali</strong> detiene le credenziali preset: un nome utente e password RouterOS (e facoltativamente SSH login) salvati una volta e raccolti quando si aggiungono i dispositivi. Le password sono crittografate e non sono mai inviate al browser.</p>
+<p>Una preimpostazione è <strong>a livello di rete</strong> o appartiene a <strong>un sito</strong>:</p>
+<ul>
+<li>Gli amministratori dei dispositivi gestiscono ogni preset. Un amministratore del sito gestisce i preset dei siti che amministrano.</li>
+<li>Il preset di un sito è offerto solo, e accettato solo, per i dispositivi in quel sito. Il dispositivo Add, importazione CSV e Prova Tutte le finestre di dialogo elencano preset a livello di rete e quelli del sito il nuovo dispositivo si unisce (il sito selezionato, o il sito predefinito quando nessuno è).</li>
+<li><strong>Accesso operatore</strong> off rende un preimpostato utilizzabile solo da amministratori: amministratori dei dispositivi per preset a livello di rete, e amministratori di quel sito per la preimpostazione di un sito. Un nuovo preset inizia con esso off, così gli operatori possono utilizzare uno solo una volta che un amministratore lo accende.</li>
+<li>I nomi sono unici all'interno di un sito, quindi l'importazione CSV corrisponde a un nome preimpostato contro i preimpostati di quel sito e quelli di tutta la rete.</li>
+<li>Con un sito o un gruppo scelto nel selettore del sito, l'elenco mostra i suoi preset e quelli a livello dei dispositivi, e dice quanti nasconde. Un nuovo preset inizia nel sito scelto.</li>
+</ul>
+<p>Prima che i preimpostati 0.30.0 fossero a livello di rete solo e vivevano sotto Impostazioni.</p>
+<p><strong>Modifica del dispositivo</strong> offre le stesse preset (#259): selezionando uno sostituisce il login del dispositivo, SSH login incluso, con il preset. La console entra con esso prima, e nulla viene salvato se questo non riesce.</p>
+<p><strong>Modifica dell'indirizzo o delle porte di un dispositivo.</strong> Chiunque tranne un amministratore dei dispositivi deve entrare nel dispositivo API password (o scegliere una preimpostazione) per spostarla in un altro indirizzo, API porta o porta SSH porta, o per girare API-SSL off, e le password salvate rimanere indietro: dopo la mossa il dispositivo ha solo le password inserite con esso, e SSH utilizza il API password a meno che una SSH la password è stata inserita anche (cambiando solo il API la porta lascia SSH login da solo). Quindi spostare un dispositivo non può inviare le sue password salvate a un host qualcun altro funziona, nemmeno uno dietro una porta inoltrata. Un amministratore dei dispositivi può spostare un dispositivo con le sue password salvate. Prima di 1.0.1 qualsiasi API
+la password è stata accettata e la password salvata SSH è andata al nuovo indirizzo.</p>
+<h3 id="changing-the-login-for-many-devices">Modificare le credenziali di più dispositivi<a class="headerlink" href="#changing-the-login-for-many-devices" title="Permanent link">&para;</a></h3>
+<p>Selezionare i dispositivi nell'elenco dei dispositivi e scegliere <strong>Cambia login...</strong> nella barra sopra di esso (#259). Scegli un preset o digita un nome utente e una password (opzionalmente un SSH login troppo). Questo cambia il login che la console utilizza, non nulla sui dispositivi. Ogni dispositivo è collegato con il nuovo login prima, e mantiene il suo attuale se ciò non funziona; il risultato elenca ogni dispositivo e perché qualsiasi è stato lasciato da solo. I preimpostazioni sono offerti solo quando il sito di ogni dispositivo selezionato può utilizzarli.</p>
+<p>Un uso tipico: i dispositivi aggiunti con un login amministratore condiviso, poi spostati a un utente manager dedicato una volta che l'utente esiste su di loro.</p>
+<h3 id="the-routeros-login-the-manager-uses">Credenziali RouterOS usate dalla console<a class="headerlink" href="#the-routeros-login-the-manager-uses" title="Permanent link">&para;</a></h3>
+<p>Dare alla console un utente RouterOS nel gruppo integrato <strong><code>full</code></strong>. Legge e modifica la configurazione sul API, prende i backup, aggiorna il firmware ed esegue i comandi di rinfusa, e tra di loro quelli hanno bisogno della maggior parte delle autorizzazioni di RouterOS.</p>
+<p><a href="../change-guard/">Cambia la guardia</a> in particolare ha bisogno del permesso <strong><code>policy</code></strong>. Prima di ogni cambiamento protetto salva un punto di ripristino con <code>/system backup save</code>, che RouterOS rifiuta senza <code>policy</code>, e la riverte che gli orari vengono eseguiti con le autorizzazioni dell'utente che lo ha creato. Il gruppo di RouterOS 7 integrato nel gruppo <strong><code>write</code></strong> ha ogni permesso tranne <code>policy</code> e <code>ftp</code>, quindi con un utente <code>write</code> il punto di ripristino non riesce con "le autorizzazioni non bastate" e:</p>
+<ul>
+<li>modifiche protette sono applicate senza ripristino automatico, e il risultato dice così: <em>Applicato senza protezione ripristino automatico: Non potrebbe braccio ripristino automatico su questo dispositivo (non abbastanza autorizzazioni (9))</em>;</li>
+<li>i cambiamenti che potrebbero tagliare la console fuori sono rifiutati piuttosto che applicati non protetti.</li>
+</ul>
+<p>Un utente del gruppo <code>read</code> può essere monitorato ma non modificato.</p>
+<p>Per controllare un dispositivo, eseguire <code>/user print</code> e guardare il gruppo dell'utente la console accede come. Per risolverlo, <code>/user set [find name=&lt;user&gt;] group=full</code>. Se si preferisce utilizzare un gruppo di proprio, Change Guard ha bisogno di <code>read</code>, <code>write</code>, <code>test</code>, <code>api</code> e <code>policy</code> (testato su RouterOS 7.24.5: salvare il punto di ripristino, e un revert lo spara e ripristinarlo).</p>
+<p>Se il login deve rimanere nel gruppo <code>write</code>, impostare <strong>Impostazioni → General → Cambia Guardia → Come si ritorsce</strong> a <strong>Destinato, nessun riavvio</strong> (<a href="../change-guard/#settings">modalità script</a>): non ha bisogno del permesso <code>policy</code>X e non riavvia mai. Cambia la modalità script non copre ancora bisogno di un punto di ripristino binario, in modo che coloro che rimangono non protetti per un utente <code>write</code>.</p>
+<h2 id="the-device-list">Elenco dei dispositivi<a class="headerlink" href="#the-device-list" title="Permanent link">&para;</a></h2>
+<p>Filtra per stato, tipo, tag, rack o posizione, e ordina per qualsiasi colonna. La casella di ricerca corrisponde a nome, indirizzo, seriale e MAC. <strong>Tutti</strong> cancella lo stato e il tipo di filtro AP/SW/RTR; fare clic sul tipo selezionato lo cancella anche.</p>
+<p>Due colonne mostrano come la console raggiunge ogni dispositivo, e ciascuna ha un filtro:</p>
+<ul>
+<li><strong>API</strong>: <strong>SSL</strong> per API-SSL (8729, o un'altra porta impostata a API-SSL), <strong>PLAIN</strong> per l'API non crittografata (8728). Vedi <a href="../security/#encrypted-management-api-ssl">Gestione crittografata</a>.</li>
+<li><strong>Accedi</strong> : <strong>P</strong> quando la console ha solo la password, <strong>PW+ KEY</strong> quando ha anche verificato <a href="../ssh-keys/">SSH chiave</a> ( SSH poi utilizza la chiave), <strong>KEY</strong> per una chiave senza password.</li>
+</ul>
+<p>L'elenco aggiorna da solo come finitura sondaggi; non c'è bisogno di ricaricare.</p>
+<p>L'icona di alimentazione sulla riga di un dispositivo lo riavvia, dopo una conferma (#292). Non è offerto per un dispositivo aggiunto solo su SSH.</p>
+<p><strong>Colonne</strong> alla fine della barra del filtro mostra o nasconde colonne, a parte il punto di stato, il nome e i pulsanti di azione (#283). Trascinare il bordo destro dell'intestazione di una colonna per renderlo più ampio o più stretto, e fare doppio clic su quel bordo per rimetterlo indietro. <strong>Ripristina le colonne</strong> ripristina i valori predefiniti. La scelta è ricordata nel vostro browser.</p>
+<h3 id="device-names">Nomi di dispositivo<a class="headerlink" href="#device-names" title="Permanent link">&para;</a></h3>
+<p>Il nome di un dispositivo segue la sua identità RouterOS (<code>/system identity</code>): rinominare un router sul dispositivo, o dalla sua scheda Config qui, e il nuovo nome viene visualizzato al sondaggio successivo.</p>
+<p>Un nome che scegliete voi stessi è tenuto invece. Questo accade quando si digita un nome in <strong>Aggiungi dispositivo</strong> che differisce dall'identità del router, o rinomina un dispositivo in <strong>Modifica del dispositivo</strong>. Il nome rimane quindi messo quello che dice l'identità, e Modifica dispositivo mostra "Set manualmente". Fare clic su <strong>Utilizzare l'identità del router</strong> lì per tornare a seguirlo.</p>
+<p>Quando i due differiscono, il <strong>Informazioni sul sistema</strong> del dispositivo mostra sia: <strong>Nome</strong> (nel gestore) che <strong>Identità sul router</strong>. <strong>Utilizzare questo nome</strong> accanto all'identità passa subito e lo segue da allora in poi (#253).</p>
+<p>Un dispositivo aggiunto senza un nome (da una riga CSV senza <code>name</code>, o <strong>Provare</strong>) inizia a prendere il nome dal suo indirizzo, e passa alla sua identità al primo sondaggio.</p>
+<p>Le tag appaiono accanto al nome del dispositivo. Sono l'unico raggruppamento che attraversa sia i siti che i tipi di dispositivi — vedi <a href="../commands/">Comandi in blocco</a> per la selezione di una rete per tag.</p>
+<p>Per taggare molti dispositivi in una sola volta, selezionarli nell'elenco (la casella nell'intestazione seleziona ogni dispositivo che i filtri attuali mostrano), quindi scegliere <strong>Aggiungi il tag...</strong> o <strong>Rimuovi il tag...</strong> nella barra che appare. I tag possono anche essere raccolti quando si aggiunge un dispositivo, e impostare per riga in una <a href="#importing-from-csv">CSV Importazione</a>. I tag stessi sono creati sotto <strong>Impostazioni → Tag</strong>.</p>
+<h2 id="status-colours">Colori di stato<a class="headerlink" href="#status-colours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Colore</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verde</td>
+<td>Online Online</td>
+</tr>
+<tr>
+<td>Ambra Amber</td>
+<td><strong>Degrado</strong>: online, ma un alimentatore o un ventilatore segnala un guasto, o una temperatura è a o oltre il limite</td>
+</tr>
+<tr>
+<td>Rosso</td>
+<td>Offline</td>
+</tr>
+<tr>
+<td>Grigio</td>
+<td>Sconosciuto, o offline quando il dispositivo è contrassegnato come previsto</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-health">Salute dell'hardware<a class="headerlink" href="#hardware-health" title="Permanent link">&para;</a></h3>
+<p>La console legge <code>/system/health</code> ogni pochi minuti, e su <strong>Traduzione:</strong>. Un dispositivo viene degradato quando:</p>
+<ul>
+<li>uno stato di alimentazione (<code>psu1-state</code>, <code>psu2-state</code>,...) è qualcosa di diverso da <code>ok</code></li>
+<li><code>fan-state</code> è qualcosa di diverso da <code>ok</code> (una velocità del ventilatore di 0 da solo non è un fallimento, come alcuni modelli fermano i loro fan quando fresco)</li>
+<li>qualsiasi temperatura raggiunge il limite, 85 °C per impostazione predefinita, impostato sotto <strong>Impostazioni → Alerting</strong></li>
+</ul>
+<p>Le tensioni non sono giudicate, poiché i range normali dipendono dal modello e dalla fonte di energia.</p>
+<p>La scheda Panoramica del dispositivo elenca il problema. Se è deliberato, ad esempio un interruttore a doppio rifornimento alimentato da una sola alimentazione, fare clic su <strong>Ignora su questo dispositivo</strong> e che la lettura non conta più. Le letture ignorate rimangono elencate in modo che non siano dimenticate.</p>
+<p>Diventando degradato, e recuperando, alzare gli avvisi <code>device_degraded</code> e <code>device_health_restored</code>, e sono scritti sul registro eventi del dispositivo.</p>
+<h3 id="devices-that-go-offline-on-purpose">Dispositivi che vanno offline di proposito<a class="headerlink" href="#devices-that-go-offline-on-purpose" title="Permanent link">&para;</a></h3>
+<p>Nella scheda Panoramica di un dispositivo, selezionare <strong>Aspettatevi di andare offline a volte</strong> per dispositivi solari o alimentati a batteria, o qualsiasi altra cosa che si esaurisce normalmente. Un tale dispositivo:</p>
+<ul>
+<li>mostra grigio piuttosto che rosso quando offline, e non è considerato come irraggiungibile sul cruscotto</li>
+<li>non invia nessun avviso offline quando si esaurisce</li>
+<li>avvisi una volta che se rimane offline più lungo del suo limite (24 ore per impostazione predefinita; 0 significa mai), e poi invia un avviso di recupero quando ritorna</li>
+<li>non è elencato nella <strong>Cose da gestire</strong> del cruscotto mentre offline, né per i suoi outages quella settimana, fino a quando non è stato offline più lungo del suo limite (mai con 0)</li>
+<li>non è contato nella <strong>Disponibilità 30d</strong> del cruscotto; hovering dice quanti dispositivi sono stati lasciati fuori. Prima di 1.1.32 e 1.2.0-beta.69, entrambi ancora li contano.</li>
+</ul>
+<h3 id="availability-uptime-and-reboots">Disponibilità, uptime e riavviamenti<a class="headerlink" href="#availability-uptime-and-reboots" title="Permanent link">&para;</a></h3>
+<p>Due figure suonano allo stesso modo e non sono (#326):</p>
+<ul>
+<li><strong>Disponibilità</strong> (la <em>Disponibilità 30d</em> del cruscotto, e la scheda della pagina del dispositivo di 30 giorni) è la parte degli ultimi 30 giorni che la console potrebbe raggiungere il dispositivo.</li>
+<li><strong>Tempo di percorrenza</strong> (nella pagina del dispositivo) è quanto tempo il dispositivo è stato avviato, con il tempo di avvio sotto di esso.</li>
+</ul>
+<p>Un riavvio che è finito prima che il prossimo sondaggio non si presenti mai come un outage, quindi la disponibilità da sola manca. La console guarda anche il contatore uptime di ogni dispositivo: quando il tempo di avvio implica si muove più tardi, il dispositivo riavviato dall'ultimo sguardo, tuttavia rapidamente. Quelli sono contati come <strong>Rivestimenti</strong> sulla pagina del dispositivo (più caldo per l'ultimo) e accanto a <em>Disponibilità 30d</em> sul cruscotto. Il conteggio inizia dall'aggiornamento a 0.73.0.</p>
+<h3 id="resetting-a-devices-outage-count">Ripristinare il conteggio di un dispositivo<a class="headerlink" href="#resetting-a-devices-outage-count" title="Permanent link">&para;</a></h3>
+<p>Il cruscotto elenca un dispositivo che è andato offline più volte nella scorsa settimana come <em>ha avuto N outages questa settimana</em>. Una volta che hai affrontato la causa, o le gocce sono state attesi (un link LTE che ricollega, diciamo), <strong>Conto di ripristino</strong> su quell'articolo conta le interruzioni del dispositivo da ora in poi, quindi l'elemento va via fino a quando non scende di nuovo (#85). Solo il conteggio è resettato: la cronologia delle disponibilità, le cifre e i report di uptime tengono ogni outage. <strong>Snooze</strong> invece nasconde l'articolo per 24 ore.</p>
+<h2 id="device-tabs">Schede del dispositivo<a class="headerlink" href="#device-tabs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Scheda</th>
+<th>Che cosa è per</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Panoramica</strong></td>
+<td>Stato, uptime, modello, firmware, grafici delle risorse, posizione</td>
+</tr>
+<tr>
+<td><strong>Porte</strong></td>
+<td>La piastra di interruttore, configurazione per porta, obbligazioni, VLAN</td>
+</tr>
+<tr>
+<td><strong>Ponti</strong></td>
+<td>Ogni bridge, le sue porte, il filtraggio VLAN e l'albero di spanning; creare, rinominare, modificare, eliminare</td>
+</tr>
+<tr>
+<td><strong>VLAN</strong></td>
+<td>La tabella bridge VLAN, copiando VLAN tra interruttori e interfacce VLAN (<code>/interface vlan</code>) con il loro genitore e indirizzi, che è possibile aggiungere, modificare e rimuovere</td>
+</tr>
+<tr>
+<td><strong>802.1</strong></td>
+<td>Autenticazione della porta su switch e router, con RADIUS da User Manager o il tuo server. <a href="#8021x">802.1</a></td>
+</tr>
+<tr>
+<td><strong>Routing</strong></td>
+<td>Percorsi IPv4, percorsi IPv6 (solo lettura), regole di routing, OSPF, BGP, tabelle e filtri di routing</td>
+</tr>
+<tr>
+<td><strong>Firewall</strong></td>
+<td>Filtro e NAT regole e elenchi di indirizzi, per IPv4 e IPv6 (il <strong>IPv4</strong> / <strong>IPv6</strong>X) con riordino e contatori, e <a href="#quick-firewall-rules">Regole rapide</a>X. IPv6 NAT ha bisogno di RouterOS 7</td>
+</tr>
+<tr>
+<td><strong>Sicurezza</strong></td>
+<td>Controlli di indurimento della linea di base e il punteggio di postura</td>
+</tr>
+<tr>
+<td><strong>Larghezza di banda</strong></td>
+<td>Queues (traffic shaping) e FastTrack. Vedi <a href="#bandwidth-queues-and-fasttrack">Coda di larghezza di banda e FastTrack</a></td>
+</tr>
+<tr>
+<td><strong>Collegamenti</strong></td>
+<td>La tabella di tracciamento della connessione live: il totale, e le prime 200, 500 o 2.000 connessioni, filtrate tramite protocollo sul router. Un router occupato non è richiesto per la sua intera tabella, e rinfrescante è su richiesta a meno che non si accende l'auto-refresh ( #300 ). Ogni colonna ordina, porte incluse (prima 0.71.0 # RouterOS # 7.24 I porti mancavano.</td>
+</tr>
+<tr>
+<td><strong>Configurazione</strong></td>
+<td>Impostazioni di sistema, certificati, tasti SSH, orologio</td>
+</tr>
+<tr>
+<td><strong>Firmware</strong></td>
+<td>Controllare e installare gli aggiornamenti RouterOS e RouterBOOT per questo dispositivo, con un link alla pagina dei dispositivi <a href="../firmware/">Firmware</a></td>
+</tr>
+<tr>
+<td><strong>Storia di conflitto</strong></td>
+<td>Istantanee di <code>/export</code>, diffs, e rollback (<a href="../backups/#restoring">cosa può fare il rollback</a>)</td>
+</tr>
+<tr>
+<td><strong>Hardware</strong></td>
+<td>Sensori di salute, dettaglio modulo PoE, SFP, e CPU e storia della memoria: medie di 5 minuti come linee, con una banda leggera fino alla lettura più alta in ogni 5 minuti, quindi un breve scoppio al 100% non si nasconde nella media (#402).</td>
+</tr>
+<tr>
+<td><strong>Grafici</strong></td>
+<td>Storia per questo dispositivo, un intervallo per ogni grafico (1h a 30d), con un cursore hover condiviso su di essi. <a href="#device-graphs">Grafici del dispositivo</a></td>
+</tr>
+<tr>
+<td><strong>Radio</strong></td>
+<td>Interfacce wireless, SSID, canali, client collegati</td>
+</tr>
+<tr>
+<td><strong>Allineamento antenna</strong></td>
+<td>Segnale dal vivo mentre si punta un link punto a punto. <a href="../antenna-aligner/">Allineamento antenna</a></td>
+</tr>
+<tr>
+<td><strong>LTE</strong></td>
+<td>Segnale, vettore, bande e il tappo di dati — vedi <a href="../cellular/">Cellulare</a></td>
+</tr>
+<tr>
+<td><strong>Strumenti</strong></td>
+<td>Ping, traceroute, scansione IP, torcia, Wake-on-LAN, cattura dei pacchetti, test di larghezza di banda</td>
+</tr>
+</tbody>
+</table>
+<p>Le schede appaiono solo quando si applicano: un interruttore non ha scheda Radio, un dispositivo senza modem non ha scheda LTE, un punto di accesso non ha scheda 802.1, e Antenna Aligner mostra solo su dispositivi Wireless System gestiti sopra l'API.</p>
+<h3 id="editing-settings">Modifica delle impostazioni<a class="headerlink" href="#editing-settings" title="Permanent link">&para;</a></h3>
+<p>Un salvataggio cambia solo quello che hai cambiato. La scheda Config, le impostazioni radio e SSID inviano solo i campi modificati, quindi rinominando un dispositivo non reimposta più il suo orologio al momento dell'apertura del modulo, e la modifica di un SSID non pin più non impostato radio per scegliere il suo canale automaticamente. La scheda Configurazione modifica i primi due server NTP e mantiene tutti gli altri che il dispositivo ha.</p>
+<p>Cancellare un campo lo sgombera sul dispositivo. Svuotare l'indirizzo, la porta o il commento di una regola del firewall o NAT, il commento di una coda, o l'endpoint di un peer WireGuard rimuove tale impostazione dall'elemento. Cambiare la sorgente o la destinazione di una regola tra un indirizzo e un elenco degli indirizzi rimuove l'altro. Prima di 0.24.39 un campo svuotato è stato lasciato fuori dal salvataggio e il dispositivo ha mantenuto il vecchio valore, mentre la pagina ha mostrato che è andato.</p>
+<p>Su una porta di commutazione, cambiare il controllo del flusso in una direzione lascia l'altra direzione da sola.</p>
+<p>Nella scheda Firewall, le voci <strong>Elenchi degli indirizzi</strong> possono essere disattivate e accese con il pulsante di accensione senza rimuoverle, come in WinBox. Una voce disabilitata rimane nella sua lista, ha colpito, e non corrisponde più. Change Guard lo controlla come una rimozione, quindi disabilitare l'ingresso che lascia entrare la console prima che venga applicato.</p>
+<h3 id="ip-addresses">Indirizzi IP<a class="headerlink" href="#ip-addresses" title="Permanent link">&para;</a></h3>
+<p>Il <strong>Configurazione</strong> La scheda è <strong>Indirizzi IP</strong> la scheda elenca gli indirizzi IPv4 del dispositivo. Aggiungine uno con il modulo sottostante l'elenco, rimuovene uno con il cestino, oppure clicca sulla matita per modificarlo in posizione: l'indirizzo e il prefisso, l'interfaccia, il commento, e se è abilitato (#285). Gli indirizzi di un bridge possono anche essere modificati dalla sua riga sulla scheda <strong>Ponti</strong> (vedere <a href="#bridges">Ponti</a>). Vengono inviati solo i campi che cambi. Gli indirizzi dinamici (da un client DHCP, ad esempio) non possono essere modificati.</p>
+<p>Ogni cambiamento passa attraverso <a href="../change-guard/">Cambia la guardia</a>. Cambiare, disabilitare o spostare l'indirizzo da cui la console si connette è previsto come un blocco e si ferma per la conferma, e spostarlo in un'altra interfaccia conta anche, dal momento che la console raggiunge attraverso il vecchio.</p>
+<h3 id="bandwidth-queues-and-fasttrack">Coda di larghezza di banda e FastTrack<a class="headerlink" href="#bandwidth-queues-and-fasttrack" title="Permanent link">&para;</a></h3>
+<p>La scheda <strong>Queues</strong> e <strong>Limitare il client</strong> sulla pagina di un client, creare una semplice coda RouterOS. Le connessioni FastTracked saltano code semplici, quindi su un dispositivo con una regola FastTrack abilitata una coda limita solo il traffico che non è FastTracked. Quando il dispositivo ha uno, la finestra di dialogo della coda dice così (#280). Per limitare un obiettivo, escluderlo da FastTrack (ad esempio, una regola di accettazione per esso sopra la regola FastTrack) o disattivare FastTrack.</p>
+<h2 id="device-graphs">Grafici del dispositivo<a class="headerlink" href="#device-graphs" title="Permanent link">&para;</a></h2>
+<p>La scheda <strong>Grafici</strong> (#402) mostra la storia di un dispositivo in sezioni, ognuna con un riepilogo di una linea nella sua intestazione. Fare clic su un'intestazione per piegare una sezione, o utilizzare i chip in alto per nascondere quelli che non hai bisogno; entrambi sono ricordati nel tuo browser. Sezioni appaiono solo dove il dispositivo ha i dati: un interruttore senza tracciamento di connessione non ha sezione connessioni, un dispositivo single-core nessun grafico per-core.</p>
+<p>Sulla scheda <strong>Capacità e salute</strong> del cruscotto, CPU di un dispositivo apre questa scheda al suo grafico CPU e alla sua memoria al grafico Memory; il nome apre il dispositivo.</p>
+<table>
+<thead>
+<tr>
+<th>Sezione</th>
+<th>Che cosa mostra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Caricare come medie di 5 minuti (o più) con una banda leggera fino alla lettura più alta in ogni finestra, e ogni core da solo quando ci sono diversi: un core pinned al 100% difficilmente muove il carico complessivo</td>
+</tr>
+<tr>
+<td><strong>Memoria</strong></td>
+<td>Memoria utilizzata, con la banda di picco in cui differisce</td>
+</tr>
+<tr>
+<td><strong>Collegamenti</strong></td>
+<td>Connessioni attive (con il picco e la quota massima della tabella), connessioni per protocollo e traduzioni NAT (src-nat, dst-nat), e nuove connessioni al secondo dove il router li conta (sotto).</td>
+</tr>
+<tr>
+<td><strong>Gocce di Firewall</strong></td>
+<td>I pacchetti al secondo sono scesi dalle regole di goccia e rigetto, per catena (input, forward e raw), e le regole che hanno abbandonato di più nella gamma</td>
+</tr>
+<tr>
+<td><strong>Interfacce</strong></td>
+<td>Le quattro porte e i titoli più trafficati della gamma (o quelli che si prende, fino a otto), in e fuori su un grafico ciascuno, la loro utilizzazione della velocità di collegamento, e i pacchetti al secondo. Lo stesso traffico non è scelto due volte: un legame è raccolto piuttosto che i suoi membri, un client PPPoE piuttosto che la porta sotto di esso, e VLAN e VRRP Le interfacce sono lasciate fuori (il loro traffico è contato sulla porta o il legame su cui cavalcano). La velocità di un legame è i suoi membri in esecuzione insieme e un client PPPoE è la sua porta; un'interfaccia la cui velocità non è conosciuta è denominata sotto il grafico di utilizzo. Il raccoglitore elenca le porte in ordine di numero (ether1, ether2... ether48, poi SFP e QSFP porti, obbligazioni e VLAN )</td>
+</tr>
+<tr>
+<td><strong>Temperatura</strong></td>
+<td>Ogni sensore di temperatura segnala il dispositivo</td>
+</tr>
+</tbody>
+</table>
+<p>Una serie che ha iniziato all'interno della gamma, come una nuova in questa release o un dispositivo aggiunto di recente, dice <strong>Registrato da</strong> Quando, quindi un inizio vuoto non viene letto come non succede nulla.</p>
+<p>Che cosa costa il router: carico per-core, i totali di connessione-tracking e i contatori di regola cavalcano con la lettura esistente del sondaggio veloce. Il protocollo e la divisione NAT conta la tabella di connessione sul router, quindi funziona con il sondaggio lento, e non affatto su una tabella di oltre 200.000 connessioni.</p>
+<p><strong>Nuove connessioni al secondo.</strong> RouterOS non ha alcun contatore per esso. Aggiungi una regola che li conta, e la sezione Collegamenti lo disegna:</p>
+<div class="highlight"><pre><span></span><code>/ip firewall mangle add chain=prerouting connection-state=new action=passthrough comment=mtm:new-conn
+</code></pre></div>
+<h2 id="quick-firewall-rules">Regole firewall rapide<a class="headerlink" href="#quick-firewall-rules" title="Permanent link">&para;</a></h2>
+<p><strong>Regole rapide</strong> sulla scheda Firewall aggiunge le regole quasi ogni esigenza del router, vicino alla configurazione predefinita di MikroTik (#330). Scegli una preimpostazione:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Aggiunti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fondamenti di input</strong></td>
+<td>Accettare stabilito, relativo e non ritirato; cadere invalido; accettare ping (ICMP, o ICMPv6 con traceroute e DHCPv6 prefisso delegazione per IPv6); accettare al loopback (IPv4, per CAPsMAN); poi cadere tutto il resto non proveniente dalla LAN</td>
+</tr>
+<tr>
+<td><strong>Accesso alla gestione</strong> (IPv4)</td>
+<td>Una lista degli indirizzi (<code>mtm-management</code>X a meno che non ne chiami un altro) che tiene il proprio indirizzo della console e qualsiasi altro che aggiungi, un'accettazione per WinBox, SSH, API e WebFig da quella lista, e una goccia per quelle porte da qualsiasi altra parte.</td>
+</tr>
+<tr>
+<td><strong>Principi di base avanzati</strong></td>
+<td>Per il traffico che passa: accettare stabilito, relativo e non ritirato; cadere invalido; cadere nuove connessioni dalla WAN che non sono in avanti porta (IPv6: cadere tutto non dalla LAN). <strong>FastTrack</strong> è facoltativo; con esso, il traffico IPsec è accettato prima quindi non è FastTracked</td>
+</tr>
+<tr>
+<td><strong>Masquerade</strong> (IPv4)</td>
+<td>NAT fuori WAN, per un indirizzo WAN che cambia</td>
+</tr>
+<tr>
+<td><strong>Protezione contro la forza bruta</strong> (IPv4)</td>
+<td>Bans un indirizzo che continua ad aprire nuove connessioni a SSH, WinBox, FTP, Telnet o VPN server. <a href="#brute-force-protection">Protezione contro la forza bruta</a></td>
+</tr>
+</tbody>
+</table>
+<p>Scegli tu quello che LAN e WAN sono: un elenco di interfaccia (il modulo inizia su <code>LAN</code> e <code>WAN</code> quando il dispositivo li ha, come fa defconf) o un'unica interfaccia. Prima di tutto viene aggiunto, la finestra di dialogo mostra ogni regola e dove va:</p>
+<ul>
+<li><strong>Accetta e la goccia non valida andare in alto</strong> del tavolo, quindi lavorano qualsiasi altra cosa ci sia.</li>
+<li><strong>Cattura-tutte le gocce vanno alla fine</strong>, quindi gli accetta che hai già continuato a lavorare. La perdita di gestione è l'eccezione: va in cima, subito dopo il suo consenso, dal momento che questo è il suo scopo.</li>
+<li><strong>Una regola che è già lì è saltata</strong>: uno con la stessa catena, azione e matchers, abilitato, qualunque sia il suo commento.</li>
+</ul>
+<p>Ogni regola viene commentata <code>mtm quick: …</code>. <strong>Cambiamenti di recensione</strong> mostra i comandi, e la preimpostazione viene aggiunta in una modifica <a href="../change-guard/">Cambia la guardia</a>: l'intero preset viene controllato prima della connessione della console, quindi una LAN che non include la gestione dell'interfaccia viene presa come blocco prima che venga aggiunto qualcosa. Per IPv6 si applica il solito ripristino automatico.</p>
+<p>La console aggiunge il proprio indirizzo all'elenco di gestione quando lo può vedere sul dispositivo: dal monitoraggio della connessione, o, dove non è in esecuzione (la maggior parte degli switch), dalla propria sessione API in <strong>Sistema &gt; Utenti &gt; Attivo</strong>. Quando non lo mostra, il modulo chiede gli indirizzi che gestiscono il router, la console è incluso.</p>
+<h3 id="brute-force-protection">Protezione contro la forza bruta<a class="headerlink" href="#brute-force-protection" title="Permanent link">&para;</a></h3>
+<p>RouterOS non può vedere un login fallito, quindi questo preset conta nuove connessioni, invece, il solito modo su MikroTik (#405). Ogni nuova connessione a una porta protetta sposta l'indirizzo sorgente attraverso tre stadi di un minuto (<code>mtm-bf-1</code> a <code>mtm-bf-3</code>); il quarto in quei minuti lo mette su <code>mtm-banned</code> per il tempo di divieto che si sceglie (1 ora, 1 giorno o 1 settimana), e tutto da quella lista è caduto, non solo i porti protetti.</p>
+<p>Cosa può essere protetto:</p>
+<table>
+<thead>
+<tr>
+<th>Scelta</th>
+<th>Porte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH, WinBox, FTP, Telnet</td>
+<td>La porta configurata del servizio, quando è abilitata</td>
+</tr>
+<tr>
+<td>L2TP/IPsec</td>
+<td>UDP 500, 4500 e 1701</td>
+</tr>
+<tr>
+<td>PPTP</td>
+<td>TCP 1723</td>
+</tr>
+<tr>
+<td>OpenVPN</td>
+<td>La porta del server OpenVPN (1194 a meno che non sia cambiata), TCP e UDP</td>
+</tr>
+<tr>
+<td>SSTP</td>
+<td>TCP 443. Off a meno che non si seleziona: WebFig HTTPS e la <a href="../certificates/#reverse-proxy">proxy inverso</a> condividono la porta, così i client web occupati potrebbero essere contati troppo</td>
+</tr>
+</tbody>
+</table>
+<p>Il modulo inizia con i servizi abilitati e i server VPN che sono su. Gli indirizzi sotto <strong>Mai bandire</strong>, e l'indirizzo della console, vanno in <code>mtm-bf-exempt</code> e non sono mai contati: la console apre sessioni SSH per i backup e il terminale, e un divieto lascerebbe la sua connessione API troppo. Se la console non riesce a vedere il proprio indirizzo sul dispositivo, il modulo non aggiungerà le regole finché non si entra sotto Mai ban.</p>
+<p>Le regole: una goccia per <code>mtm-banned</code> e un salto per nuove connessioni alle porte protette in cima alla catena di input, e le regole di conteggio nella propria catena <code>mtm-bruteforce</code>. Una regola di divieto già là è tenuto come è; per cambiare il suo tempo di divieto, modificare la sua <code>address-list-timeout</code> sulla scheda Firewall.</p>
+<p>Gli indirizzi bannati mostrano in una scheda <strong>Banati</strong> nella parte superiore della scheda Firewall, con il tempo a sinistra. <strong>Unban</strong> rimuove l'indirizzo da <code>mtm-banned</code>; <strong>Mai bandire</strong> aggiunge anche a <code>mtm-bf-exempt</code>. Un indirizzo non annunciato che continua a connettersi è vietato di nuovo. La pagina <strong>Sicurezza</strong> elenca ciò che è vietato in tutta la rete, come l'ultimo sondaggio lento di ogni dispositivo.</p>
+<p>Il rilevamento della scheda di sicurezza <strong>Nessuna regola del firewall di input-chain</strong> (IPv4 o IPv6) ha un pulsante <strong>Aggiungere le regole di input</strong> che apre regole rapide sulle basi di input.</p>
+<h2 id="zones">Zone<a class="headerlink" href="#zones" title="Permanent link">&para;</a></h2>
+<p><strong>Zone</strong> sulla scheda Firewall (IPv4) costruisce l'intera tabella del filtro da una matrice, il modo in cui funzionano i firewall basati sulle zone (#369). Una zona è un elenco di interfaccia ( <code>LAN</code>, <code>WAN</code>, <code>DMZ</code> …). Per ogni coppia di zone, e da ogni zona al router stesso, si sceglie <strong>Deny</strong>, <strong>Consenti tutto</strong>, o <strong>Solo questi servizi</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>Servizi da scegliere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un'altra zona</td>
+<td>Ping, Web (80, 443), DNS, SSH, Desktop remoto, File sharing (SMB), NTP</td>
+</tr>
+<tr>
+<td>Il router</td>
+<td>Ping, WinBox, SSH, WebFig, API, DNS, DHCP, NTP, SNMP. WinBox, SSH, WebFig e API utilizzano le porte impostate in <strong>Servizi IP</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Qualsiasi coppia può avere anche fino a 10 regole del proprio, sotto <strong>+ Regola doganale</strong>: TCP o UDP porte (<code>8080</code>, <code>5000-5010,6000</code>X), un indirizzo sorgente, un indirizzo di destinazione, o qualsiasi di loro insieme. Un indirizzo può essere un indirizzo, una subnet (<code>10.0.0.0/24</code>) o un intervallo (<code>10.0.0.10-10.0.0.20</code>). Con un indirizzo le porte sono facoltative, e il protocollo può essere <strong>Qualsiasi</strong>. Così WAN a DMZ può lasciare che l'indirizzo di un partner raggiunga un server su 443 e nient'altro, e LAN al router può prendere SSH solo dalla subnet di amministrazione.</p>
+<p>Una regola personalizzata può anche essere <strong>ICMP</strong>, con un tipo opzionale (<code>8</code> per la richiesta di eco) o tipo e codice (<code>3:4</code>X); vuoto sinistro che permette ogni tipo ICMP. Oppure può essere qualsiasi altro protocollo IP per numero sotto <strong>Protocollo</strong>: <code>89</code> per OSPF, <code>47</code> per GRE, <code>112</code>X per VRRP. RouterOS mostra un protocollo che ha un nome per quel nome, quindi la regola appare sul dispositivo come <code>protocol=ospf</code>. <strong>Protocollo</strong> 1, 6 o 17 viene salvato come ICMP, TCP o UDP; da solo consente tutto quel protocollo.</p>
+<p>Una fonte o una destinazione possono anche essere una <strong>nome host</strong>, come <code>smtp.office365.com</code>. Il router lo guarda con il proprio DNS (<strong>IP &gt; DNS</strong>) e mantiene un elenco di indirizzi di ogni indirizzo a cui si risolve, aggiornato come cambiano i record del nome, quindi un servizio dietro diversi indirizzi in evoluzione rimane abbinato. La console mantiene un elenco per nome, chiamato <code>mtm-zone-&lt;name&gt;</code>, tenendo una singola voce commentata <code>mtm zone host</code>, e la rimuove una volta che nessuna regola utilizza il nome. Se il router non riesce a risolvere un nome, le regole che lo usano non corrispondono a niente.</p>
+<p>Tick <strong>Log</strong> su una regola personalizzata per registrare le connessioni che accetta (da <a href="https://github.com/ronchan44">@ronchan44</a> E'... #369 ). La console mette una regola <code>action=log</code> con lo stesso protocollo, porte e indirizzi appena prima dell'accettazione, con il prefisso di log <code>zone accept</code>, quindi <a href="../firewall-events/">Log del firewall</a> li mostra come accettati. Il traffico stabilito viene accettato prima delle regole della coppia, quindi ogni nuova connessione viene registrata una volta, non ogni pacchetto. Logging si ferma a 20 al secondo (borse di 40) per risparmiare il router; oltre che le connessioni sono ancora accettate, non appena registrati.</p>
+<p>Una coppia impostata a <strong>Consenti tutto</strong> può registrare alcuni di ciò che consente di passare: <strong>+ Log alcuni di esso</strong> aggiunge una riga di porte, protocolli e indirizzi le cui connessioni sono registrate allo stesso modo, mentre tutto è ancora consentito (LAN a WAN posta di registrazione a <code>smtp.office365.com</code>, ad esempio). La cella di matrice legge <strong>Consentire tutti, 1 registrato</strong>. Passare una coppia da <strong>Solo questi</strong> a <strong>Consenti tutto</strong> mantiene solo le sue regole che registrano.</p>
+<p>Il traffico tra le interfacce della stessa zona è consentito a meno che non si spenga per quella zona.</p>
+<h3 id="turning-zones-on">Zone di rotazione su<a class="headerlink" href="#turning-zones-on" title="Permanent link">&para;</a></h3>
+<p>Le zone sostituiscono l'intera tabella del filtro IPv4, in modo da poter essere attivate solo quando la tabella è vuota o contiene le regole di default di MikroTik (commenti che iniziano <code>defconf</code>). Fare clic su <strong>Set up zone</strong>: il modulo inizia dalle liste dell'interfaccia del dispositivo. Quando ha <code>LAN</code> e <code>WAN</code>, le celle iniziano come i valori predefiniti: LAN raggiunge tutto, WAN ottiene solo ping al router.</p>
+<p>Aggiungere interfacce a una zona, o una nuova zona (che crea un elenco di interfaccia sul dispositivo). Metta le interfacce route in zone: un bridge, un'interfaccia VLAN, la porta WAN. Il firewall vede traffico instradato sul bridge, non sulle sue porte, quindi una zona fatta di porte a bridge ottiene un avviso. Così fa un'interfaccia con un indirizzo che non è in nessuna zona, dal momento che nulla raggiunge il router o un'altra zona attraverso di esso.</p>
+<p><strong>Avviare da una preimpostazione</strong> (#330) espone le zone e la matrice per una rete comune, e sostituisce qualsiasi sia la forma che si tiene:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Zone</th>
+<th>Che cosa permette</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casa o piccolo ufficio</td>
+<td>LAN, WAN</td>
+<td>LAN raggiunge tutto; WAN arriva a ping al router</td>
+</tr>
+<tr>
+<td>Ufficio con una rete ospite</td>
+<td>LAN, GUEST, WAN</td>
+<td>Gli ospiti ottengono internet e il router DNS e DHCP, non il LAN o l'un l'altro</td>
+</tr>
+<tr>
+<td>Rete di gestione</td>
+<td>MGMT, LAN, GUEST, WAN</td>
+<td>Solo MGMT gestisce il router e raggiunge ogni zona; LAN e gli ospiti ottengono internet e DNS, DHCP (e NTP per LAN) dal router</td>
+</tr>
+<tr>
+<td>Server in una DMZ</td>
+<td>LAN, DMZ, WAN</td>
+<td>WAN raggiunge la DMZ solo sulle porte web (add a port forward per server); la DMZ non può raggiungere la LAN</td>
+</tr>
+</tbody>
+</table>
+<p>Una zona chiamata come un elenco di interfaccia già sul dispositivo mantiene le interfacce di quella lista; gli altri iniziano vuoti, per riempire. Quindi controllare le celle, e nulla viene inviato fino a quando si attivano le zone o si applicano.</p>
+<p>Come si cambia la matrice, il modulo mostra cosa farà l'applicazione: le liste e i membri che cambia, e quante regole aggiunge, rimuove e mantiene. <strong>Mostra le regole</strong> elenca tutti.</p>
+<h3 id="the-rules">Le regole<a class="headerlink" href="#the-rules" title="Permanent link">&para;</a></h3>
+<p>Ogni regola è commentata <code>mtm zone: …</code>. In ordine:</p>
+<ul>
+<li><strong>Input</strong> (traffico al router): accettare stabilito, relativo e non ritirato; cadere invalido; accettare ciò che il router si invia (in su <code>lo</code> su RouterOS 7, quindi un CAPsMAN CAP non è caduto; a <code>127.0.0.1</code> su RouterOS 6); accettare l'indirizzo della console, quando MTM può vederlo sul dispositivo; un salto per zona che può raggiungere il router, per <code>&lt;zone&gt;-to-router</code>; poi cadere il resto.</li>
+<li><strong>Avanti</strong> (traffico tra zone): FastTrack stabilito e relativo (opzionale, con scarico hardware su RouterOS 7); accettare stabilito, relativo e non trattato; cadere invalido; un'accettazione per zona per traffico della stessa zona; un salto per coppia aperta, a <code>&lt;from&gt;-to-&lt;to&gt;</code>; poi cadere il resto.</li>
+<li><strong>Una catena per coppia aperta</strong>, tenendo i suoi accetti e terminando in un ritorno.</li>
+</ul>
+<p>La regola della console permette al suo indirizzo di raggiungere tutto sul router per impostazione predefinita. Per restringere, impostare <strong>La console può raggiungere</strong> a <strong>solo il API, API-SSL e SSH porti</strong>. Sono tutti i manager che si collegano a: API per tutto ciò che legge e cambia, e SSH per il terminal, SSH - solo dispositivi e chiavi. Non si piegano dispositivi o li sondano oltre SNMP. Le porte sono quelle impostate in <strong>Servizi IP</strong>, quindi un server SSH spostato al 2222 è la porta consentita. La scelta appare solo quando MTM può vedere il proprio indirizzo sul dispositivo.</p>
+<p>Le due gocce finali log per impostazione predefinita con i prefissi <code>zone drop in</code> e <code>zone drop fwd</code>, contrassegnati così <a href="../firewall-events/#which-rule-logged-it">Log del firewall</a> collega ogni riga alla sua regola. Slega <strong>Accedi a quello che è caduto</strong> per lasciarli tranquilli. I ritorni e le gocce finali non sono mostrate nella matrice.</p>
+<p>Un log di goccia registrato alla maggior parte di 5 pacchetti al secondo (bursti di 10, <code>limit=5,10</code>). Ciò che passa oltre che è caduto da una regola non registrata subito dopo di esso, <code>… past the log limit</code>, quindi una scansione o un'alluvione non può sovraccaricare un piccolo router con registrazione. Le zone applicate prima di 1.1.0-beta.46 registrano ogni goccia; la scheda Zones lo dice e <strong>Applicare</strong> li aggiorna.</p>
+<p>Per calmare una zona, come una zona non attendibile che internet bussa tutto il giorno, sganciare <strong>Gocce di registro</strong> su quella zona. Il suo traffico è poi calato poco prima di ogni goccia finale da una regola non registrata, <code>drop the rest from &lt;zone&gt;</code>, quindi il resto di ciò che è caduto è ancora registrato. Solo il traffico che arriva <em>da</em> la zona è influenzata; una goccia sulla strada in esso si registra ancora.</p>
+<p>Risposte sempre indietro: una connessione consentita una strada è tracciata, e lo stato accetta lasciare le sue risposte attraverso. I port forward (dstnat) sono abbinati dopo che l'indirizzo è cambiato, quindi consentire il servizio dalla zona esterna alla zona in cui il server è in.</p>
+<h3 id="applying">Applicare<a class="headerlink" href="#applying" title="Permanent link">&para;</a></h3>
+<p><strong>Applicare</strong> funziona come un cambiamento <a href="../change-guard/">Cambia la guardia</a>. L'intera nuova tabella viene controllata prima contro la connessione della console, compresi i salti nella catena di ciascuna zona e qualsiasi interfaccia spostata tra le liste, quindi una matrice che avrebbe tagliato la console fuori viene catturata prima di tutto è scritto. <strong>Cambiamenti di recensione</strong> mostra i comandi.</p>
+<p>Regole che sono già giusto rimanere come sono, con i loro contatori; il resto viene aggiunto in luogo o rimosso. Nuove regole vanno in disabili e sono accesi con le gocce ultimo, quindi nessun passo lungo il percorso scende nulla il vecchio tavolo ha lasciato attraverso.</p>
+<h3 id="while-zones-are-on">Mentre le zone sono in corso<a class="headerlink" href="#while-zones-are-on" title="Permanent link">&para;</a></h3>
+<p>Le zone possiedono la tabella del filtro IPv4. Le regole RouterOS che li effettuano (una catena per zona, con i suoi salti e ritorni) sono ripiegate sulla scheda Firewall, in modo che la scheda legge come zone e ciò che ciascuno può raggiungere. <strong>Mostra regole RouterOS</strong> li apre, con i loro contatori, e il browser ricorda la scelta; seguendo il link di regola di una riga di log li apre anche. Non possono essere modificati, spostati o cancellati lì, e regole rapide diverse dalla mascherata sono rifiutati. NAT, gli elenchi degli indirizzi e IPv6 sono invariati.</p>
+<p>Se la tabella viene cambiata al di fuori MTM (in WinBox, ad esempio), la scheda Zones dice che cosa differisce, e <a href="../change-guard/#config-health">Integrità della configurazione</a> rapporti <strong>Firewall differisce dalle sue zone</strong>X. <strong>Applicare</strong> mette le regole indietro.</p>
+<p>Un hotspot (come <a href="../wireless/#guest-wifi">Ospite WiFi</a>) aggiunge una regola disabilitata commentata <code>place hotspot rules here</code>, e RouterOS mette le regole del hotspot appena sopra di esso. Le zone lasciano quella regola in posizione e non la contano come un cambiamento. Se si trova al di sotto delle regole delle zone, la carta dice così e <strong>Applicare</strong> lo sposta in alto, quindi le regole del hotspot vengono prima delle gocce delle zone. RouterOS pone nuovamente le regole del hotspot quando il server hotspot riavvia.</p>
+<p><strong>Spegnere le zone</strong> smette di gestire la tabella. Nulla sul dispositivo cambia: le regole rimangono come regole ordinarie è possibile modificare. Le zone di riaccensione ricominciano dalla stessa matrice.</p>
+<h2 id="ports-and-the-faceplate">Porte e la placca<a class="headerlink" href="#ports-and-the-faceplate" title="Permanent link">&para;</a></h2>
+<p>Il frontale specchia il pannello frontale fisico — rame sbalzato dispari sopra anche come l'hardware è, SFP gabbie e QSFP corsie di rottura raggruppate separatamente. I bridge e i legami non sono sul pannello frontale, quindi siedono in una striscia <strong>Virtuale</strong> sotto di esso. Una gabbia QSFP è disegnata come una porta quando è vuota o contiene un modulo 40G o 100G; facendo clic seleziona la prima corsia, che il modulo utilizza. Le sue corsie sono disegnate una per una, ognuna con il proprio stato, una volta che un cavo di rottura collega su uno di loro. Ogni corsia è sempre elencata nella tabella port qui sotto.</p>
+<p>Alcuni modelli hanno il loro layout incorporato, in modo che la piastra di faccia corrisponde al pannello senza alcuna impostazione: CRS354 -48P-4S+2Q+, CRS510 -8XS-2XQ, CRS317 -1G-16S+, CRS328 - 24P-4S+, CCR2216 -1G-12XS-2XQ e CRS518 - 16XS-2XQ ( #288 ). Altri modelli utilizzano il layout generico.</p>
+<p>Le porte sono identificate dalla <strong>nome della fabbrica</strong> di RouterOS, non dal loro nome di visualizzazione, quindi rinominare una porta a qualcosa di utile non lo sposta nel gruppo sbagliato o costa la sua etichetta o posizione. Quando una porta è stato rinominato, il nome della fabbrica è mostrato sotto di esso.</p>
+<p>La velocità di collegamento negoziata e i dettagli del modulo SFP — tipo, connettore, numero di parte del fornitore — sono letti dal dispositivo piuttosto che indovinati dal nome della porta, che distingue anche una gabbia vuota da una porta di rame. Una porta combo collegata sulla sua presa di rame dice <strong>rame</strong>. La tabella della porta elenca ogni tipo di porta insieme: Ethernet, SFP - Ok. SFP +, SFP28 # Allora # QSFP.</p>
+<p><strong>Commento</strong> di una porta è il suo commento di interfaccia, o, dove questo è vuoto, il commento sulla sua porta di bridge (Bridge → Ports in WinBox), che è dove molte persone li mettono (#290). Modificare il commento di una porta imposta il commento dell'interfaccia. La colonna è nascosta quando nessuna porta ha un commento.</p>
+<p>Utilizzare <strong>porte per fila</strong> nell'intestazione della targhetta se il default non si adatta al tuo hardware; è ricordato per ogni dispositivo del browser, e un dispositivo che non hai ancora impostato utilizza l'ultima scelta che hai fatto. Accanto ad esso, <strong>riga superiore</strong> dice quali porti sono in cima: <code>2 4 6</code> # Come on MikroTik 's switch, con la porta 1 in basso a sinistra ( #582 ), o <code>1 3 5</code> se preferisci ( #277 ). Viene visualizzato quando le porte Ethernet siedono in due righe, ed è ricordato per modello nel browser. Una scelta che si fa lì sovrascrive il layout Ethernet integrato del modello.</p>
+<p>La selezione di una porta mostra il suo throughput per la gamma scelta, e sotto di essa <strong>Errori e gocce</strong>: quanti ricevono e trasmettono errori, gocce e gocce di trasmissione che la porta aveva in quella gamma, con un piccolo grafico di loro quando c'erano, o "0 errori · 0 gocce in questa gamma" quando non c'erano (#402). Sono tenuti a parte dal throughput, quindi alcuni non sono appiattiti dal traffico gigabit. Le gocce sono contate da 1.1.0-beta.26 su.</p>
+<h3 id="a-ports-mtu">Una porta MTU<a class="headerlink" href="#a-ports-mtu" title="Permanent link">&para;</a></h3>
+<p>Il modulo di modifica di una porta prende il suo MTU, dal 576 fino a quello che l'hardware della porta prende. RouterOS chiama che <code>max-l2mtu</code>, e il campo lo mostra ("fino a 10218 su questo porta"). Varia per porta: la maggior parte delle porte SFP+ e QSFP28 su interruttori CRS3xx e CRS5xxx impiegano 10218, mentre la porta di gestione di CRS510 (ether1) si ferma al 2028. RouterOS non rifiuta un MTU più alto; mantiene il massimo che può senza dirlo. Così la console rifiuta uno che la porta non può prendere, e lo riferisce se il dispositivo mantiene un valore diverso rispetto a chiesto.</p>
+<p>La L2 MTU della porta viene sollevata con la MTU quando è troppo piccola, e non è mai abbassata, quindi una porta sollevata per tag VLAN o cornici jumbo la mantiene. La MTU viene inviata solo quando lo si cambia.</p>
+<p>I telai Jumbo commutati tra i porti hanno bisogno solo di quelle porte' MTU sollevate. La MTU del bridge (vedere <a href="#bridges">Ponti</a>) è solo per il traffico del router sul bridge.</p>
+<h3 id="power-cycling-a-poe-port">Alimentare una porta PoE<a class="headerlink" href="#power-cycling-a-poe-port" title="Permanent link">&para;</a></h3>
+<p>Su una porta che fornisce PoE, <strong>PoE del ciclo di energia</strong> spegne la sua potenza per 5 secondi e torna su, che riavvia il punto di accesso, la fotocamera o il telefono poteri (#291). È nella barra di selezione quando viene selezionata la porta, e come icona del fulmine sulla riga della porta nella tabella porta. Se il traffico di gestione raggiunge il dispositivo attraverso quella porta, chiede in primo luogo: il dispositivo che viene alimentato può essere portato il collegamento della console.</p>
+<h3 id="changing-a-ports-vlan">Modifica della VLAN di una porta<a class="headerlink" href="#changing-a-ports-vlan" title="Permanent link">&para;</a></h3>
+<p>Selezionando una porta e impostandola a <strong>accesso</strong> o <strong>tronco</strong> scrive tre cose: la PVID, l'appartenenza al bridge VLAN, e l'ammissione al frame (<code>frame-types</code> e <code>ingress-filtering</code>).</p>
+<p>Per un tronco, scegliere il nativo VLAN e spuntare il taggato VLAN. Un tronco accetta entrambi i tipi di telaio: contrassegnato cornici per la sua taggata VLAN, e cornici non montate, che si uniscono al nativo VLAN (il PVID). Così un dispositivo che non utilizza VLAN, come un computer portatile o un interruttore non gestito, funziona su una porta del tronco e atterra nel nativo VLAN. Il nativo VLAN è grigiato nella lista contrassegnata perché è portata non tagliata. La casella di testo sotto le caselle di controllo contiene la stessa lista, per la copia tra gli interruttori, e accetta intervalli come <code>10,20,100-110</code>. A VLAN digitato lì che
+l'interruttore non ha ancora è creato sul bridge quando si salva.</p>
+<p>Tick <strong>Contrassegnato solo</strong> per un tronco che dovrebbe cadere cornici non montate invece (<code>frame-types=admit-only-vlan-tagged</code>). Quindi non ha nativi VLAN. Prima di 1.0.11 ogni tronco è stato impostato in questo modo, quindi un tronco salvato da una versione precedente si apre con <strong>Contrassegnato solo</strong> ticked. Scollegare e salvare per lasciare che i dispositivi non taggati utilizzino il nativo VLAN.</p>
+<p>Salvare un tronco porta anche la porta da qualsiasi VLAN non registrato diverso da quello nativo, quindi un'ex porta di accesso smette di inviare la sua vecchia VLAN non montata.</p>
+<p>Slegare una VLAN rimuove la porta da esso. Un'eccezione: se l'interruttore contiene diversi VLAN in un solo bridge VLAN (ad esempio <code>vlan-ids=100-110</code>) e la porta mantiene alcuni di loro, che l'ingresso è lasciato da solo e l'editor vi dice che VLAN sono ancora contrassegnati. Spaccare l'ingresso sulla scheda VLAN per rimuoverli.</p>
+<p>Una porta d'accesso porta una VLAN, la sua PVID, non montata. Impostare una porta per accedere lo porta fuori da ogni altro VLAN era in, taggato o non montato, quindi un vecchio tronco smette di inviare la sua VLAN. L'editor apre una porta in modalità di ammissione del telaio dice: una porta che ammette solo cornici non montate mostra come accesso, uno che ammette solo cornici contrassegnate come un tronco solo con tag.</p>
+<div class="admonition warning">
+<p class="admonition-title">Questo è un cambiamento custodito</p>
+<p>Spostare la porta che trasporta il traffico di gestione è il modo più comune per bloccare un MikroTik da solo. Ogni VLAN il cambiamento passa attraverso <a href="../change-guard/">Cambia la guardia</a>, che predice l'arresto prima di applicare e consente al dispositivo di ripristinare se il contatto è perso.</p>
+</div>
+<h3 id="moving-ports-between-bridges">Porte traslocanti tra bridge<a class="headerlink" href="#moving-ports-between-bridges" title="Permanent link">&para;</a></h3>
+<p>Selezionare una o più porte sulla piastra frontale (clicca-shift per diversi) e scegliere <strong>Spostarsi sul bridge</strong> (#258). Scegli un bridge esistente, <strong>Nuovo bridge...</strong> per creare uno (RSTP, VLAN filtraggio off), o <strong>Nessun bridge</strong> per togliere le porte, per una porta rotta con un indirizzo proprio. Un legame si muove come uno; i suoi porti membri e porta un servizio come CAPsMAN aggiunto a un bridge da solo, non può essere spostato a mano.</p>
+<p>Le impostazioni di una porta VLAN appartengono al suo vecchio bridge, quindi dopo la mossa la sua PVID è 1 e ammette tutte le cornici, e la vecchia tavola VLAN del bridge non la elenca più. Impostare nuovamente la sua VLAN nel nuovo bridge se utilizza il filtraggio VLAN.</p>
+<p>Se una porta viene spostata in un bridge ha un indirizzo IP o un client DHCP, la mossa si ferma e lo dice: un indirizzo su una porta smette di funzionare una volta che la porta è in un bridge, ed è così che la porta WAN del router viene tagliata. Si può ancora andare avanti con <strong>Muovetevi comunque</strong>.</p>
+<p>La colonna <strong>Bridge</strong> della tabella porta mostra il bridge di ogni porta, contrassegnato <strong>H</strong> quando il chip di commutazione inoltra il suo traffico e <strong>CPU</strong> quando lo fa CPU. Un interruttore MikroTik-interruttori hardware-interruttori un bridge, così le porte in un secondo bridge sono commutate dalla CPU: più lento, e il carico CPU cresce con il traffico. MikroTik documenta CRS1xx e CRS2xx come in grado di scaricare diversi bridge, ma un CRS112 su RouterOS 7.24.5 non lo ha fatto, quindi la finestra di dialogo di spostamento avverte su ogni modello. Il risultato legge la propria bandiera del dispositivo dopo la mossa (e aspetta un po 'più per esso dove il
+target bridge è già commutato hardware), e la colonna Bridge mostra la risposta. Per mantenere le reti separate su un interruttore, VLAN su un bridge mantenere l'interruttore dell'hardware; su un router, un bridge separato per una rete guest o IoT è comune, e di solito trasporta poco traffico.</p>
+<p>Per eliminare un bridge, fare doppio clic sulla piastra e scegliere <strong>Eliminare il bridge</strong>. Solo un bridge senza porte, indirizzi, interfacce VLAN o server DHCP può essere cancellato.</p>
+<p>I porti in movimento e i bridge di eliminazione passano attraverso <a href="../change-guard/">Cambia la guardia</a>: spostare il traffico di gestione portuale arriva fuori del suo bridge è previsto come un blocco prima che tutto venga applicato.</p>
+<h3 id="vlans-in-the-switch-chips-table">VLAN nella tabella del chip di commutazione<a class="headerlink" href="#vlans-in-the-switch-chips-table" title="Permanent link">&para;</a></h3>
+<p>I chip di commutazione più vecchi, come gli Atheros 8327 in un hAP ac2 e i chip nella lite RB951 e hEX, non possono attivare un bridge con il filtraggio VLAN: accenderlo sulle mosse che il bridge passa alla CPU. Su questi chip VLAN appartengono alla tabella del chip di commutazione (<strong>Switch, VLAN</strong> in WinBox), con la modalità VLAN di ogni porta, l'intestazione VLAN e l'impostazione predefinita VLAN.</p>
+<p>Su tale dispositivo la scheda <strong>VLAN</strong> mostra una scheda <strong>Chip di commutazione VLAN</strong> con quella tabella e le impostazioni della porta (#278), e non suggerisce più di accendere il filtraggio del bridge VLAN. Bridge VLAN può ancora essere aggiunto o copiato da un altro interruttore sotto di esso; su questi chip sono commutati dalla CPU, che si adatta al traffico basso. È possibile modificare la tabella del chip di commutazione nella scheda:</p>
+<ul>
+<li><strong>Aggiungi l'interruttore VLAN</strong> aggiunge una voce: un ID VLAN e le sue porte membri. Includere la porta CPU (<code>switch1-cpu</code>) per una VLAN il router stesso ha bisogno di raggiungere, come ad esempio con un'interfaccia VLAN su di esso; è legato per iniziare.</li>
+<li>La matita su una voce cambia i suoi porti o lo accende o spegne; il cestino lo rimuove.</li>
+<li>Ogni porta <strong>Modalità VLAN</strong>, <strong>VLAN intestazione</strong> e <strong>predefinito VLAN</strong> sono impostati nella tabella sottostante, con un pulsante di salvataggio che appare una volta che si cambia un valore. Hover a mode or header per vedere cosa fa. <code>secure</code> con <code>always-strip</code> e un predefinito VLAN è una tipica porta di accesso; <code>add-if-missing</code>X un tipico tronco.</li>
+</ul>
+<p>Gli switch CRS1xx/2xxx (CRS112, CRS125, CRS226 e altri) hanno un chip di commutazione del proprio tipo. Le loro voci nominano nessun interruttore, e le loro porte non hanno modalità VLAN o intestazione, quindi la scheda ha la tabella VLAN da solo. La registrazione di tali chip è impostata nei tag egress VLAN dell'interruttore e la traduzione VLAN, che il MikroTik Control Center non modifica ancora: impostarli in WinBox (<strong>Interruttore</strong>).</p>
+<p>Ogni cambiamento passa attraverso <a href="../change-guard/">Cambia la guardia</a> con auto-ritorno richiesto. Il controllo di blocco non può modellare il chip di commutazione, in modo da non potervi dire in anticipo che un cambiamento è sicuro; invece, se il dispositivo smette di rispondere, ripristina la sua configurazione precedente. Queste modifiche utilizzano un punto di ripristino binario, quindi un riavvia anche il dispositivo. Dove il ripristino automatico non può essere armato (Change Guard disattivato, o un login senza il permesso <code>policy</code>), il cambiamento viene rifiutato piuttosto che eseguire non protetto. Chips che fanno il filtraggio VLAN in hardware su RouterOS 7 (CRS3xx e altri switch Marvell, e la MT7621 di hEX)
+utilizzare il filtro bridge VLAN come descritto sopra e non mostrare la scheda.</p>
+<h3 id="vlan-interfaces">interfacce VLAN<a class="headerlink" href="#vlan-interfaces" title="Permanent link">&para;</a></h3>
+<p>I router spesso trasportano VLAN come VLAN interfacce ( <code>/interface vlan</code>, <strong>Interfacce, VLAN</strong> in WinBox ) su una porta, senza bridge VLAN tavolo a tutti: il layout router-on-a-stick su un CCR, CHR o RB. Quando un dispositivo ha, il <strong>VLAN</strong> la scheda li elenca in un <strong>VLAN Interfacce</strong> carta (in inglese) #309 ): VLAN ID, nome, genitore, indirizzi (IPv4, e IPv6 diversi dal link-local), MTU, stato e commento.</p>
+<p>L'etichetta accanto al genitore dice che cosa è:</p>
+<ul>
+<li><strong>porta</strong>: una porta fisica, il solito layout router-on-a-stick</li>
+<li><strong>bridge, filtraggio</strong>: un bridge con filtraggio VLAN; l'interfaccia VLAN è il modo in cui il dispositivo si unisce a quello VLAN, e la tavola VLAN bridge sopra decide quali porte lo portano</li>
+<li><strong>bridge, nessun filtro</strong>: un bridge senza filtraggio VLAN; solo il dispositivo stesso vede il tag, nulla viene applicato sulle porte del bridge</li>
+<li><strong>obbligazioni obbligazionarie</strong>, o <strong>Q-in-Q</strong> per una VLAN impilato su un'altra interfaccia VLAN</li>
+</ul>
+<p>Un'interfaccia VLAN contrassegnata con il tag servizio 802.1ad (0x88a8) piuttosto che 802.1Q è contrassegnato <strong>tag servizio</strong>. Tick <strong>Tag di servizio (802.1ad)</strong> nella forma per uno su un bridge Q-in-Q (vedere <a href="#q-in-q-and-mvrp">Q-in-Q e MVRP</a>) (#449).</p>
+<p>L'interfaccia VLAN con <strong>MVRP</strong> è marcata <strong>MVRP</strong>: dichiara i suoi vicini VLAN a MVRP sul suo genitore, quindi gli interruttori che eseguono MVRP aggiungono la VLAN ai loro collegamenti verso questo dispositivo. Tick <strong>MVRP</strong> nella forma per accenderlo. Ha bisogno di RouterOS 7.15 o più tardi, e il modulo lo offre solo su un dispositivo che lo ha.</p>
+<p>La scheda viene letta dal vivo dal dispositivo ogni volta che la scheda si apre e ogni minuto mentre è aperta.</p>
+<p>Con l'accesso alla scrittura è possibile aggiungere, modificare e rimuovere le interfacce VLAN. <strong>Aggiungere l'interfaccia VLAN</strong> prende un ID VLAN, il genitore che è contrassegnato su, un nome (<code>vlan</code>X e l'ID se lasciato vuoto), un MTU, un commento, e facoltativamente un indirizzo IP per metterlo subito. La matita modifica le stesse impostazioni tranne l'indirizzo; cambia gli indirizzi sotto <strong>Configurazione</strong>, <strong>Indirizzi IP</strong>. Ogni cambiamento viene eseguito sotto <a href="../change-guard/">Cambia la guardia</a>:</p>
+<ul>
+<li>Modificare l'ID VLAN o il genitore dell'interfaccia VLAN la console raggiunge il dispositivo attraverso, o disabilitarlo o rimuoverlo, è previsto come un blocco e ha bisogno della conferma. Questo include un VLAN che è impilato su (Q-in-Q).</li>
+<li>Modificare la MTU di quell'interfaccia non può essere simulata, quindi richiede l'auto-ritorno.</li>
+<li>Rinominare non muove nulla: RouterOS rinomina ogni riferimento all'interfaccia con esso.</li>
+</ul>
+<p>Su un bridge con filtraggio VLAN, una nuova interfaccia VLAN ottiene solo il traffico una volta che il bridge stesso è un membro contrassegnato di quella VLAN nella tabella bridge VLAN; la forma ricorda quando il genitore è un bridge. Rimuovere un'interfaccia VLAN rimuove anche i suoi indirizzi; RouterOS altrimenti li manterrebbe su un'interfaccia mancante, contrassegnata non valida.</p>
+<h2 id="bridges">Ponti<a class="headerlink" href="#bridges" title="Permanent link">&para;</a></h2>
+<p>La scheda <strong>Ponti</strong> elenca ogni bridge sul dispositivo (#284): se è in esecuzione, la sua modalità e la priorità dell'albero, il suo commento, le sue porte, se il filtraggio VLAN è acceso e che VLAN ha voci, e gli indirizzi su di esso. Ogni VLAN è elencato una volta; VLAN che RouterOS ha aggiunto solo da solo, per una porta PVID o un'interfaccia wifi, sono contrassegnati <strong>(dinamica)</strong>. Una porta commutata dalla CPU piuttosto che il chip di commutazione ha una piccola icona di chip; hover una porta per il suo PVID e il ruolo dell'albero di spanning.</p>
+<ul>
+<li><strong>Nuovo bridge</strong> crea uno vuoto, con RSTP a meno che non si scelga altrimenti. Aggiungete le porte sulla scheda <strong>Porte</strong> (vedere <a href="#moving-ports-between-bridges">Porte traslocanti tra bridge</a>).</li>
+<li><strong>Modifica</strong> lo rinomina, cambia la sua modalità o la sua priorità tra alberi (0 a 61440 in gradini del 4096; la più bassa vince l'elezione radice), cambia il suo commento o MTU, o lo spegne. Rinominare mantiene i suoi porti, VLAN e indirizzi.</li>
+<li><strong>MTU</strong> è <code>auto</code> per impostazione predefinita: RouterOS utilizza la più bassa MTU delle porte del bridge. Impostare un numero, o <code>auto</code> per tornare indietro. Il bridge MTU è per il traffico del router sul bridge: il suo indirizzo, il routing dentro e fuori, e le interfacce VLAN su di esso. I telai Jumbo commutati tra i porti non lo utilizzano; hanno solo bisogno di quelle porte' MTU sollevate (vedere <a href="#a-ports-mtu">Una porta MTU</a>).</li>
+</ul>
+<p>La MTU di un bridge non può essere più del più piccolo L2 MTU dei suoi porti, e il campo dice che cosa è. Chiedendo di più, la console nomina i porti che sono troppo piccoli, perché la risposta di RouterOS è solo "non può impostare mtu". Alzare prima i porti ' MTU sulla scheda <strong>Porte</strong>. Una porta il cui hardware non può andare così in alto, come una porta di gestione 2028 byte di CRS510, deve lasciare invece il bridge.
+- <strong>accendere / spegnere</strong> accanto a VLAN funziona filtraggio come fa dalla piastra di faccia.
+- <strong>Modifica</strong> (o <strong>Aggiungere uno</strong> ) accanto agli indirizzi si apre gli indirizzi del bridge sotto di esso: aggiungerne uno, cambiarne uno in posizione, o rimuoverne uno, lo stesso come <strong>Configurazione</strong>, <strong>Indirizzi IP</strong> (v. <a href="#ip-addresses">Indirizzi IP</a> ) ma solo per questo bridge (da <a href="https://github.com/ronchan44">@ronchan44</a> E'... #466 ). Un server DHCP sul bridge non è cambiato con esso: dopo aver spostato un bridge su una nuova subnet, aggiornare la sua rete DHCP, gateway e pool su <strong>Servizi di rete</strong>, <strong>DHCP</strong>.
+- <strong>+ Aggiungi EoIP, wireless, VLAN...</strong> sotto le porte di un bridge aggiunge un'interfaccia che non è sulla <strong>Porte</strong> targhetta: EoIP, VXLAN, VPLS, veth, VLAN, interfacce wifi o wlan (da <a href="https://github.com/ronchan44">@ronchan44</a> E'... #466 ). Uno già in un altro bridge si muove da esso. Un'interfaccia wifi CAPsMAN aggiunto a un bridge da solo è elencato ma non può essere scelto. Un'interfaccia con un indirizzo proprio chiede prima, perché l'indirizzo smette di funzionare una volta che è una porta del bridge, e poi funziona con ripristino automatico. Interfacce Routed (WireGuard, GRE, IPIP, PPP e simili) portano IP piuttosto che cornici Ethernet, in modo che RouterOS non può collegarli e
+  La console lo dice.
+- Fare clic su una porta, quindi <strong>Rimuovere dal bridge</strong> per portarla fuori. Questo funziona per qualsiasi porta statica, Ethernet e SFP incluso.
+- Il bin elimina un bridge senza porte, indirizzi o voci VLAN.</p>
+<p>Tutto passa attraverso <a href="../change-guard/">Cambia la guardia</a>. Rinominando il bridge la console si collega attraverso, o cambiando il suo albero di spanning o MTU, non può essere simulato, quindi corre con auto-ritorno richiesto; spegnere quel bridge è previsto come un blocco e chiede prima.</p>
+<h3 id="q-in-q-and-mvrp">Q-in-Q e MVRP<a class="headerlink" href="#q-in-q-and-mvrp" title="Permanent link">&para;</a></h3>
+<p>La forma <strong>Modifica</strong> del bridge e le sue porte coprono 802.1ad Q-in-Q, tag stacking e MVRP (#449).</p>
+<ul>
+<li><strong>VLAN tag (EtherType)</strong> è il tag che il bridge legge come VLAN: 0x8100 (802.1Q, il default), 0x88a8 (il tag servizio 802.1ad) o 0x9100. Prende effetto con il filtraggio VLAN. Con 0x88a8, i tag 802.1Q di un cliente passano all'interno del servizio VLAN, e un'interfaccia VLAN sul bridge ha bisogno di <strong>Servizio di assistenza</strong> ticked. Un bridge che legge qualcosa di diverso da 0x8100 mostra un'etichetta <strong>Q-in-Q</strong>. Alcuni chip di commutazione fanno solo 0x8100 in hardware (MikroTik elenca gli 88E6393, 88E6191 e 88E6190 come non Q-in-Q), e commutare il resto sulla CPU.</li>
+<li><strong>MVRP</strong> registra VLAN con interruttori vicini. A VLAN un registro vicino rende che la porta un membro taggato di esso, dinamicamente. L'impostazione mostra solo quando RouterOS del dispositivo ha MVRP.</li>
+<li>Entrambi sono VLAN impostazioni di filtraggio: RouterOS li mostra solo con VLAN filtraggio, quindi su un bridge con filtraggio fuori dal modulo ti chiede di accenderlo prima.</li>
+<li>Fare clic su una porta per impostare la sua <strong>tag stacking</strong>: ogni frame in è trattato come non montato e ottiene la PVID della porta come un tag esterno, su qualsiasi tag che aveva. Su un bridge con MVRP, lo stesso pannello imposta la porta <strong>richiedente</strong> (normale, o non partecipante: non invia nulla) e <strong>Registrazione</strong> (normale, o fisso: ignora le registrazioni e i soggiorni nella sua configurata VLAN). Una porta con impilamento tag è contrassegnata <strong>TS</strong>.</li>
+<li>Su un bridge che corre MVRP, una tabella elenca ogni porta <strong>registrato</strong> e <strong>dichiarato</strong>   VLAN, leggere dal dispositivo quando la scheda si apre.</li>
+<li><strong>MVRP porte proibite</strong> sono impostati per VLAN, sulla scheda <strong>VLAN</strong>: aggiungere o modificare una VLAN su un bridge che esegue MVRP mostra il campo. Una porta vietata non registra mai che VLAN da un vicino e non lo dichiara mai, quindi MVRP non può estendere la VLAN su quel link. Ha bisogno di RouterOS 7.15 o più tardi. La tabella VLAN mostra le porte proibite nella loro colonna quando qualsiasi VLAN ha alcuni.</li>
+<li>Una <strong>interfaccia VLAN</strong> può dichiarare la sua VLAN anche su MVRP: spunta <strong>MVRP</strong> su di essa nella VLAN Interfaces card (vedere <a href="#vlan-interfaces">interfacce VLAN</a>).</li>
+</ul>
+<p>Sul bridge o sul porta la console si collega, questi funzionano con auto-ritorno richiesto.</p>
+<p>Modificare una VLAN sulla scheda <strong>VLAN</strong> mantiene le parti della voce che il modulo non mostra: il suo commento (indicato come il nome di VLAN), sia che sia disabilitato, e le sue porte proibite. Prima di prima 1.1.0 - Beta.62, un'edizione li ha lasciati.</p>
+<h3 id="a-ports-spanning-tree">L'albero di una porta<a class="headerlink" href="#a-ports-spanning-tree" title="Permanent link">&para;</a></h3>
+<p>Fare clic su una porta su un bridge che esegue l'albero di spanning per impostare come prende parte. Il pannello mostra il ruolo della porta ora (radice, designato, alternativo) e se è in esecuzione come una porta bordo.</p>
+<ul>
+<li><strong>Priorità della porta</strong> (0 a 240 in passi di 16, default 0x80) e <strong>costo del percorso</strong> decidono quale di due collegamenti allo stesso interruttore diventa la porta principale: il costo del percorso inferiore, quindi la priorità inferiore. RouterOS funziona il percorso costa se non si imposta uno, e non lo mostra allora; svuotare il campo per tornare a quello.</li>
+<li><strong>Bordo</strong>: una porta di bordo va dritto all'inoltro, per i dispositivi finali. <strong>Auto</strong> tratta una porta come bordo fino a quando non arriva una BPDU. <strong>Sì.</strong> e <strong>No.</strong> la forzano; le scelte <strong>scopri la scoperta</strong> iniziano così e cambiano su ciò che la porta sente.</li>
+<li><strong>Punto a punto</strong>: se la porta è un collegamento diretto ad un altro interruttore, che consente a RSTP di cambiare rapidamente lo stato. <strong>Auto</strong> va di duplex.</li>
+<li><strong>BPDU guardia</strong> chiude la porta nel momento in cui arriva una BPDU: solo per le porte a fine dispositivi. Il pannello avvisa prima di accenderlo per una porta che è la porta root, alternativa o di backup, poiché un interruttore lo sta inviando BPDUs.</li>
+<li><strong>Ruolo restrittivo</strong>: la porta non può mai diventare la porta principale, quindi le attrezzature oltre che non possono prendere il sopravvento come radice. Per i porti che affrontano le attrezzature non si controlla.</li>
+<li><strong>Limitato TCN</strong>: i cambiamenti di topologia uditi sul porta non sono passati, quindi non sfregano le tabelle MAC del resto della rete.</li>
+</ul>
+<p>Questi funzionano sotto <a href="../change-guard/">Cambia la guardia</a>, con auto-ritorno sul porta che la console collega attraverso: guardia BPDU, un'impostazione bordo o un ruolo limitato sulla porta sbagliata può prendere un collegamento giù. La priorità di ogni bridge è impostata dalla sua forma <strong>Modifica</strong>, o per un intero sito dalla scheda <strong>Albero di spazzole</strong> sulla pagina <a href="../topology/#the-spanning-tree-card">Topologia</a>.</p>
+<h2 id="8021x">802.1<a class="headerlink" href="#8021x" title="Permanent link">&para;</a></h2>
+<p>Interruttori e router hanno una scheda <strong>802.1</strong> (#360) per l'autenticazione della porta: una porta con 802.1 non passa nulla fino a quando un dispositivo su di esso si autentica contro un server RADIUS, come <a href="../user-manager/#8021x-with-user-manager">Gestione utente</a>.</p>
+<ul>
+<li><strong>Porte che autenticano:</strong> gira 802.1 per una porta, con autenticazione 802.1, MAC o entrambe (MAC è provato dopo tre tentativi non supportati 802.1). Una porta può mettere i dispositivi in una <strong>ospite VLAN</strong> quando non fanno 802.1 (solo con 802.1, come richiede RouterOS), una <strong>rifiuto VLAN</strong> quando RADIUS dice di no, e una <strong>server giù VLAN</strong> quando RADIUS non risponde. Questi, e VLAN RADIUS assegna, hanno bisogno di filtraggio VLAN sul bridge. Ogni porta mostra il suo stato: autorizzato, non autorizzato, rifiutato o giù.</li>
+<li><strong>Autentico ora:</strong> ogni dispositivo che è in, con il suo MAC, utente, come è arrivato in (802.1, MAC, o uno dei fallback VLAN) e la sua VLAN.</li>
+<li><strong>server RADIUS:</strong> i server che questo dispositivo chiede per 802.1. I segreti condivisi non vengono mai mostrati; lasciare il campo vuoto durante la modifica per mantenere quello lì.</li>
+<li><strong>Questo dispositivo che autentica a monte:</strong> un supplicant su un uplink in un interruttore che richiede 802.1, con i suoi metodi EAP, identità e password o certificato client.</li>
+</ul>
+<p>Girare 802.1 su blocchi di una porta fino a quando qualcosa autentica, e un supplicante rifiutato perde il suo uplink. Entrambi funzionano sotto Change Guard: sulla porta il dispositivo viene gestito attraverso, chiede prima e braccia ripristino automatico. <strong>Cambiamenti di recensione</strong> mostra i comandi RouterOS prima che vengano inviati. RouterOS non ha 802.1 su dispositivi SMIPS (hAP lite, hAP mini); la scheda dice così lì.</p>
+<h2 id="routing-between-vlans-in-hardware">Routing tra VLAN in hardware<a class="headerlink" href="#routing-between-vlans-in-hardware" title="Permanent link">&para;</a></h2>
+<p>Su un dispositivo il cui chip di commutazione lo supporta (Marvell 98D: CRS3xx, CRS5xx, CCR2116, CCR2216), la scheda <strong>VLAN</strong> ha una scheda <strong>Caricamento hardware L3</strong> (#254). Mostra:</p>
+<ul>
+<li>se il caricamento è acceso, e il chip di commutazione;</li>
+<li>che le interfacce VLAN hanno indirizzi, in modo che VLAN le vie del dispositivo tra;</li>
+<li>mentre è attiva, quanti host e percorsi le maniglie del chip, e quante voci vanno alla CPU (che conta sempre include gli indirizzi del dispositivo);</li>
+<li>routed VLAN il cui bridge non ha filtraggio VLAN su: solo le interfacce VLAN su un bridge filtrante hardware-offloaded, VLAN sono instradate in hardware;</li>
+<li>quante regole firewall a catena in avanti e regole NAT il dispositivo ha.</li>
+</ul>
+<p><strong>Accendilo.</strong> / <strong>Spegnilo.</strong> imposta <code>/interface/ethernet/switch l3-hw-offloading</code> sotto Change Guard, dal momento che il chip riprogramma i suoi tavoli e l'inoltro può fermarsi brevemente. Il traffico scaricato bypassa la CPU, quindi <strong>il filtro firewall e le regole NAT non si applicano più al traffico percorso tra la VLAN</strong>. Quando il dispositivo ha regole a catena in avanti o NAT, spegnendo il caricamento su chiede di confermare che nulla si basa su di loro per quel traffico. Le connessioni FastTracked possono ancora essere scaricate su chip che lo supportano.</p>
+<p>Quando un dispositivo supportato percorsi tra due o più VLAN con offloading off, Config Health report <em>Routing tra VLAN corre sulla CPU</em>. Non c'è un solo clic di correzione: se scambiare il firewall per la velocità è la tua chiamata.</p>
+<h2 id="routes">Itinerari<a class="headerlink" href="#routes" title="Permanent link">&para;</a></h2>
+<p>Il <strong>Routing</strong> La scheda è <strong>Percorsi IPv4</strong> elenca le rotte del dispositivo con la loro tabella di instradamento ( VRF ), e aggiunge o rimuove i percorsi statici attraverso <a href="../change-guard/">Cambia la guardia</a>; un percorso può essere messo in qualsiasi tabella di routing il dispositivo ha ( #328 ). <strong>Percorsi IPv6</strong> elenca la tabella di instradamento IPv6 ( #312 ): destinazione, gateway, tavolo, distanza, se è attivo e come è stato appreso (statico, collegato, OSPF, BGP e così via), e buche nere o percorsi non accessibili. E' solo per ora. Dispositivi con IPv6 spento, o senza il pacchetto ipv6, dire così piuttosto che mostrare una tabella vuota.</p>
+<h3 id="routing-rules">Regole di routine<a class="headerlink" href="#routing-rules" title="Permanent link">&para;</a></h3>
+<p><strong>Regole</strong> elenca le regole di routing policy del dispositivo (<code>/routing/rule</code>, o <code>/ip/route/rule</code> su RouterOS 6) nell'ordine che RouterOS li prova, da richiesta di Ron in #370. Ogni mostra ciò che corrisponde (fonte, destinazione, routing mark, in interfaccia) e ciò che fa; per una ricerca, fare clic sull'azione per vedere le rotte di quella tabella sotto la regola. La prima regola che corrisponde decide, quindi la scheda bandiere:</p>
+<ul>
+<li>una regola che è la <strong>come una prima</strong>, o che una regola precedente <strong>già coperti</strong> (ad esempio <code>192.168.52.0/24</code> dopo <code>192.168.0.0/16</code>): non si applica mai;</li>
+<li>una ricerca in un <strong>tavolo che non esiste</strong> (RouterOS 7);</li>
+<li>una ricerca in una <strong>tavolo senza percorsi attivi</strong>; con <em>Guarda in alto solo in tavola</em> che il traffico è irraggiungibile.</li>
+</ul>
+<p>Una regola con <code>min-prefix</code> può passare il traffico alla regola successiva, quindi non è mai considerato come coprire quelli dopo di esso. Le regole possono essere aggiunte (alla fine) e rimosse attraverso <a href="../change-guard/">Cambia la guardia</a>, con <strong>Cambiamenti di recensione</strong> prima se ti piace.</p>
+<h2 id="tools">Strumenti<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
+<p>Tutti questi eseguire <strong>sul dispositivo</strong>, non dal gestore, in modo da vedere la rete da dove il dispositivo siede.</p>
+<table>
+<thead>
+<tr>
+<th>Strumento</th>
+<th>Osservazioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping</td>
+<td>Raggiungibilità con RTT e perdita</td>
+</tr>
+<tr>
+<td>Traceroute</td>
+<td>Percorso di Hop-by-hop</td>
+</tr>
+<tr>
+<td>Scansione IP</td>
+<td>ARP spazzata di una subnet</td>
+</tr>
+<tr>
+<td>Wake-on-LAN</td>
+<td>Pacchetto magico inviato dal dispositivo</td>
+</tr>
+<tr>
+<td>Acquisizione di pacchetti</td>
+<td>5–60 sniff, scaricato come <code>.pcap</code>. Richiede SSH</td>
+</tr>
+<tr>
+<td>Test di banda</td>
+<td>Tra due dispositivi gestiti; il server di prova dell'obiettivo è abilitato e disabilitato per voi, e i segni di prova in con un utente temporaneo ( <code>mtm-bandwidth-test</code> ) che viene rimosso dopo. Aggiungerlo ha bisogno del <a href="#the-routeros-login-the-manager-uses"><code>policy</code>X permesso</a></td>
+</tr>
+<tr>
+<td>Torcia</td>
+<td>Traffico live su un'interfaccia, flusso per flusso, rinfrescato ogni secondo (sotto)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="torch">Torcia<a class="headerlink" href="#torch" title="Permanent link">&para;</a></h3>
+<p><strong>Torcia</strong> mostra chi sta parlando su un'interfaccia in questo momento: protocollo, sorgente e destinazione con le porte, e ogni flusso di TX e RX tasso, più affollato prima, rinfrescato ogni secondo. Limitarlo per fonte, destinazione (IPv4 o IPv6, un unico indirizzo o un prefisso), porta e protocollo prima di iniziare. È la <code>/tool torch</code>X di RouterOS, che si legge sull'API.</p>
+<p>La torcia costa il router CPU mentre viene eseguito, quindi è limitato: si ferma quando si preme <strong>Fermati.</strong> o si lascia la pagina, e di per sé dopo 10 minuti. Un dispositivo viene eseguito al massimo due in una volta. Traffico che un chip di commutazione in avanti nell'hardware non raggiunge mai la CPU, quindi su una torcia di commutazione CRS mostra solo ciò che le maniglie CPU. Gli operatori e gli amministratori possono utilizzarlo, e ogni inizio è nel registro di audit.</p>
+<h3 id="web-admin">Web Admin<a class="headerlink" href="#web-admin" title="Permanent link">&para;</a></h3>
+<p><strong>Web Admin</strong> nella parte superiore della pagina di un dispositivo apre la sua interfaccia web (WebFig) in una nuova scheda. Richiede al dispositivo in cui risponde WebFig: oltre HTTPS quando <code>www-ssl</code> è acceso (anche con la semplice <code>www</code>, come <a href="../security/#webfig-over-https">WebFig su HTTPS</a> lo lascia), altrimenti oltre HTTP, ciascuna sulla porta utilizza il dispositivo (#335). Se entrambi sono spenti lo dice invece, e se <code>www-ssl</code> non ha un certificato avverte che HTTPS non può rispondere (la scheda di sicurezza <strong>Passare a HTTPS</strong> imposta uno su). Quando il dispositivo non risponde alla console, ritorna a <code>http://</code> sull'indirizzo del dispositivo.</p>
+<h3 id="terminal">Terminal<a class="headerlink" href="#terminal" title="Permanent link">&para;</a></h3>
+<p>Il terminale apre una shell SSH sul dispositivo, per gli amministratori nel sito del dispositivo. Gli operatori non ne ottengono uno: un shell skips Change Guard e revisione cambia, in modo da fare i loro cambiamenti attraverso le schede e comandi di massa invece. Il registro di audit registra l'avvio di ogni sessione, che l'ha aperta, da quale indirizzo, e quando è stato rifiutato (ad esempio dal limite di tasso). <strong>Ciò che viene digitato nella shell non viene registrato.</strong> Se avete bisogno di un record di comandi, accendere il login sul dispositivo stesso (<code>/system logging</code>), o utilizzare comandi di rinfuse, i cui comandi e l'output sono tenuti.</p>
+<p>Prima di 0.24.49 l'indirizzo registrato era il proxy della console, non quello dell'utente.</p>
+<h2 id="syncing-and-polling">Sincronizzazione e inquinamento<a class="headerlink" href="#syncing-and-polling" title="Permanent link">&para;</a></h2>
+<p>I dispositivi sono inquinati su tre cadenze — vedi <a href="../scaling/">Polling e scaling</a> per il modello e per l'accensione di singoli collettori spenti.</p>
+<p><strong>Traduzione:</strong> costringe immediatamente una collezione completa piuttosto che aspettare il prossimo ciclo. Onora le impostazioni del collezionista, quindi un collezionista che hai spento rimane spento. Quando finisce, ogni scheda sulla pagina del dispositivo ricarica, quindi quello che stai guardando riflette la sincronizzazione subito.</p>
+<p>La scheda è propria <strong>Rifiuti</strong> legge ciò che mostra quella scheda. La maggior parte delle schede leggono il dispositivo in diretta ogni volta. Le schede <strong>VLAN</strong> e <strong>Radio</strong> mostrano ciò che il poller memorizzato, quindi per gli operatori e gli amministratori il loro Refresh prima legge solo quella parte dal dispositivo (interfacce e VLAN, o le radio), poi ricarica; per i conti di sola lettura ricarica ciò che è memorizzato.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

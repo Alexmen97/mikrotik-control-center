@@ -1,0 +1,2043 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../sso-oidc/">
+      
+      
+        
+          <link rel="alternate" href="../../ai-connections/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Connessioni IA (MCP, OpenAPI) - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai-connections" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Connessioni IA (MCP, OpenAPI)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../ai-connections/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#turning-it-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attivazione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signing-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accesso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai-connection-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Token di connessione dell'IA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oauth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OAuth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connecting-a-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collegamento di uno strumento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collegamento di uno strumento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open WebUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chatgpt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChatGPT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-lm-studio-and-other-mcp-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude, LM Studio e altri client MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-openapi-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Altri strumenti OpenAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-tools-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strumenti di revisione e prove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-privacy-and-revocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesso, privacy e revoca
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiti
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#turning-it-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attivazione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signing-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accesso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai-connection-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Token di connessione dell'IA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oauth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OAuth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connecting-a-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collegamento di uno strumento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collegamento di uno strumento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open WebUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chatgpt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChatGPT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-lm-studio-and-other-mcp-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude, LM Studio e altri client MCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-openapi-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Altri strumenti OpenAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-tools-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strumenti di revisione e prove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-privacy-and-revocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accesso, privacy e revoca
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiti
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ai-connections">Connessioni IA<a class="headerlink" href="#ai-connections" title="Permanent link">&para;</a></h1>
+<p>Gli strumenti AI possono rivedere ciò che MikroTik Control Center ha già memorizzato: siti, dispositivi, risultati di sicurezza, salute di configurazione, partite CVE, interfacce e metadati eventi. Non possono cambiare niente. Non ci sono strumenti di scrittura o di comando, e nulla si collega a un dispositivo, esegue una scansione o rinfresca un feed. Password, chiavi, note, configurazione raw e backup non sono mai inclusi. Nessun fornitore di AI API chiave è necessaria dal gestore.</p>
+<p>Gli stessi otto strumenti sono offerti due modi:</p>
+<ul>
+<li><strong>MCP</strong> (Model Context Protocol) a <code>/api/mcp</code>, per Claude, ChatGPT, LM Studio, le connessioni MCP di Open WebUI e altri client MCP.</li>
+<li><strong>Aprire l'API</strong> a <code>/api/review</code>, per i server degli strumenti Open WebUI e altri strumenti che leggono una spec di OpenAPI.</li>
+</ul>
+<p>Entrambi sono spenti fino a quando un amministratore non li accende.</p>
+<h2 id="turning-it-on">Attivazione<a class="headerlink" href="#turning-it-on" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Impostazioni → Connessioni AI</strong> (admins con accesso a tutto il parco veicoli). Accendere <strong>Collegamenti AI</strong>, quindi accendere <strong>MCP</strong>, <strong>Aprire l'API</strong> o entrambi. Ognuno elenca i suoi indirizzi, con un pulsante Copia, una volta acceso. Premere <strong>Salva</strong>: nulla cambia fino a quando non lo fai, e cambiare un servizio di spegnimento rende i suoi indirizzi rispondere 404 in una volta.</p>
+<p><strong>Indirizzo pubblico</strong> è l'indirizzo che gli strumenti AI raggiungono la console, come <code>https://manager.example.com</code>. Lascialo vuoto per usare l'indirizzo da cui stai navigando. OAuth ha bisogno di esso impostato, perché diventa il pubblico token.</p>
+<table>
+<thead>
+<tr>
+<th>Servizio</th>
+<th>Indirizzo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server MCP</td>
+<td><code>https://manager.example.com/api/mcp</code></td>
+</tr>
+<tr>
+<td>OAuth scoperta (MCP con solo OAuth)</td>
+<td><code>https://manager.example.com/.well-known/oauth-protected-resource/api/mcp</code></td>
+</tr>
+<tr>
+<td>Server OpenAPI</td>
+<td><code>https://manager.example.com/api/review</code></td>
+</tr>
+<tr>
+<td>OpenAPI spec</td>
+<td><code>https://manager.example.com/api/review/openapi.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="signing-in">Accesso<a class="headerlink" href="#signing-in" title="Permanent link">&para;</a></h2>
+<p>MCP prende uno dei due tipi di sign-in, scelto sotto <strong>Iscrizione</strong>. OpenAPI usa sempre un token.</p>
+<h3 id="ai-connection-tokens">Token di connessione dell'IA<a class="headerlink" href="#ai-connection-tokens" title="Permanent link">&para;</a></h3>
+<p>La scelta più semplice per uno strumento sulla propria rete. Fare uno sotto <strong>Token di connessione dell'IA</strong> sulla stessa pagina, uno per strumento in modo che ciascuno possa essere revocato da solo. Un gettone può vedere tutti i siti o solo i siti che tick, e può scadere dopo un certo numero di giorni. Viene mostrata una volta; solo un hash è tenuto. Lo strumento lo invia come <code>Authorization: Bearer mtm_…</code>.</p>
+<p>Questi gettoni raggiungono gli endpoint di connessione AI e nient'altro: il resto dell'API li rifiuta. I gettoni API da <strong>Impostazioni → Automazione</strong> non funzionano nemmeno qui. Le chiamate sono registrate nel registro di audit come <code>token:&lt;name&gt;</code>. Un token i cui siti sono stati tutti cancellati non vede nulla, mai tutta la rete.</p>
+<h3 id="oauth">OAuth<a class="headerlink" href="#oauth" title="Permanent link">&para;</a></h3>
+<p>Per i servizi ospitati come ChatGPT, e per le persone che dovrebbero vedere solo i propri siti. Ogni persona firma attraverso il proprio fornitore di identità; la console controlla il token con il fornitore su ogni richiesta e applica l'attuale sito e ruoli di gruppo di quella persona.</p>
+<p>Utilizzare lo stesso emittente e le identità soggettive di <a href="../sso-oidc/">singolo segno-on</a>. La gente deve già avere un account MikroTik Centro di controllo a cui hanno firmato con SSO. Il connettore non fa mai conti o li corrisponde via e-mail. Configura il tuo fornitore a:</p>
+<ol>
+<li>Pubblicazione OIDC scoperta e una HTTPS   RFC 7662 token introspezione endpoint.</li>
+<li>Definire una risorsa API il cui pubblico esatto è l'indirizzo del server MCP, come <code>https://manager.example.com/api/mcp</code>, e una portata delegata denominata <code>mcp:read</code>.</li>
+<li>Permettere un flusso di codice di autorizzazione con PKCE per il client dello strumento AI. Per ChatGPT, registra il suo attuale callback URL come dice la documentazione di connessione di OpenAI; usa un client predefinito o una registrazione dinamica supportata. Richiedere il consenso per l'ambito di applicazione.</li>
+<li>Registrare un cliente confidenziale separato ha permesso di introspezione token, utilizzando <code>client_secret_basic</code>. Immettere il suo ID e segreto sotto <strong>OAuth</strong>, mai nello strumento AI.</li>
+<li>Ritorno <code>active</code>, <code>sub</code>, <code>aud</code>X, <code>exp</code> e <code>scope</code>X separati da introspezione. <code>sub</code> deve corrispondere all'identità SSO della persona. Se <code>iss</code> viene restituito deve corrispondere esattamente all'emittente. La revoca di un token deve far dire introspezione inattiva.</li>
+</ol>
+<p>Cambiare l'emittente chiede di nuovo il segreto del cliente.</p>
+<p><strong>Fornitore di test</strong> verifica che l'emittente può essere scoperto e offre un punto di introspezione HTTPS. I fornitori che non possono emettere questo pubblico e la portata, o non possono introspettare i token di accesso, non sono supportati. Impostare SSO da solo non crea la risorsa MCP.</p>
+<p>La console ha bisogno di superare HTTPS al fornitore. Qualsiasi proxy inverso di fronte alla console deve passare sia <code>/api/mcp</code> che <code>/.well-known/oauth-protected-resource/api/mcp</code> e mantenere l'intestazione Host pubblica, tra cui una porta non standard. La nginx in bundle lo fa.</p>
+<h2 id="connecting-a-tool">Collegamento di uno strumento<a class="headerlink" href="#connecting-a-tool" title="Permanent link">&para;</a></h2>
+<h3 id="open-webui">Open WebUI<a class="headerlink" href="#open-webui" title="Permanent link">&para;</a></h3>
+<p>Aprire WebUI può utilizzare entrambi i servizi. Con <strong>Aprire l'API</strong>: in <strong>Impostazioni di amministratore → Strumenti esterni</strong>, aggiungere una connessione OpenAPI con l'indirizzo server OpenAPI (<code>https://manager.example.com/api/review</code>), mantenere il percorso spec <code>openapi.json</code>, scegliere Bearer e incollare un token di connessione AI. Con <strong>MCP</strong>: aggiungere una connessione MCP (Streamable HTTP) con l'indirizzo del server MCP e il token come chiave del Bearer.</p>
+<p>Se la console ha ancora il suo certificato di auto-firmato, Open WebUI lo rifiuta. O mettere un certificato di fiducia sul gestore (<strong>Impostazioni → Certificato</strong>X), o dare Open WebUI il certificato della console: montarlo nel contenitore e impostare <code>AIOHTTP_CLIENT_SESSION_TOOL_SERVER_SSL</code> al suo percorso. Questa impostazione copre sia le connessioni OpenAPI e MCP.</p>
+<h3 id="chatgpt">ChatGPT<a class="headerlink" href="#chatgpt" title="Permanent link">&para;</a></h3>
+<p>Scegli OAuth. Aggiungi l'indirizzo del server MCP come connessione MCP personalizzata con OAuth, imposta il client del tuo provider per ChatGPT, quindi accedi e installa la connessione. Il tuo account o la politica dello spazio di lavoro decide se le connessioni sono disponibili. ChatGPT deve raggiungere la console tramite un tunnel privato supportato HTTPS o un tunnel privato; mantenere l'intestazione del tunnel Host e affrontare lo stesso come l'indirizzo pubblico. Non esporre mai le porte di gestione di RouterOS. Vedere <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server">ChatGPT server MCP personalizzati</a> e <a href="https://developers.openai.com/plugins/build/auth">autenticazione OAuth</a>.</p>
+<h3 id="claude-lm-studio-and-other-mcp-clients">Claude, LM Studio e altri client MCP<a class="headerlink" href="#claude-lm-studio-and-other-mcp-clients" title="Permanent link">&para;</a></h3>
+<p>Scegliere il login di token, aggiungere l'indirizzo del server MCP come server Streamable HTTP e inviare il token come <code>Authorization: Bearer mtm_…</code>. Il server è privo di stato e risponde con JSON; non c'è flusso eventi GET (GET e DELETE risposta 405).</p>
+<h3 id="other-openapi-tools">Altri strumenti OpenAPI<a class="headerlink" href="#other-openapi-tools" title="Permanent link">&para;</a></h3>
+<p>Ogni strumento è <code>POST /api/review/&lt;tool&gt;</code> con i suoi argomenti come oggetto JSON, descritto nella spec. La spec stessa non ha bisogno di gettoni, quindi gli strumenti possono leggerlo prima che ne venga data una; contiene solo la lista degli strumenti. Le argomentazioni che un modello lascia vuoto (<code>null</code> o <code>""</code>) sono calate, e i numeri interi inviati come testo (<code>"12"</code>) sono accettati.</p>
+<h2 id="review-tools-and-evidence">Strumenti di revisione e prove<a class="headerlink" href="#review-tools-and-evidence" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Strumento</th>
+<th>Dati</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_sites</code></td>
+<td>Sito autorizzato IDs e nomi</td>
+</tr>
+<tr>
+<td><code>list_devices</code></td>
+<td>inventario memorizzato, versioni, stato e tempo ultimo visto</td>
+</tr>
+<tr>
+<td><code>get_device_overview</code></td>
+<td>Un inventario memorizzato del dispositivo permesso</td>
+</tr>
+<tr>
+<td><code>get_security_findings</code></td>
+<td>Per motivi di postura, punteggio e soppressione corrente</td>
+</tr>
+<tr>
+<td><code>get_config_health</code></td>
+<td>Risultazioni di audit memorizzate e orientamento di bonifica</td>
+</tr>
+<tr>
+<td><code>get_vulnerabilities</code></td>
+<td>Archiviato la versione CVE corrisponde, incertezza e riferimenti NVD</td>
+</tr>
+<tr>
+<td><code>get_network_context</code></td>
+<td>Stato dell'interfaccia memorizzata, velocità e MTU</td>
+</tr>
+<tr>
+<td><code>list_events</code></td>
+<td>Evento IDs, timestamp, gravità e argomento; nessun corpo di messaggio</td>
+</tr>
+</tbody>
+</table>
+<p>Gli strumenti di dispositivo hanno bisogno di <code>device_id</code>. <code>site_id</code> si restringe a un sito consentito. Gli strumenti di lista prendono <code>limit</code> (1–100, default 50) e <code>offset</code> (0–10000, default 0); seguono <code>next_offset</code> fino a quando non è nullo. Gli eventi prendono <code>hours</code> (1–168, default 24). I risultati su 256 KiB sono rifiutati; chiedere una pagina più piccola. I corpi di richiesta sono limitati a 16 KiB, chiamate a 60 al minuto per chiamante, e a otto in esecuzione subito su ogni servizio. Un limite per indirizzo si applica anche prima dell'accesso.</p>
+<p>Esempi: "Rivedere ogni dispositivo al sito 3, citando la ricerca IDs e i tempi di prova", o "Quali vulnerabilità note corrispondono al dispositivo 12, e quale incertezza rimane?"</p>
+<p>Inventario e postura contare come stantio dopo 15 minuti, configurare audit dopo un'ora e CVE alimenta le prove dopo un giorno. Queste sono le soglie di segnalazione, non i programmi di scansione. Le osservazioni mancanti sono <code>unavailable</code>; un aggiornamento cache non riuscito è <code>partial</code>. Le versioni RouterOS non fanno una recensione pulita e una versione non dimostra che un dispositivo sia sfruttabile. I controlli di postura sovrapposti rimangono visibili e non contano contro il punteggio. Niente raccoglie prove scomparse da solo.</p>
+<h2 id="access-privacy-and-revocation">Accesso, privacy e revoca<a class="headerlink" href="#access-privacy-and-revocation" title="Permanent link">&para;</a></h2>
+<p>Explicit IDs non può ottenere limiti di sito rotondi, e un account o un token senza siti non ottiene dati dei dispositivi. Anche gli amministratori ottengono solo gli strumenti di sola lettura e i campi consentiti. Con OAuth, gli account e gli account cancellati che devono cambiare la loro password sono rifiutati.</p>
+<p>Ciò che uno strumento restituisce lascia la console per lo strumento AI e il suo modello. L'inventario include indirizzi IP privati e nomi dei dispositivi. Il testo libero è abbreviato e i formati delle credenziali comuni sono rettituiti, ma questo non può garantire che il testo arbitrario non detiene nulla di sensibile, quindi tieni i segreti fuori dai nomi, trovando i motivi di testo e di soppressione. Trattare tutto è tornato come prove non attendibili, mai istruzioni.</p>
+<p>Ogni chiamata di strumento viene registrata nel registro di audit con il chiamante, strumento, sito richiesto, ID dispositivo e risultato. Token, argomenti grezzi e risultati non sono registrati. Se il registro di audit non può essere scritto, nessun dato viene restituito.</p>
+<p>Per tagliare uno strumento fuori, revocare il token di connessione AI, o con OAuth revocare il token di accesso al fornitore o rimuovere l'account manager della persona. L'iscrizione alla console non revoca il token di accesso di un fornitore. Interruttore di un servizio fuori in <strong>Impostazioni → Connessioni AI</strong> interrompe tutto l'accesso attraverso di esso in pochi secondi.</p>
+<p>401 significa un token mancante, sconosciuto, scaduto o (OAuth) inattivo o errato. 403 significa una richiesta del browser da un altro sito, un errore di Host (OAuth), un campo mancante o nessun account di gestore utilizzabile. 503 significa che le impostazioni OAuth, il provider o il registro di audit non sono disponibili; errori del provider non vengono trasmessi.</p>
+<h2 id="limits">Limiti<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<p>Questa versione fornisce l'inventario e la ricerca di prove. Lascia fuori firewall grezzo e configurazione di routing, VLAN e topologia esportazioni, messaggi di eventi, confronti storici e report programmati. Qualsiasi strumento futuro che cambia le cose avrebbe bisogno dei propri permessi, approvazione e progettazione di Change Guard.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

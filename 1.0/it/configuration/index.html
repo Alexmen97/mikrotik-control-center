@@ -1,0 +1,2697 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../release-notes/">
+      
+      
+        <link rel="next" href="../devices/">
+      
+      
+        
+          <link rel="alternate" href="../../configuration/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Configurazione - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configurazione" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configurazione
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../configuration/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variabili d'ambiente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-service-passwords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Password dei servizi interni
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primo accesso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualizzazione del tempo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aspetto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessioni
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secret-management-self-healing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestione dei segreti e ripristino automatico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestione dei segreti e ripristino automatico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrading-is-non-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'aggiornamento non è innovativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-jwt_secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifica di JWT_SECRET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotazione delle chiavi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backing-up-the-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backup della console
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-stored-in-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostazioni memorizzate nel database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Impostazioni memorizzate nel database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-sees-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chi vede Impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esposizione in rete
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indurimento del contenitore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lets-encrypt-acme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crittografia (ACME)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behind-a-reverse-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dietro un proxy inverso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dietro un proxy inverso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esempi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-and-image-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornamenti e versioni delle immagini
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aggiornamenti e versioni delle immagini">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-databases-during-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I database durante un aggiornamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canali di rilascio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dark-site-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modalità sito web scuro
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variabili d'ambiente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-service-passwords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Password dei servizi interni
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primo accesso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualizzazione del tempo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aspetto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessioni
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secret-management-self-healing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestione dei segreti e ripristino automatico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gestione dei segreti e ripristino automatico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upgrading-is-non-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'aggiornamento non è innovativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changing-jwt_secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modifica di JWT_SECRET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotazione delle chiavi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backing-up-the-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backup della console
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings-stored-in-the-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impostazioni memorizzate nel database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Impostazioni memorizzate nel database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-sees-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chi vede Impostazioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esposizione in rete
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indurimento del contenitore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lets-encrypt-acme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crittografia (ACME)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behind-a-reverse-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dietro un proxy inverso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dietro un proxy inverso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esempi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-and-image-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornamenti e versioni delle immagini
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aggiornamenti e versioni delle immagini">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-databases-during-an-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I database durante un aggiornamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canali di rilascio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dark-site-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modalità sito web scuro
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="configurazione">Configurazione<a class="headerlink" href="#configurazione" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<h2 id="environment-variables">Variabili d'ambiente<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h2>
+<p>Imposta le variabili in <code>.env</code> nella radice del progetto. Per applicare le modifiche riavvia il container.</p>
+<table>
+<thead>
+<tr>
+<th>Variabile</th>
+<th>Valore predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWT_SECRET</code></td>
+<td><em>generato e salvato automaticamente</em></td>
+<td>Firma i token di sessione. Puoi scegliere un valore personalizzato.</td>
+</tr>
+<tr>
+<td><code>ENCRYPTION_KEY</code></td>
+<td><em>generata e salvata automaticamente</em></td>
+<td>Cifra le password dei dispositivi archiviate. Puoi scegliere una chiave personalizzata.</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGIN</code></td>
+<td><em>localhost</em></td>
+<td>Origini autorizzate a chiamare l'API dal browser, separate da virgole. <strong>Obbligatoria in produzione.</strong></td>
+</tr>
+<tr>
+<td><code>DB_PASSWORD</code></td>
+<td><code>mikrotik_secure_pw</code></td>
+<td>Password di PostgreSQL</td>
+</tr>
+<tr>
+<td><code>INFLUXDB_TOKEN</code></td>
+<td><code>mytoken123456789</code></td>
+<td>Token amministratore di InfluxDB</td>
+</tr>
+<tr>
+<td><code>INFLUXDB_ORG</code></td>
+<td><code>mikrotik-control-center</code></td>
+<td>Organizzazione InfluxDB. Prima di aggiornare un'installazione esistente, imposta il nome già in uso.</td>
+</tr>
+<tr>
+<td><code>INFLUXDB_BUCKET</code></td>
+<td><code>metrics</code></td>
+<td>Bucket InfluxDB per le serie temporali</td>
+</tr>
+<tr>
+<td><code>INFLUXDB_ADMIN_PASSWORD</code></td>
+<td><code>admin_password_123</code></td>
+<td>Password dell'interfaccia di amministrazione di InfluxDB</td>
+</tr>
+<tr>
+<td><code>REDIS_PASSWORD</code></td>
+<td><em>nessuna</em></td>
+<td>Richiede una password per Redis. Puoi impostarla o cambiarla in qualsiasi momento.</td>
+</tr>
+<tr>
+<td><code>PASSWORD_LOGIN</code></td>
+<td><code>true</code></td>
+<td>Con <code>false</code> è consentito solo l'accesso SSO. Vedi <a href="../sso-oidc/#behaviour-and-safety">Accesso solo tramite SSO</a>.</td>
+</tr>
+<tr>
+<td><code>HTTP_PORT</code></td>
+<td><code>80</code></td>
+<td>Porta dell'host per HTTP. Reindirizza a HTTPS oppure serve l'app con <code>TLS_MODE=proxy</code>.</td>
+</tr>
+<tr>
+<td><code>HTTPS_PORT</code></td>
+<td><code>443</code></td>
+<td>Porta dell'host per HTTPS</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY</code></td>
+<td><em>non impostato</em></td>
+<td>URL facoltativo del proxy per <code>npm</code> e <code>apk</code> durante la compilazione delle immagini dai sorgenti</td>
+</tr>
+<tr>
+<td><code>ACME_DOMAIN</code></td>
+<td><em>non impostato</em></td>
+<td>Nome DNS per un certificato Let's Encrypt. Vedi <a href="#lets-encrypt-acme">Let's Encrypt</a>.</td>
+</tr>
+<tr>
+<td><code>ACME_EMAIL</code></td>
+<td><em>non impostato</em></td>
+<td>Indirizzo email per gli avvisi di scadenza di Let's Encrypt</td>
+</tr>
+<tr>
+<td><code>ACME_SERVER</code></td>
+<td>Let's Encrypt</td>
+<td>URL di una directory ACME alternativa, ad esempio un ambiente di prova o una CA privata</td>
+</tr>
+<tr>
+<td><code>BIND_ADDRESS</code></td>
+<td><em>tutte le interfacce</em></td>
+<td>Indirizzo dell'host su cui è esposta l'interfaccia web. Vedi <a href="#network-exposure">Esposizione in rete</a>.</td>
+</tr>
+<tr>
+<td><code>NETFLOW_BIND_ADDRESS</code></td>
+<td><em>tutte le interfacce</em></td>
+<td>Indirizzo dell'host su cui è esposto il collettore NetFlow (UDP 2055)</td>
+</tr>
+<tr>
+<td><code>TLS_MODE</code></td>
+<td><code>https</code></td>
+<td>Usa <code>proxy</code> se il tuo proxy inverso termina TLS. Vedi <a href="#behind-a-reverse-proxy">Dietro un proxy inverso</a>.</td>
+</tr>
+<tr>
+<td><code>TRUSTED_PROXIES</code></td>
+<td><em>nessuno</em></td>
+<td>Indirizzo o intervallo del proxy inverso autorizzato a inoltrare l'indirizzo del client</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Non includere mai <code>.env</code> nei commit. È già elencato in <code>.gitignore</code>.</p>
+</blockquote>
+<p>In produzione l'unica variabile obbligatoria è <code>CORS_ORIGIN</code>. Entrambi i segreti vengono generati automaticamente in modo sicuro.</p>
+<p>Per compilare dai sorgenti dietro un proxy di rete, imposta <code>HTTPS_PROXY</code> in <code>.env</code> (ad esempio <code>HTTPS_PROXY=http://proxy.example.com:3128</code>) ed esegui <code>docker compose build</code>. Docker passa il proxy come argomento di compilazione nei formati accettati da <code>npm</code> e <code>apk</code>. La variabile non viene impostata nei container in esecuzione. Le immagini precompilate di GHCR non richiedono questa impostazione.</p>
+<h2 id="internal-service-passwords">Password dei servizi interni<a class="headerlink" href="#internal-service-passwords" title="Permanent link">&para;</a></h2>
+<p><code>DB_PASSWORD</code>, <code>INFLUXDB_TOKEN</code>, <code>INFLUXDB_ADMIN_PASSWORD</code> e <code>REDIS_PASSWORD</code> proteggono i database. I loro di default sono pubblici, quindi imposta il tuo. Postgres, InfluxDB e Redis siedono su una rete di loro che solo il backend si unisce, senza alcuna via d'uscita, quindi niente altro può raggiungerli. Le password sono un secondo strato.</p>
+<p><strong>Su una nuova installazione</strong>, impostali in <code>.env</code> prima della prima <code>docker compose up -d</code>. I valori dell'esa sono i più facili, poiché non hanno bisogno di citare da nessuna parte:</p>
+<div class="highlight"><pre><span></span><code>openssl rand -hex 24
+</code></pre></div>
+<p><strong>Su un'installazione esistente</strong>, Postgres e InfluxDB mantengono la password con cui sono stati avviati per la prima volta: leggono queste variabili solo quando il loro volume di dati è vuoto. Cambiando <code>.env</code> da solo, lascia il backend incapace di accedere. Modificare prima la password all'interno del database, poi in <code>.env</code>:</p>
+<ul>
+<li><strong>Postgres</strong>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>docker compose exec postgres psql -U mikrotik -d mikrotik_manager \
+  -c "ALTER USER mikrotik WITH PASSWORD 'new-password'"
+</code></pre></div>
+<p>Quindi impostare <code>DB_PASSWORD=new-password</code> in <code>.env</code> ed eseguire <code>docker compose up -d</code>.</p>
+<ul>
+<li><strong>InfluxDB token</strong>: creare un nuovo token all-access, metterlo in <code>INFLUXDB_TOKEN</code>, eseguire <code>docker compose up -d</code>, quindi eliminare il vecchio token:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>docker compose exec influxdb influx auth create --all-access --org mikrotik-control-center
+</code></pre></div>
+<p><code>influx auth list</code> mostra l'ID del vecchio token, e <code>influx auth delete --id &lt;id&gt;</code> lo rimuove.</p>
+<ul>
+<li><strong>Redisponibile</strong> non memorizza alcuna password, quindi <code>REDIS_PASSWORD</code> può essere impostato o modificato in qualsiasi momento; eseguire <code>docker compose up -d</code> dopo.</li>
+</ul>
+<p>Prima di 0.24.51 la password del database faceva parte di una connessione URL, quindi una password contenente <code>/</code>, <code>@</code> o <code>:</code> ha interrotto il backend dall'inizio. Ora è passato da solo.</p>
+<h2 id="first-login">Primo accesso<a class="headerlink" href="#first-login" title="Permanent link">&para;</a></h2>
+<p>Una nuova installazione ha un account, <strong>admin</strong> con la password <strong>admin</strong>. L'accesso con esso va direttamente a una pagina che chiede una nuova password (almeno 10 caratteri e al massimo 72 byte, con una lettera e un numero); nient'altro funziona fino a quando non è impostato. Il limite di 72 byte è di bcrypt: ignora tutto più a lungo, quindi una password più lunga cambiata solo alla fine accetterebbe ancora quella vecchia. La pagina di login mostra le credenziali di default solo fino ad allora. Un'installazione esistente ancora utilizzando admin/admin ottiene lo stesso prompt al suo prossimo login.</p>
+<h2 id="time-display">Visualizzazione del tempo<a class="headerlink" href="#time-display" title="Permanent link">&para;</a></h2>
+<p>I tempi mostrano in formato 24 ore a meno che non si sceglie altrimenti, in <strong>Impostazioni → Generale → Formato del tempo</strong>.</p>
+<ul>
+<li><strong>Predefinizione del sistema</strong>, per gli amministratori dei dispositivi: <strong>24 ore su 24</strong> (il default), <strong>12 ore (AM/PM)</strong>, o <strong>Di default del browser</strong>, che segue le impostazioni della lingua di ogni browser.</li>
+<li><strong>Il mio formato di tempo</strong>, per ogni account, compresi quelli con il sito-scoped e SSO: segui il default del sistema, o scegli uno dei tre per te. È salvato sul tuo account, quindi ti segue ad altri browser, e cambiare il default del sistema non lo sovrascrive.</li>
+</ul>
+<p>Il formato delle date segue la lingua del browser, ad esempio <code>Nov 1, 14:30</code> in inglese e <code>1. Nov., 14:30</code> in tedesco.</p>
+<p>Questo cambia solo come vengono mostrati i tempi. Gli orari funzionano ancora nella zona temporale impostata sotto <strong>Impostazioni → Generale</strong>, API I tempi sono invariati, e i data del browser e i time picker mantengono il loro formato regionale.</p>
+<h2 id="appearance">Aspetto<a class="headerlink" href="#appearance" title="Permanent link">&para;</a></h2>
+<p><strong>Impostazioni → General → Aspetto</strong> imposta come la console ti guarda, dalla proposta di <a href="https://github.com/kraken-XIV">@kraken-XIV</a> in #329. È tenuto in questo browser, così ogni persona, e ogni browser, può avere il proprio.</p>
+<ul>
+<li><strong>Tema:</strong> Light, Dark, o <strong>Sistema</strong>, che segue l'impostazione luminosa o scura del computer e cambia con esso. La luna e il sole nella barra superiore passano tra la luce e il buio.</li>
+<li><strong>Colore accento:</strong> blu (di default), indigo, viola, smeraldo, teal, ambra, rosa, o il tuo colore dall'orologio arcobaleno. Pulsanti, collegamenti, schede, selezioni e highlights lo prendono. Dove un colore è troppo leggero per portare il testo bianco, la console ne usa un'ombra più scura, quindi i pulsanti rimangono leggibili. Serie di grafici, perni di mappa e colori di stato (verde, ambra, rosso) non cambiano.</li>
+<li><strong>Superfici scure:</strong> <strong>Slate.</strong>, come prima, o <strong>mezzanotte</strong>, vicino-nero per le camere scure e gli schermi OLED.</li>
+<li><strong>Porte frontali:</strong>   <strong>Porte</strong> (il default) estrae ogni porta sulla scheda Ports di un dispositivo come l'hardware guarda: RJ45 Jacks, SFP gabbie, QSFP28 e QSFP - Gabbia DDD, e gabbie rotte come le loro viuzze all'interno di un contorno di gabbia. Sui porti prendere il colore accento, con una luce di collegamento verde. <strong>Mattonelle</strong> riporta i quadrati verdi e rossi.</li>
+<li><strong>Grafici di traffico:</strong> <strong>Volume</strong> (il default) traccia ciò che ogni punto di un grafico del traffico aggiunge, in byte e pacchetti: 4.2 GB a 19:45 è il traffico dei 15 minuti fino a 19:45 su un grafico di 24 ore. <strong>Tasso</strong> traccia lo stesso traffico al secondo, il modo in cui i collegamenti sono valutati: bit al secondo (Kbps, Mbps, Gbps) e pacchetti secondo (pacche). Questo vale per la pagina Traffico e l'uso del cliente e i grafici del traffico app. Il punto più recente, ancora riempiendo, è diviso per il tempo che ha coperto finora, quindi non si immerge. I totali rimangono in byte. I grafici di interfaccia erano
+  già al secondo.</li>
+</ul>
+<h2 id="sessions">Sessioni<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
+<p>Un accesso dura fino a 24 ore, ma ogni richiesta controlla l'account così com'è ora, quindi una sessione termina subito quando:</p>
+<ul>
+<li>l'utente <strong>estrae</strong> (solo quella sessione);</li>
+<li>un admin <strong>cambia il ruolo dell'utente</strong> o <strong>reimposta la password</strong> (tutte le sessioni di quell'utente, in ogni browser);</li>
+<li>l'utente <strong>cambia la propria password</strong> (tutte le altre sessioni; il browser lo hanno cambiato in soggiorni firmati);</li>
+<li>il conto è <strong>cancellato</strong>.</li>
+</ul>
+<p>Il ruolo in vigore è sempre quello attuale dell'account. Le connessioni aperte in tempo reale e terminali vengono ricontrollate ogni minuto e chiuse quando la sessione è terminata, e un terminale ricontrolla l'account prima di aprire una shell. Prima di 0.24.46 una sessione ha mantenuto il suo ruolo originale e l'accesso per le sue 24 ore complete, qualsiasi cosa sia accaduto al conto.</p>
+<p>Un amministratore che reimposta la password <em>proprio</em> da <strong>Impostazioni → Utenti e ruoli</strong> è firmato e si firma di nuovo con il nuovo. I gettoni API sono separati e non colpiti: revocare quelli sotto <strong>Impostazioni → Automazione → API Token</strong>.</p>
+<h2 id="secret-management-self-healing">Gestione dei segreti e ripristino automatico<a class="headerlink" href="#secret-management-self-healing" title="Permanent link">&para;</a></h2>
+<p><code>JWT_SECRET</code> e <code>ENCRYPTION_KEY</code> vengono gestiti automaticamente in modo che una nuova installazione sia sicura per impostazione predefinita e un aggiornamento non incalli mai i dati esistenti.</p>
+<ul>
+<li><strong>Impostare un valore forte nell'ambiente</strong> — questo valore viene utilizzato, e si rimane in controllo.</li>
+<li><strong>Unset, o lasciato a un valore da un file di esempio</strong> (per <code>JWT_SECRET</code>X, qualsiasi cosa a partire <code>changeme</code>) — il backend genera un segreto forte una volta, persiste al volume <code>app_data</code>X (<code>SECRETS_DIR</code>, predefinito <code>/app/data</code>X), e lo riutilizza su ogni boot.</li>
+</ul>
+<p>I segreti vivono fuori dal database deliberatamente: una discarica di database da sola non può rivelare la chiave che protegge le credenziali memorizzate all'interno di esso.</p>
+<h3 id="upgrading-is-non-breaking">L'aggiornamento non è innovativo<a class="headerlink" href="#upgrading-is-non-breaking" title="Permanent link">&para;</a></h3>
+<p>L'esistente testo cifrato viene decifrato attraverso una <strong>Rimonto chiave legacy</strong> — compresi i precedenti di default spediti — e trasparentemente ri-critto sotto la chiave corrente da una scansione di sfondo. Non c'e' bisogno di essere reintegrati.</p>
+<p>Ruotando il segreto JWT su una sessione di invalidità pubblica firmata con esso. Gli utenti semplicemente accedere di nuovo una volta.</p>
+<h3 id="changing-jwt_secret">Modifica di JWT_SECRET<a class="headerlink" href="#changing-jwt_secret" title="Permanent link">&para;</a></h3>
+<p>Impostare <code>JWT_SECRET</code> in <code>.env</code> (o cambiarlo) è trattato come una rotazione. Il segreto che la console stava usando prima, e tutti i più vecchi, continuano a lavorare per 24 ore dal primo inizio con il nuovo valore, così gli utenti firmati non sono tagliati fuori metà sessione, e poi si fermano. Vengono anche rimossi da <code>secrets.json</code>, quindi scollegati <code>JWT_SECRET</code> poi non riporta mai indietro un segreto in pensione (la console genera invece una fresca). Questo è il passo da fare se <code>secrets.json</code> può essere trapelato; prima 0.24.50 il segreto trapelato è rimasto valido. Se il vecchio segreto deve fermarsi
+lavorare subito piuttosto che dopo 24 ore, anche eliminare la <code>retiringJwtSecrets</code> entrata da <code>secrets.json</code> nel volume <code>app_data</code> e riavviare il backend; tutti poi si firma di nuovo.</p>
+<h3 id="key-rotation">Rotazione delle chiavi<a class="headerlink" href="#key-rotation" title="Permanent link">&para;</a></h3>
+<p><strong>Impostazioni → Generale → Chiave di crittografia</strong> mostra da dove proviene la chiave, un breve ID chiave (un'impronta digitale, non la chiave), e quanti valori memorizzati sono sotto la chiave corrente, sotto una chiave più vecchia, o sotto nessuna chiave la console ha.</p>
+<p>Tutto ciò che la chiave protegge è coperto: dispositivo API e SSH password, credenziali preset, SSH chiavi private, il segreto client SSO, avvisi canali segreti (SMTP password, Telegram bot token, ntfy e Gotify gettoni, Slack e Discord webhook URLs), webhook segreti di firma e backup che contengono segreti. In ogni inizio, qualsiasi cosa ancora sotto una chiave più vecchia è ri-crittografata con quella attuale.</p>
+<p><strong>Una chiave che la console ha generato</strong> (il default, mantenuto in <code>app_data/secrets.json</code>):</p>
+<ol>
+<li>Fare clic su <strong>Ruotare la chiave...</strong> e confermare. Una nuova chiave è scritta a <code>secrets.json</code> con il vecchio tenuto accanto a esso, e solo allora la console commuta. Tutto è ri-crittografato subito.</li>
+<li>Quando la scheda non mostra nulla sotto una chiave precedente, fare clic su <strong>Ritirare le chiavi più vecchie</strong>.</li>
+</ol>
+<p><strong>Una chiave impostata in <code>.env</code>:</strong></p>
+<ol>
+<li>Mettere la nuova chiave in <code>ENCRYPTION_KEY</code> e quella vecchia in <code>ENCRYPTION_KEY_PREVIOUS</code>, quindi riavviare (<code>docker compose up -d</code>). La console ri-encrypts tutto con la nuova chiave come si inizia.</li>
+<li>Quando la scheda non mostra nulla sotto una chiave più vecchia, rimuovere <code>ENCRYPTION_KEY_PREVIOUS</code> e riavviare di nuovo.</li>
+</ol>
+<p><code>ENCRYPTION_KEY_PREVIOUS</code> prende un elenco separato da virgola se si dispone di più di una vecchia chiave.</p>
+<div class="admonition danger">
+<p class="admonition-title">Modifica <code>ENCRYPTION_KEY</code> senza <code>ENCRYPTION_KEY_PREVIOUS</code></p>
+<p>Prima di 0.24.46 questo silenziosamente ha reso ogni credenziali memorizzate illeggibile. Ora la console nota all'avvio: mostra <strong>Chiave di crittografia mancante</strong> ad amministratori, lo registra, e rifiuta di salvare nuove credenziali, quindi nulla è scritto sotto la chiave sbagliata. Metti la chiave originale indietro (in <code>ENCRYPTION_KEY</code>X, o in <code>ENCRYPTION_KEY_PREVIOUS</code>) e riavvia, e tutto rilegge. Non rientri prima le password del dispositivo.</p>
+</div>
+<p>Lo stesso accade se la chiave viene persa con il volume <code>app_data</code>, ad esempio dopo aver spostato la console in un nuovo host con solo una discarica del database: ripristinare <code>secrets.json</code> e riavviare.</p>
+<h2 id="backing-up-the-manager">Backup della console<a class="headerlink" href="#backing-up-the-manager" title="Permanent link">&para;</a></h2>
+<p><strong>Impostazioni → Backup &amp; Ripristino</strong> fa i backup crittografati della console, su un programma se ti piace, e li copia a S3, SFTP o e-mail. Inoltre li ripristina, anche su un nuovo server. Vedere <a href="../platform-backup/">Backup del MikroTik Control Center</a>, che elenca anche cosa tenere se si preferisce eseguire il backup a mano.</p>
+<h2 id="settings-stored-in-the-database">Impostazioni memorizzate nel database<a class="headerlink" href="#settings-stored-in-the-database" title="Permanent link">&para;</a></h2>
+<p>Queste sono modificate nell'interfaccia utente Impostazioni e hanno effetto senza riavviare:</p>
+<table>
+<thead>
+<tr>
+<th>Ambito</th>
+<th>Impostazioni impostazioni</th>
+<th>Documentato in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cambia la guardia</td>
+<td><code>change_guard_enabled</code>, <code>change_guard_mode</code>, <code>change_guard_timeout_sec</code></td>
+<td><a href="../change-guard/">Cambia la guardia</a></td>
+</tr>
+<tr>
+<td>Integrità della configurazione</td>
+<td><code>config_health_enabled</code>, <code>config_health_interval_min</code></td>
+<td><a href="../change-guard/">Cambia la guardia</a></td>
+</tr>
+<tr>
+<td>Polling</td>
+<td>intervallo veloce / lento / log, scansione MAC, cadenza di scansione spettrale e AP</td>
+<td>Impostazioni → Polling</td>
+</tr>
+<tr>
+<td>Configurare le snapshot</td>
+<td><code>config_snapshot_enabled</code>, <code>config_snapshot_interval_min</code>, <code>config_snapshot_retention</code></td>
+<td>Impostazioni → Generale</td>
+</tr>
+<tr>
+<td>NetFlow</td>
+<td>indirizzo collettore e porta, versione, ritenzione, client top-N</td>
+<td>Servizi di rete → NetFlow</td>
+</tr>
+<tr>
+<td>Avvisi</td>
+<td>regole, soglie, raffreddimenti, canali</td>
+<td><a href="../alerting/">Avvisi</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="who-sees-settings">Chi vede Impostazioni<a class="headerlink" href="#who-sees-settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Amministrazioni</strong> (larghezza dei dispositivi) vedere e cambiare tutto.</li>
+<li><strong>Operatori</strong> (larghezza dei dispositivi) vedere ogni impostazione, in sola lettura, a parte lo strumento SSH Keys. Questo include avvisi, webhook e reportage, che gli operatori potrebbero cambiare prima 1.1. I segreti rimangono mascherati.</li>
+<li><strong>Osservatori</strong>, e qualsiasi account limitato a siti particolari, vedere solo il proprio account: formato di tempo e password.</li>
+</ul>
+<h2 id="network-exposure">Esposizione in rete<a class="headerlink" href="#network-exposure" title="Permanent link">&para;</a></h2>
+<p>La console detiene le credenziali di amministratore per ogni dispositivo che gestisce, quindi tienilo lontano da internet: raggiungerlo sopra la LAN o una VPN.</p>
+<p>Per impostazione predefinita Docker pubblica il web UI (80, 443) e il NetFlow collezionista ( UDP 2055) su <strong>ogni</strong> interfaccia host. <strong>Un firewall host come ufw o firewalld non li chiude</strong> : Docker aggiunge le proprie regole per i porti pubblicati, e il traffico a loro non raggiunge mai le catene che questi strumenti gestiscono. Su un host con un'interfaccia pubblica o DMZ, la console è raggiungibile da internet anche se ufw dice che la porta è chiuso.</p>
+<p>Scegli uno di questi:</p>
+<ul>
+<li><strong>Pubblica su un indirizzo.</strong> Set <code>BIND_ADDRESS</code> (e <code>NETFLOW_BIND_ADDRESS</code>) in <code>.env</code> all'indirizzo LAN o VPN dell'host, quindi <code>docker compose up -d</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>BIND_ADDRESS=192.168.1.10
+NETFLOW_BIND_ADDRESS=192.168.1.10
+</code></pre></div>
+<p>Solo quell'indirizzo ascolta. Per raggiungerlo anche su IPv6, lasciarlo unset e utilizzare l'opzione successiva invece.</p>
+<ul>
+<li><strong>Filtra nella catena <code>DOCKER-USER</code>.</strong> Docker controlla questa catena prima delle proprie regole, quindi si applica ai porti pubblicati. Ad esempio, per consentire l'interfaccia utente solo da 192.168.1.0/24 e NetFlow solo dalla sottorete di gestione dei router, dove <code>eth0</code> è l'interfaccia pubblica:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>iptables -I DOCKER-USER -i eth0 -p tcp -m conntrack --ctorigdstport 443 ! -s 192.168.1.0/24 -j DROP
+iptables -I DOCKER-USER -i eth0 -p tcp -m conntrack --ctorigdstport 80 ! -s 192.168.1.0/24 -j DROP
+iptables -I DOCKER-USER -i eth0 -p udp -m conntrack --ctorigdstport 2055 ! -s 10.10.0.0/24 -j DROP
+</code></pre></div>
+<p>Queste regole non sopravvivono a un riavvio da soli; salvateli come fa la vostra distribuzione (ad esempio <code>netfilter-persistent save</code>).</p>
+<ul>
+<li><strong>Metti l'host dietro un firewall che non controlla</strong>, come il router di fronte a esso o un gruppo di sicurezza cloud.</li>
+</ul>
+<p>NetFlow non ha alcuna autenticazione propria, in modo che qualsiasi cosa possa raggiungere UDP 2055 può inviare flussi. Il collettore accetta solo i flussi da dispositivi gestiti a meno che non si accende <strong>Accetti i flussi da esportatori sconosciuti</strong> (vedi <a href="../traffic/">Traffico</a>), ma limitando chi può raggiungere la porta è ancora la vera protezione.</p>
+<p>Prima di 0.24.47 non c'era alcuna impostazione di legame, e le porte sono state sempre pubblicate su ogni interfaccia.</p>
+<h2 id="container-hardening">Indurimento del contenitore<a class="headerlink" href="#container-hardening" title="Permanent link">&para;</a></h2>
+<p>Da 0.24.51 i contenitori funzionano con meno:</p>
+<ul>
+<li><strong>back-end</strong>: ogni funzionalità Linux è calata tranne <code>NET_RAW</code> (scoperta del server ARP), un filesystem root di sola lettura e un utente non-root che possiede solo le sue directory di dati. Può scrivere i suoi volumi e <code>/tmp</code>, e nient'altro.</li>
+<li><strong>Nginx</strong>: solo le capacità che utilizza, e un filesystem root di sola lettura.</li>
+<li><strong>Postgres, Redis, InfluxDB</strong>: solo sulla rete interna.</li>
+<li><strong>Logs</strong> da ogni contenitore ruotare a 10 MB, cinque file ciascuno.</li>
+</ul>
+<p>I contenitori non impostano <code>no-new-privileges</code>. Su Ubuntu con AppArmor li ferma a partire da tutti: il primo comando nel contenitore non riesce a "operazione non consentita". 0.24.51 lo imposta, e su tali host l'aggiornamento ha lasciato i database di riavvio; 0.24.52 lo rimuove.</p>
+<h2 id="tls">TLS<a class="headerlink" href="#tls" title="Permanent link">&para;</a></h2>
+<p>Un certificato autofirmato viene generato in prima esecuzione. Sostituiscilo sotto <strong>Impostazioni → Certificato</strong> caricando un certificato e una chiave privata, o rigenera l'auto-firmato; nginx termina TLS, raccoglie il nuovo certificato entro pochi secondi, e reindirizza HTTP a HTTPS.</p>
+<p>Prima che 0.24.37 sia fallito con "permesso negato": il volume del certificato era di proprietà della radice e il backend funziona come utente normale. Il contenitore nginx ora consegna il volume all'utente backend (uid 100, gid 101) ad ogni inizio, che fissa anche le installazioni esistenti.</p>
+<h3 id="lets-encrypt-acme">Crittografia (ACME)<a class="headerlink" href="#lets-encrypt-acme" title="Permanent link">&para;</a></h3>
+<p>Con un nome pubblico DNS, la console può ottenere e rinnovare il proprio certificato da Let's Encrypt (#420, contribuito da eskyuu). Indicare il nome all'host, assicurarsi che la porta 80 sia raggiungibile da internet, mantenere <code>TLS_MODE=https</code>, e inserire il nome sotto <strong>→ Certificato → Certificato automatico HTTPS (ACME)</strong>. L'e-mail è facoltativa, ma senza uno non si ottiene alcuna notifica di scadenza.</p>
+<ul>
+<li>Comincia in pochi secondi a risparmiare, senza riavviare. Il certificato sostituisce quello in uso, tra cui uno caricato e nginx ricarica.</li>
+<li>Il rinnovo viene controllato ogni 12 ore. Una richiesta fallita viene riattivata dopo un'ora, e il certificato in uso rimane fino a quando non arriva una nuova.</li>
+<li><strong>Ultimo Certbot Attempt</strong> sulla stessa scheda mostra il risultato e l'output di Certbot, che è il posto dove guardare quando fallisce. <code>docker compose logs nginx</code> ha anche esso.</li>
+<li>Per spegnerlo, premere <strong>Utilizzare i valori.env</strong> senza <code>ACME_DOMAIN</code> in <code>.env</code>. Il certificato che ha ottenuto rimane in vigore.</li>
+<li>Non può funzionare con <code>TLS_MODE=proxy</code>; lì, utilizzare i certificati propri del proxy.</li>
+</ul>
+<p>Le stesse impostazioni possono provenire da <code>.env</code>: <code>ACME_DOMAIN</code>, <code>ACME_EMAIL</code> e <code>ACME_SERVER</code> (lavello significa Let's Encrypt). Le impostazioni salvate nella pagina vincono su <code>.env</code>, e <strong>Utilizzare i valori.env</strong> li rilascia. Quando tutti e tre sono impostati in <code>.env</code>, si vince e la pagina è in sola lettura.</p>
+<p><strong>Staging o un server privato ACME.</strong> Imposta la sua directory URL. Se il proprio certificato HTTPS viene da una CA privata, incollare che CA sotto <strong>ACME Server CA Bundle</strong>. Il bundle sostituisce il solito negozio di fiducia di Certbot, quindi includere ogni CA di cui il server ha bisogno; rimuoverlo torna al solito. I controlli dei certificati rimangono in entrambi i modi.</p>
+<h2 id="behind-a-reverse-proxy">Dietro un proxy inverso<a class="headerlink" href="#behind-a-reverse-proxy" title="Permanent link">&para;</a></h2>
+<p>Se si esegue un proxy inverso (Nginx Proxy Manager, Traefik, Caddy, HAProxy) che tiene i certificati, lasciare terminare TLS e la mano normale HTTP alla console (#256). Set in <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code>TLS_MODE=proxy
+TRUSTED_PROXIES=10.0.0.5
+CORS_ORIGIN=https://mtm.example.com
+</code></pre></div>
+<p>Poi <code>docker compose up -d</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Variabile</th>
+<th>Predefinito</th>
+<th>Che cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TLS_MODE</code></td>
+<td><code>https</code></td>
+<td><code>proxy</code> serve l'applicazione sopra la piana HTTP su <code>HTTP_PORT</code> invece di reindirizzarlo a HTTPS. HTTPS su <code>HTTPS_PORT</code> continua a lavorare con il proprio certificato della console.</td>
+</tr>
+<tr>
+<td><code>TRUSTED_PROXIES</code></td>
+<td><em>Nessuno</em></td>
+<td>L'indirizzo o l'intervallo del proxy (CIDR), separato da virgola, IPv4 o IPv6. Solo le richieste di questi indirizzi possono dire chi è il client (<code>X-Forwarded-For</code>) e che il browser utilizzato HTTPS (<code>X-Forwarded-Proto</code>).</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGIN</code></td>
+<td></td>
+<td>L'indirizzo che la gente digita nel browser, come il proxy lo serve. Il browser lo invia con ogni richiesta, e l'API rifiuta le origini non nella lista.</td>
+</tr>
+</tbody>
+</table>
+<p>Puntare il proxy a <code>http://&lt;manager host&gt;:&lt;HTTP_PORT&gt;</code> e attivare il supporto WebSocket: aggiornamenti dal vivo e il terminale del dispositivo viene eseguito su <code>/socket.io/</code>.</p>
+<p>Dare al proxy un timeout di lettura di almeno 300 secondi (lo stesso della console). Molti proxy di default a 60, e un cambiamento protetto su un dispositivo lento può richiedere più tempo: su una CRS112 una mossa di bridge ha richiesto circa un minuto e mezzo di fine alla fine.</p>
+<p>Alcuni proxy non possono aspettare così a lungo. Cloudflare si arrende dopo 100 secondi e mostra la propria pagina 502. Passare un dispositivo a API-SSL o WebFig a HTTPS può richiedere diversi minuti mentre un router più vecchio firma un certificato, quindi da 1.0.14 questi interruttori continuano sullo sfondo quando prendono più di 25 secondi, e la pagina recide il risultato quando è pronto. Altre lunghe richieste, come un cambiamento protetto su un dispositivo lento o un grande backup, hanno ancora bisogno del proxy di aspettare; dietro Cloudflare, fare quelle da un indirizzo che raggiunge la console direttamente.</p>
+<p><strong>Mantenere la semplice porta HTTP solo per il proxy.</strong> Chiunque altro che può raggiungerlo parla con la console non crittografato. Se il proxy viene eseguito sullo stesso host, <code>BIND_ADDRESS=127.0.0.1</code> mantiene entrambe le porte fuori dalla rete; altrimenti utilizzare una delle opzioni in <a href="#network-exposure">Esposizione della rete</a>.</p>
+<p><strong>Perché <code>TRUSTED_PROXIES</code> conta.</strong> Senza di esso ogni richiesta sembra provenire dal proxy: il registro di audit mostra l'indirizzo del proxy, e il limite di indirizzo sui tentativi di accesso conta tutti gli utenti come uno, quindi una mattina occupata o alcuni tipi possono fermare tutti a firmare per un po'. Gli intestazioni di chiunque altro sono ignorati, quindi un cliente non può pretendere di essere altrove inviando la propria <code>X-Forwarded-For</code>. Il contenitore nginx registra un avviso all'inizio se <code>TLS_MODE=proxy</code> è impostato senza di esso.</p>
+<p>Non so da quale indirizzo arrivi il proxy? Lasciare <code>TRUSTED_PROXIES</code> unset, accedi una volta attraverso il proxy, e guardare la colonna <strong>IP</strong> della nuova voce sotto <strong>Impostazioni → Log Audit</strong>. Un proxy sullo stesso host di solito arriva dal gateway della rete Docker (come <code>172.18.0.1</code>), non <code>127.0.0.1</code>.</p>
+<p><strong>Un proxy a Docker</strong> può aderire alla rete della console invece di passare attraverso una porta pubblicato. Il suo a monte è poi <code>http://nginx:80</code>, e <code>TRUSTED_PROXIES</code> è l'indirizzo del contenitore proxy, o la gamma della rete come <code>172.18.0.0/16</code>.</p>
+<p><strong>SSO</strong> costruisce il suo indirizzo di reindirizzamento dall'host e schema il proxy forwards, quindi funziona fino a quando <code>TRUSTED_PROXIES</code> ha ragione. Se il tuo provider rifiuta ancora il callback, imposta <strong>Base pubblica URL</strong> nelle impostazioni SSO (vedere <a href="../sso-oidc/">SSO</a>).</p>
+<h3 id="examples">Esempi<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
+<p>Nginx Proxy Manager: un host proxy con lo schema <code>http</code>, l'indirizzo della console e <code>HTTP_PORT</code>, <strong>Supporto di Websockets</strong> su, e il certificato sulla scheda SSL.</p>
+<p>Caddy:</p>
+<div class="highlight"><pre><span></span><code>mtm.example.com {
+    reverse_proxy 10.0.0.20:80
+}
+</code></pre></div>
+<p>Traefik, con il servizio nginx della console sulla rete di Traefik:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">labels</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.enable=true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.mtm.rule=Host(`mtm.example.com`)</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.mtm.entrypoints=websecure</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.mtm.tls=true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.services.mtm.loadbalancer.server.port=80</span>
+</code></pre></div>
+<p>Caddy e Traefik inviano <code>X-Forwarded-For</code> e <code>X-Forwarded-Proto</code> e passano WebSockets per impostazione predefinita.</p>
+<p>HAProxy:</p>
+<div class="highlight"><pre><span></span><code>frontend https-in
+    bind :443 ssl crt /etc/haproxy/certs/mtm.pem
+    option forwardfor
+    http-request set-header X-Forwarded-Proto https
+    default_backend mtm
+
+backend mtm
+    timeout server 300s
+    timeout tunnel 1h
+    server mtm 10.0.0.20:80
+</code></pre></div>
+<p><code>option forwardfor</code> aggiunge <code>X-Forwarded-For</code>. HAProxy passa gli aggiornamenti WebSocket attraverso di sé; <code>timeout tunnel</code> mantiene un terminale aperto da essere tagliato dopo il timeout del server.</p>
+<p>NetScaler (Citrix ADC): un server virtuale di bilanciamento del carico di tipo SSL con il tuo certificato, e un servizio HTTP al <code>HTTP_PORT</code> della console. I pezzi che contano qui:</p>
+<div class="highlight"><pre><span></span><code>add ns httpProfile mtm_http -webSocket ENABLED
+add service mtm_svc 10.0.0.20 HTTP 80 -cip ENABLED X-Forwarded-For -svrTimeout 300
+add lb vserver mtm_vs SSL 203.0.113.10 443 -httpProfileName mtm_http -cltTimeout 300
+bind lb vserver mtm_vs mtm_svc
+bind ssl vserver mtm_vs -certkeyName mtm_cert
+add rewrite action mtm_xfp insert_http_header X-Forwarded-Proto "\"https\""
+add rewrite policy mtm_xfp_pol true mtm_xfp
+bind lb vserver mtm_vs -policyName mtm_xfp_pol -priority 100 -type REQUEST
+</code></pre></div>
+<p>NetScaler si connette alla console dal suo IP subnet (SNIP), non all'indirizzo del server virtuale, quindi questo è l'indirizzo per <code>TRUSTED_PROXIES</code>.</p>
+<h2 id="updating-and-image-versions">Aggiornamenti e versioni delle immagini<a class="headerlink" href="#updating-and-image-versions" title="Permanent link">&para;</a></h2>
+<p>Le immagini sono pubblicate a GHCR solo dopo che CI ha passato su quella commit: <code>ghcr.io/alexmen97/mikrotik-control-center-backend</code> e <code>…-nginx</code>. Ognuno è contrassegnato con la sua versione (ad esempio <code>1.0.0</code>) e <code>sha-&lt;commit&gt;</code>, e la più recente costruzione di ogni canale porta anche <code>latest</code> (stabile) o <code>beta</code> (vedi <a href="#release-channels">Canali di rilascio</a>). Il file di composizione GHCR utilizza <code>MTM_TAG</code> da <code>.env</code>, <code>latest</code> quando non è impostato: impostalo su un tag di versione per rimanere su quella versione, o <code>beta</code> per il canale beta.</p>
+<p><strong>Aggiornare il file di composizione anche, non solo le immagini.</strong> <code>docker compose pull</code> fetches nuove immagini, ma lascia il tuo file di composizione così com'era, e alcune release aggiungono impostazioni che funzionano solo se il file di composizione li passa ai contenitori. Un'impostazione in <code>.env</code> che il file di composizione non menziona mai raggiunge il contenitore, silenziosamente. Ad esempio, <code>TLS_MODE</code> e <code>TRUSTED_PROXIES</code> (<a href="#behind-a-reverse-proxy">Dietro un proxy inverso</a>) hanno bisogno del file di composizione da 0.46.0 o più tardi; con uno più vecchio, la console rimane in modalità HTTPS e un proxy di fronte a esso loops su
+reindirizza. Così quando si aggiorna:</p>
+<ul>
+<li>da un checkout git: <code>git pull &amp;&amp; docker compose up -d --build backend nginx</code>. Il file di composizione nel checkout costruisce backend e nginx stesso, quindi <code>docker compose pull</code> li salta ("Nessuna immagine da tirare") e rimangono sulla vecchia versione;</li>
+<li>con solo il GHCR comporre file: scaricare di nuovo <code>docker-compose.ghcr.yml</code> (mantenere la <code>.env</code>), poi <code>docker compose -f docker-compose.ghcr.yml pull &amp;&amp; docker compose -f docker-compose.ghcr.yml up -d</code>. Senza <code>-f</code>, Docker Compose cerca invece <code>docker-compose.yml</code>.</li>
+</ul>
+<p>Per verificare che sia arrivata una impostazione, chiedere al contenitore: <code>docker compose exec nginx printenv TLS_MODE</code>.</p>
+<h3 id="the-databases-during-an-update">I database durante un aggiornamento<a class="headerlink" href="#the-databases-during-an-update" title="Permanent link">&para;</a></h3>
+<p>Un aggiornamento che cambia l'immagine Postgres, Redis o InfluxDB riavvia quel contenitore, e le note di rilascio lo dicono quando lo fa. Ognuno ottiene 60 secondi per spegnere in modo pulito prima che Docker lo fermi (il proprio default di Docker è 10), quindi un aggiornamento non taglia mai uno fuori mid-write.</p>
+<p>Redis detiene solo la coda di lavoro della console, che si ricarica. Se il suo file di sola applicazione è danneggiato (ad esempio, il disco ha perso una scrittura in un taglio di potenza o un reset rigido), Redis si rifiuta di iniziare, e il resto della pila lo aspetta. Quindi prima che Redis cominci, il file viene controllato e se è danneggiato viene riparato con la propria <code>redis-check-aof --fix</code> di Redis, che lo taglia all'ultimo buon record. Al massimo, i lavori in coda dopo che quel punto sono persi, e sono in coda di nuovo. Il registro di Redis dice quando questo accade:</p>
+<div class="highlight"><pre><span></span><code>[mtm] Redis's append-only file was damaged. It was repaired by cutting it at the last good record; ...
+</code></pre></div>
+<p>Una copia dei file danneggiati viene conservata nel volume Redis come <code>appendonlydir.damaged-&lt;time&gt;</code>, i più recenti due. Una volta che tutto è bene è possibile rimuoverli: <code>docker compose exec redis sh -c 'rm -rf /data/appendonlydir.damaged-*'</code>.</p>
+<h3 id="release-channels">Canali di rilascio<a class="headerlink" href="#release-channels" title="Permanent link">&para;</a></h3>
+<p>Da 1.0 ci sono due linee, e si sceglie quale si segue:</p>
+<table>
+<thead>
+<tr>
+<th>Canale</th>
+<th>Branch Git</th>
+<th>Tag dell'immagine</th>
+<th>Che cosa si ottiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stabile</strong> (default)</td>
+<td><code>main</code></td>
+<td><code>:latest</code></td>
+<td>1.1.x: solo correzioni, comprese le correzioni di sicurezza</td>
+</tr>
+<tr>
+<td><strong>Beta</strong></td>
+<td><code>dev</code></td>
+<td><code>:beta</code></td>
+<td>La prossima versione minore come betas (1.2.0-beta.1,...), con nuove caratteristiche come atterrare, poi i suoi candidati di rilascio (1.2.0-rc.1,...)</td>
+</tr>
+</tbody>
+</table>
+<p>Stabile è quello che si ottiene a meno che non si cambia qualcosa, e che cosa le flotte di produzione dovrebbero funzionare. Le nuove caratteristiche sono costruite su <code>dev</code> e raggiungono stabile nella prossima versione minore; le correzioni vanno a entrambi. Solo la nuova linea stabile ottiene correzioni: 1.0 finito con 1.0.46 quando 1.1.0 è stato rilasciato.</p>
+<p>Per seguire il canale beta:</p>
+<ul>
+<li>da un checkout git: <code>git checkout dev</code>, quindi aggiornare come sopra (<code>git pull &amp;&amp; docker compose up -d --build backend nginx</code>);</li>
+<li>con il GHCR comporre file: aggiungere <code>MTM_TAG=beta</code> al <code>.env</code>, quindi tirare e iniziare come sopra.</li>
+</ul>
+<p>Per tornare alla stalla, <code>git checkout main</code> (o rimuovere <code>MTM_TAG</code>) e l'aggiornamento. Tornare indietro funziona solo una volta stabile ha raggiunto con la versione che si era in, perché il database è migrato in avanti, non indietro; fino ad allora, rimanere su beta o ripristinare un backup della piattaforma preso su stabile.</p>
+<p>L'avviso di aggiornamento nell'app segue il vostro canale: un'installazione stabile viene detto circa le versioni stabili, un beta o il candidato di rilascio installa circa il prossimo su <code>dev</code>. Una versione specifica può essere pinned con il suo tag immagine (<code>MTM_TAG=1.1.0</code>, o <code>MTM_TAG=1.2.0-beta.1</code>).</p>
+<p>Da 0.24.51 ogni immagine porta una SBOM e costruisce la provenienza, ed è firmata con <a href="https://docs.sigstore.dev/">Cosegno</a> dal flusso di lavoro che l'ha costruita. Per controllare un'immagine prima di eseguirla:</p>
+<div class="highlight"><pre><span></span><code>cosign verify ghcr.io/alexmen97/mikrotik-control-center-backend:latest \
+  --certificate-identity-regexp 'https://github.com/Alexmen97/mikrotik-control-center/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+</code></pre></div>
+<p>Le immagini di base e le immagini del database sono bloccate da digest, quindi un tag spostato a monte non può cambiare ciò che è costruito o eseguito fino a quando un aggiornamento non viene rivisto.</p>
+<h2 id="dark-site-mode">Modalità sito web scuro<a class="headerlink" href="#dark-site-mode" title="Permanent link">&para;</a></h2>
+<p><strong>Impostazioni → Modalità Dark Site</strong> elenca ogni caratteristica che fa una richiesta a internet da solo, con dove ognuno va e che cosa smette di lavorare senza di essa. Ognuno può essere spento singolarmente. Tutti sono <strong>su</strong> per impostazione predefinita.</p>
+<table>
+<thead>
+<tr>
+<th>Caratteristica</th>
+<th>Destinazione</th>
+<th>Quando è spento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mappa e ricerca indirizzo</td>
+<td><code>*.tile.openstreetmap.org</code>, <code>nominatim.openstreetmap.org</code></td>
+<td>Nessuna mappa della posizione; gli indirizzi sono mantenuti come testo</td>
+</tr>
+<tr>
+<td>Controllo aggiornamento piattaforma</td>
+<td><code>raw.githubusercontent.com</code></td>
+<td>Il cruscotto non segnala le versioni più recenti</td>
+</tr>
+<tr>
+<td>Controllo aggiornamento giornaliero RouterOS</td>
+<td>server di aggiornamento di MikroTik, contattato <strong>da ogni dispositivo</strong></td>
+<td>I dispositivi non vengono richiesti ogni giorno; il pulsante on-demand funziona ancora</td>
+</tr>
+<tr>
+<td>RouterOS changelogs</td>
+<td><code>download.mikrotik.com</code></td>
+<td>Le note di rilascio non sono visualizzate</td>
+</tr>
+<tr>
+<td>Scarica il database del fornitore MAC</td>
+<td><code>standards-oui.ieee.org</code></td>
+<td>L'elenco dei fornitori non è aggiornato; una copia esistente è ancora utilizzata</td>
+</tr>
+<tr>
+<td>Scarica il database del proprietario IP</td>
+<td><code>iptoasn.com</code></td>
+<td>Le destinazioni di traffico sono chiamate dalla copia integrata nel rilascio, che matura fino al prossimo aggiornamento</td>
+</tr>
+<tr>
+<td>Elenco delle vulnerabilità RouterOS</td>
+<td><code>services.nvd.nist.gov</code>, <code>www.cisa.gov</code></td>
+<td>La pagina Sicurezza non elenca CVE conosciuto per le versioni dei dispositivi</td>
+</tr>
+<tr>
+<td>Collegamento di documentazione</td>
+<td><code>github.com</code></td>
+<td>Il pulsante di documentazione della barra superiore è nascosto</td>
+</tr>
+</tbody>
+</table>
+<p>I canali di allarme (Slack, Discord, Telegram, ntfy, webhook) e AdGuard Home non sono elencati. Essi inviano solo quando una destinazione è stata configurata, quindi lasciandoli non configurati è già l'interruttore di spegnimento.</p>
+<p>Il controllo RouterOS giornaliero è quello che è facile da perdere quando si verifica un firewall: la richiesta viene da ogni dispositivo MikroTik, non dall'host della console.</p>
+<p>Il database del fornitore MAC viene scaricato all'avvio quando la copia cache è più vecchia del suo intervallo di aggiornamento. Con il download off, la copia memorizzata nella cache viene utilizzata comunque vecchia. Prima di v0.24.24 un download fallito ha scartato la cache e ha lasciato le ricerche del fornitore vuoto; ora si rientra a esso.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

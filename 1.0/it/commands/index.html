@@ -1,0 +1,2022 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../jump-hosts/">
+      
+      
+        <link rel="next" href="../firmware/">
+      
+      
+        
+          <link rel="alternate" href="../../commands/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Comandi in blocco - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bulk-commands" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Comandi in blocco
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../commands/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelli
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modelli">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-template-from-a-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un modello da un dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secrets-in-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segreti in comandi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#config-templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelli di configurazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scelta di dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-waves-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché lavorare per gruppi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detecting-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rilevamento degli errori
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change Guard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anteprima
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risultati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interruzione di un'esecuzione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pianificazioni
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelli
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modelli">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-template-from-a-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un modello da un dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secrets-in-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segreti in comandi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#config-templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelli di configurazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scelta di dispositivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-waves-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché lavorare per gruppi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detecting-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rilevamento degli errori
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change Guard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anteprima
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risultati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopping-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interruzione di un'esecuzione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pianificazioni
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisiti
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="bulk-commands">Comandi in blocco<a class="headerlink" href="#bulk-commands" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<p>Eseguire i comandi della console RouterOS su molti dispositivi, in gruppi, fermandosi al primo fallimento. Diversi comandi su linee separate vengono eseguiti in ordine.</p>
+<p>I comandi vengono eseguiti su <strong>SSH</strong>, perché la sintassi della console — <code>:put</code>, <code>:foreach</code>, <code>/interface print</code> — non è raggiungibile attraverso il binario API, che ha il proprio albero di comando.</p>
+<p>Comandi di esecuzione e pianificazione è per <strong>amministratori</strong> (admins del cavo, o amministratori del sito su dispositivi nei loro siti), dal momento che un comando può fare tutto ciò che l'account di amministratore del router può. Gli operatori possono vedere le piste e gli orari e annullare un'esecuzione in corso. Pianifica un operatore salvato in precedenza mantenere in esecuzione; un amministratore può modificare, mettere in pausa o eliminarli.</p>
+<h2 id="templates">Modelli<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h2>
+<p>I comandi che si eseguono più volte possono essere salvati come modelli: regole firewall, impostazioni LTE, predefinizioni DNS e NTP, tutto ciò che si avrebbe altrimenti mantenere in un file di note. Creare, modificare e cancellare i modelli è per gli amministratori dei dispositivi, poiché un modello può essere eseguito dopo un aggiornamento del firmware. Gli amministratori del sito possono caricarli ed eseguirli.</p>
+<ul>
+<li>La pagina <strong>Modelli</strong> (sotto Operazioni) li elenca tutti, con la ricerca, e consente di creare, modificare, duplicare ed eliminarli. <strong>Corri!</strong> apre un modello in Comandi in blocco.</li>
+<li>Su Comandi in blocco, <strong>Salva come modello</strong> salva ciò che è nella casella di comando, e <strong>Caricare un modello salvato</strong> ne rimette uno. Modificala se necessario; <strong>Aggiornamento</strong> salva la versione modificata.</li>
+</ul>
+<p>Caricamento o esecuzione di un modello riempie solo la casella di comando. Funziona come qualsiasi comando digitato, con le stesse gruppi, halt-on-failure e Change Guard. Un modello può anche essere eseguito su ogni dispositivo dopo un aggiornamento del firmware: sceglierlo sotto <strong>Allora correte.</strong> quando si crea un rollout (vedere <a href="../firmware/#the-pipeline">Arrotondamenti di firmware</a>). Come l'esecuzione dei comandi, che ha bisogno di accesso di amministratore ad ogni dispositivo nel rollout.</p>
+<h3 id="a-template-from-a-device">Un modello da un dispositivo<a class="headerlink" href="#a-template-from-a-device" title="Permanent link">&para;</a></h3>
+<p>Per copiare le impostazioni da un dispositivo che hai già impostato, premere <strong>Da un dispositivo...</strong> sulla pagina Modelli. Scegli il dispositivo e cosa prendere: server DNS, client NTP, servizi IP (on o off, indirizzi porta e consentiti), SNMP (on o off, contatto e posizione), target syslog remoto e la zona di tempo. Il dispositivo viene letto lì e poi, e le sue impostazioni sono scritte come i comandi che li impostano, per esempio <code>/ip dns set servers=1.1.1.1,9.9.9.9 allow-remote-requests=yes</code>, in un nuovo modello per controllare e modificare prima di salvarlo. Tutto quello che non poteva prendere è elencato sotto i comandi.</p>
+<p>Niente di segreto è preso: nessuna comunità SNMP, password o chiavi. Né è nulla che appartiene al dispositivo stesso, come la sua identità, indirizzi e interfacce. NTP è scritto per la versione RouterOS che il dispositivo esegue (un elenco server su 7, primario e secondario su 6), quindi catturare da un dispositivo sulla stessa versione principale di quelli che lo eseguirai.</p>
+<p>Per puntare molti dispositivi a una fonte di pacchetto, utilizzare il <a href="../firmware/#switching-devices-to-the-mirror">pacchetto locale mirror</a> invece.</p>
+<h3 id="secrets-in-commands">Segreti in comandi<a class="headerlink" href="#secrets-in-commands" title="Permanent link">&para;</a></h3>
+<p>Un comando che imposta una password, come la creazione di un utente dedicato per la console su ogni dispositivo, mostrerebbe altrimenti che la password nel modello, l'esecuzione, la sua storia e la sua uscita. Conservalo come <strong>segreto</strong> invece (#259):</p>
+<ol>
+<li>Sulla <strong>Modelli</strong> pagina, sotto <strong>Segreti</strong>, dare un nome e digitare il valore o scegliere <strong>Generazione</strong> per un casuale 24 caratteri uno. Il valore viene memorizzato crittografato e non viene mai mostrato di nuovo, nemmeno a chi lo ha salvato.</li>
+<li>Usalo in un comando o modello come <code>{{secret:name}}</code>, ad esempio:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>/user add name=mtm group=full password="{{secret:mtm_password}}" address=10.0.0.5/32
+</code></pre></div>
+<p>Quando il comando viene eseguito, la console riempie il valore in poco tempo prima di inviarlo al dispositivo. Tutto memorizzato o mostrato mantiene il segnaposto: il modello, il comando dell'esecuzione, la sua storia, i registri della console. Se un dispositivo stampa il valore indietro (in un errore, ad esempio), viene mostrato come <code>••••</code>.</p>
+<p>Solo gli amministratori dei dispositivi possono eseguire un comando che utilizza segreti, o mettere uno in un firmware rollout <strong>Allora correte.</strong>: un comando può stampare un valore un pezzo alla volta, che la mascheratura non può catturare, in modo che chiunque lo scrive deve essere qualcuno di fiducia con il segreto comunque. Un comando che nomina un segreto che non esiste viene rifiutato prima che scada. I valori non possono contenere citazioni, backslashes, <code>$</code> o interruzioni di riga, poiché sono posizionati all'interno di un comando RouterOS.</p>
+<p>Per far sì che la console utilizzi un utente creato in questo modo, vedi <a href="../devices/#changing-the-login-for-many-devices">Modifica del login per molti dispositivi</a>.</p>
+<h3 id="config-templates">Modelli di configurazione<a class="headerlink" href="#config-templates" title="Permanent link">&para;</a></h3>
+<p>Configurazione Modelli, che potrebbero impostare solo server DNS, server NTP e un host syslog, sono stati uniti in modelli. I precedenti vengono convertiti automaticamente in aggiornamento, contrassegnati "da Modelli di Configurazione", in comandi equivalenti:</p>
+<div class="highlight"><pre><span></span><code>/ip dns set servers="1.1.1.1,8.8.8.8"
+/system ntp client set enabled=yes servers="pool.ntp.org"
+:local a [/system logging action find target=remote]; :if ([:len $a] &gt; 0) do={ /system logging action set ($a-&gt;0) remote="10.0.0.5" }
+</code></pre></div>
+<p>La linea syslog fa ciò che ha fatto Config Templates: aggiorna la prima azione di registrazione remota e non fa nulla se non c'è uno. La linea NTP utilizza la sintassi RouterOS v7; la vecchia versione ha anche provato la forma v6. I vecchi endpoint <code>/api/config-templates</code> rispondono ora a <code>410 Gone</code>.</p>
+<h2 id="choosing-devices">Scelta di dispositivi<a class="headerlink" href="#choosing-devices" title="Permanent link">&para;</a></h2>
+<p>Sceglili singolarmente, o usa <strong>Tutti</strong> / <strong>Nessuno</strong>. I dispositivi sono raggruppati per sito, con una casella di controllo per sito che seleziona tutto, e una casella di ricerca una volta che l'elenco è lungo. Con una ricerca digitata, <strong>Tutti</strong>, le caselle di controllo del sito e i chip del tag selezionano solo i dispositivi che mostra la ricerca. Dispositivi selezionati prima di cercare di rimanere selezionato, e il raccoglitore dice quanti la ricerca si nasconde. Lo stesso raccoglitore viene utilizzato per <a href="../alerting/#maintenance-windows">finestre di manutenzione</a>.</p>
+<p>Quando i dispositivi portano i tag, ogni tag in uso appare come un chip accanto a quei pulsanti e seleziona ogni dispositivo che lo trasporta. I tag sono assegnati alla pagina del dispositivo, o a molti dispositivi subito dalla <a href="../devices/#the-device-list">elenco dei dispositivi</a>.</p>
+<p>Questo e' il motivo per cui sono i tag. I dispositivi di gruppo dei siti da dove sono e i tipi di dispositivo li raggruppano per quello che sono, ed entrambi sono a valore singolo; un tag è molti-per dispositivo e attraversa entrambi, il che lo rende il modo giusto per esprimere "i tre interruttori che aggiorno prima" o "mai toccare questi durante le ore di lavoro".</p>
+<h2 id="why-waves-exist">Perché lavorare per gruppi<a class="headerlink" href="#why-waves-exist" title="Permanent link">&para;</a></h2>
+<p>Un loop di shell gestisce già un comando su molti host, non costa nulla, e stampa gli errori come accade. Ciò che non può fare è <strong>Fermati.</strong>.</p>
+<p>I dispositivi si corrono insieme all'interno di un'gruppo; le gruppi funzionano rigorosamente in sequenza. Con l'arresto infallibile abilitato, un errore raggiunge un'gruppo piuttosto che l'intera rete. Questo è l'intero motivo per farlo qui piuttosto che in un terminale — senza di esso, questo sarebbe un ciclo di conchiglia peggiore.</p>
+<p>Inizia con un'ondata di uno. Sbrigatelo una volta che il comando si è dimostrato.</p>
+<h2 id="detecting-failure">Rilevamento degli errori<a class="headerlink" href="#detecting-failure" title="Permanent link">&para;</a></h2>
+<p>RouterOS segnala la maggior parte degli errori nella <strong>testo di uscita</strong> piuttosto che attraverso un codice di uscita, quindi un comando respinto e uno di successo sono indistinguibili a meno che l'output non sia letto.</p>
+<p>L'uscita viene scansionata per marcatori non ambigui — <code>syntax error</code>, <code>bad command name</code>, <code>no such item</code>, <code>failure:</code> e simili. L'abbinamento è volutamente conservatore: l'emissione ordinaria sbagliata per il fallimento avrebbe interrotto una corsa che stava lavorando, che è peggio dell'errore che protegge contro.</p>
+<h2 id="change-guard">Change Guard<a class="headerlink" href="#change-guard" title="Permanent link">&para;</a></h2>
+<p>Ogni dispositivo è avvolto da <a href="../change-guard/">Cambia la guardia</a> per impostazione predefinita, quindi uno che smette di rispondere dopo che il comando si ripristina.</p>
+<p>Con Change Guard on, un dispositivo che non può armarlo (ad esempio, il suo utente API non è consentito salvare un backup) è contrassegnato <strong>fallito</strong> piuttosto che eseguire senza protezione, e che conta verso l'arresto-sul-fallio. Un dispositivo in cui il revert non poteva essere confermato rimosso è contrassegnato con successo, con una nota che dà il tempo che può ancora tornare.</p>
+<p>Cambia Guardia arma la sua ripristino automatico sul RouterOS API, in modo da non poter proteggere un dispositivo <a href="../devices/#devices-without-the-api-enabled-ssh-only">aggiunto solo su SSH</a>. Con la guardia in avanti, un tale dispositivo non riesce con una nota dicendo così, e il modulo avverte prima di iniziare. Eseguire il comando che gira l'API su (<code>/ip service enable api-ssl</code>) con Change Guard spento.</p>
+<p>E' <strong>un clic per spegnere</strong>. Si può sapere esattamente perché si sta eseguendo qualcosa che lascerà un dispositivo, e uno strumento che si rifiuta di tagliare non è uno strumento affilato.</p>
+<p>L'unica combinazione che chiede un riconoscimento esplicito è un comando che può separare la gestione <strong>con la guardia disabilitata</strong> - l'unico caso in cui nulla cattura un errore.</p>
+<h2 id="preview">Anteprima<a class="headerlink" href="#preview" title="Permanent link">&para;</a></h2>
+<p>Prima di eseguire, l'anteprima mostra:</p>
+<ul>
+<li>che i dispositivi sono selezionati e che gruppi ogni cade</li>
+<li>se il comando corrisponde a modelli che possono tagliare l'accesso alla gestione, e perché</li>
+<li>dispositivi con <strong>no SSH credenziali</strong>, che altrimenti produrrebbe un'gruppo di guasti di autenticazione identici</li>
+</ul>
+<p>Avverte; non blocca mai.</p>
+<h2 id="output">Risultati<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
+<p>Catturato per dispositivo e tenuto con la corsa. Alcuni comandi esistono puramente per la loro uscita — <code>:put [:resolve google.com]</code> attraverso una rete è un uso legittimo — e "ha fallito" senza le parole proprie del dispositivo non è attuabile.</p>
+<h2 id="stopping-a-run">Interruzione di un'esecuzione<a class="headerlink" href="#stopping-a-run" title="Permanent link">&para;</a></h2>
+<p>La cancellazione impedisce la <strong>gruppo successiva</strong>. Dispositivi già in esecuzione finitura, perché questo è l'unico punto a cui fermarsi è sicuro.</p>
+<h2 id="schedules">Pianificazioni<a class="headerlink" href="#schedules" title="Permanent link">&para;</a></h2>
+<p><strong>Pianifica...</strong>, accanto a <strong>Esegui!</strong>, salva il comando per eseguirlo in seguito o a intervalli regolari, come richiesto da Ron in #359. La pianificazione include i dispositivi selezionati e quelli con i tag o nei siti scelti. La console ricalcola l'elenco a ogni esecuzione, quindi include anche i dispositivi aggiunti in seguito.</p>
+<p>Quando funziona:</p>
+<ul>
+<li><strong>Una volta:</strong> a data e ora.</li>
+<li><strong>Semplice:</strong> ogni giorno, settimanale il giorno, o mensile in un giorno da 1 a 28, in un momento del giorno.</li>
+<li><strong>Avanzato:</strong> a cron espressione con cinque campi (minuto, ora, giorno del mese, mese, giorno della settimana), per esempio <code>0 3 * * 1-5</code> per 03:00 nei giorni feriali, o <code>*/15 * * * *</code> per ogni 15 minuti.</li>
+</ul>
+<p>I tempi sono nella zona di tempo della console (<strong>Impostazioni → Generale</strong>), tranne una data di una tantum, che si inserisce nel tempo del browser.</p>
+<p>Ogni corsa programmata è una corsa ordinaria in <strong>Correzioni recenti</strong>, contrassegnata con un calendario, con gruppi, Change Guard e uscita come al solito. Le sue opzioni:</p>
+<ul>
+<li><strong>Solo all'interno di una finestra di manutenzione:</strong> un dispositivo che non è in un <a href="../alerting/#maintenance-windows">finestra di manutenzione</a> attivo quando viene eseguito viene saltato.</li>
+<li><strong>Avvertire quando fallisce o non corre</strong>, attraverso i canali di avviso; su per impostazione predefinita.</li>
+<li><strong>Cambia la guardia</strong>, su per impostazione predefinita. Un comando che può tagliare l'accesso alla gestione può essere programmato solo con Change Guard, poiché nessuno sta guardando quando viene eseguito.</li>
+</ul>
+<p>Alcune cose fermano una corsa programmata, e poi mostra come <strong>Mancato</strong> nella storia della corsa, con il motivo:</p>
+<ul>
+<li>La console non stava correndo in quel momento. Non viene mai eseguito tardi: un comando viene eseguito quando è stato impostato per eseguire, o non affatto. Una corsa può ancora iniziare fino a cinque minuti di ritardo, per esempio mentre la console riparte.</li>
+<li>Un'altra pista di rinfuse stava ancora andando dopo 15 minuti. Solo una corsa all'ingrosso va alla volta.</li>
+<li>L'account che l'ultima volta l'ha salvato è stato rimosso o fatto in sola lettura. Un programma viene eseguito come tale account: un account limitato ad alcuni siti raggiunge solo i dispositivi in quei siti, e un comando con segreti ha bisogno di un amministratore dei dispositivi.</li>
+<li>Nessuno dei suoi dispositivi era in una finestra di manutenzione, quando è impostato per funzionare solo all'interno di uno.</li>
+</ul>
+<p>L'elenco <strong>Orari</strong> mostra la prossima corsa di ognuno, come l'ultimo è andato (cliccarlo per aprire la corsa), e <strong>Correte ora</strong>, <strong>Pausa</strong>, <strong>Modifica</strong> e <strong>Cancella</strong>. A partire da quel momento, il tempo di attesa è passato: i tempi sono stati sospesi, mentre non sono stati contati come mancati. Cancellare un programma mantiene le sue corse passate.</p>
+<h2 id="requirements">Requisiti<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
+<p>Ogni dispositivo mirato ha bisogno di una credenziali SSH: una password, o una <a href="../ssh-keys/">SSH chiave</a> verificata. Su una rete di qualsiasi dimensione, le chiavi sono la risposta pratica.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

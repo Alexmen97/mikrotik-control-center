@@ -1,0 +1,2194 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../sites/">
+      
+      
+        <link rel="next" href="../traffic/">
+      
+      
+        
+          <link rel="alternate" href="../../topology/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Topologia - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#topology" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Topologia
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../topology/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#one-site-or-one-device-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un sito, o un dispositivo, alla volta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-links-are-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come trovare i link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spanning-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Albero da spalmare
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Albero da spalmare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-spanning-tree-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La carta dell'albero di spanning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telaio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Telaio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compact-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista compatta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arranging-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organizzare la mappa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esportazione della mappa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#neighbours-discovery-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La scoperta dei vicini trovata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-own-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I tuoi nodi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links-drawn-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link disegnati a mano
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiding-a-discovered-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nascondere un link scoperto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orphans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orfani
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#one-site-or-one-device-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un sito, o un dispositivo, alla volta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-links-are-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come trovare i link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spanning-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Albero da spalmare
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Albero da spalmare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-spanning-tree-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La carta dell'albero di spanning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telaio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Telaio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compact-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista compatta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arranging-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organizzare la mappa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esportazione della mappa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispositivi client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#neighbours-discovery-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La scoperta dei vicini trovata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-own-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I tuoi nodi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links-drawn-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link disegnati a mano
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hiding-a-discovered-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nascondere un link scoperto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orphans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orfani
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="topology">Topologia<a class="headerlink" href="#topology" title="Permanent link">&para;</a></h1>
+<p>Una mappa scoperta automatica di come la rete è collegata.</p>
+<h2 id="one-site-or-one-device-at-a-time">Un sito, o un dispositivo, alla volta<a class="headerlink" href="#one-site-or-one-device-at-a-time" title="Permanent link">&para;</a></h2>
+<p>Il commutatore del sito restringe la mappa a un sito. Con <strong>Tutti i siti</strong> scelto su una rete di oltre 40 dispositivi distribuiti su diversi siti, la pagina chiede quale sito mappare piuttosto che disegnare tutto in una volta; <strong>Disegnare tutti i dispositivi comunque</strong> è ancora lì (#305).</p>
+<p><strong>Topologia</strong> sulla pagina di un dispositivo apre la mappa a quel dispositivo: esso e ciò che è all'interno di un hop, con <strong>2 luppolo</strong> e <strong>3 kg</strong> per ampliarlo. L'oppure conta attraverso la scoperta dei vicini e i nodi che hai aggiunto, poiché un interruttore non gestito tra due dei tuoi è ancora il percorso tra loro. I client vengono con quello a cui si collegano e non contano come un hop. La tabella dei collegamenti sotto la mappa mostra solo i link in vista. <strong>Mappa completa</strong> torna alla mappa completa. L'accordo è la stessa mappa, quindi una carta spostata qui rimane spostata lì.</p>
+<h2 id="how-links-are-found">Come trovare i link<a class="headerlink" href="#how-links-are-found" title="Permanent link">&para;</a></h2>
+<p>I vicini sono letti sul sondaggio lento da LLDP, CDP e MNDP. LLDP è trattato come verità di base; dove due protocolli riportano lo stesso vicino, la priorità bassa è soppressa in modo che un singolo link non compaia due volte. Se un dispositivo gestito segnala un cavo LLDP e l'altro sopra CDP, la mappa ne disegna uno LLDP collegamento quando entrambi i rapporti identificano gli stessi due dispositivi e la stessa porta ad ogni estremità. Ad esempio, <code>bridge/ether5</code> corrisponde a <code>ether5</code>. I nomi dei porti mancanti o in conflitto mantengono questi rapporti separati. I cavi paralleli rimangono distinti.</p>
+<p><strong>OSPF.</strong> La scoperta del vicinato non attraversa un tunnel WireGuard, GRE o IPsec, ma OSPF fa, quindi ogni OSPF adjacency le letture del sondaggio lento (le stesse di <strong>Servizi di rete → Routing</strong>) è un collegamento troppo (#373). Due router gestiti sono uniti da un link che mostra entrambe le interfacce, a meno che la mappa non li si unisca già. Un router che la console non gestisce diventa un nodo chiamato dal suo ID router, quindi un router raggiunto oltre diversi tunnel è un nodo. Un ajacency perso rimane sulla mappa, disegnato rosso e schiacciato e etichettato <em>giù</em>; hover un link per "(OSPF)". Un'interfaccia con più di
+un vicino OSPF è un segmento condiviso piuttosto che un collegamento ed è lasciato fuori, come è una scoperta vicina già si disegna sullo stesso porta. L'ID del router o l'indirizzo del vicino deve essere uno degli indirizzi di un dispositivo gestito per i due da abbinare.</p>
+<p>I vicini sono abbinati a dispositivi gestiti <strong>di MAC prima dell'IP</strong>, perché un MAC è unico in tutta la rete e un indirizzo non è. Le coppie bidirezionali — dove ogni dispositivo segnala l'altro — sono unite in un bordo che mostra entrambi i nomi delle porte.</p>
+<p>Il match viene anche memorizzato con il link per il resto dell'app (un client a monte, gruppi di rollout firmware), all'interno del sito del dispositivo: per indirizzo, poi per MAC, poi per identità, ogni solo dove esattamente un dispositivo si adatta. Un core switch gestito dalla band non ha alcun indirizzo sulle sue porte in tessuto, quindi i suoi collegamenti sono abbinati a MAC o al nome (#363). A MAC due dispositivi condividono, come un VRRP virtuale MAC, non corrisponde a nessuno.</p>
+<p>I nomi dei dispositivi si avvolgono su una seconda linea piuttosto che essere tagliati, e mostrare in pieno su hover.</p>
+<p>I nomi delle porte sui collegamenti sono accorciati in modo che due di loro si adattano sotto un interruttore (#367): <code>ether17</code>X è <code>e17</code>, <code>sfp-sfpplus1</code>X è <code>sfp1</code>, e il bridge RouterOS mette davanti a una porta in LLDP è lasciato fuori. Una porta in un legame mantiene il legame, quindi una LAG si legge ancora come una: <code>bridge/Po1/sfp-sfpplus1</code> è <code>Po1·sfp1</code>. LLDP nomina solo il legame della fine; la fine vicina viene dai legami propri del dispositivo, quindi un uplink tra due obbligazioni legge <code>Po9·sfp9 ↔ Po1·sfp2</code>. I porti Cisco prendono le forme corte di Cisco (<code>GigabitEthernet1/0/17</code> è <code>Gi1/0/17</code>). Hover un'etichetta, o il link, per i nomi completi.</p>
+<p><strong>Display → Etichette portuali</strong> sceglie quanto mostrare, ricordato in questo browser:</p>
+<table>
+<thead>
+<tr>
+<th>Scelta</th>
+<th><code>bridge/Po1/sfp-sfpplus1</code></th>
+<th><code>bridge/ether17</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corto + legame</strong> (default)</td>
+<td><code>Po1·sfp1</code></td>
+<td><code>e17</code></td>
+</tr>
+<tr>
+<td><strong>Breve</strong></td>
+<td><code>sfp1</code></td>
+<td><code>e17</code></td>
+</tr>
+<tr>
+<td><strong>Pieno</strong>, come dice RouterOS</td>
+<td><code>bridge/Po1/sfp-sfpplus1</code></td>
+<td><code>bridge/ether17</code></td>
+</tr>
+<tr>
+<td><strong>Fuori!</strong>, solo su hover</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Il legame è la parte centrale di <code>bridge/&lt;bond&gt;/&lt;port&gt;</code>. In un nome di due parti conta solo quando è chiaramente uno (<code>bond1/ether2</code>, <code>Po3/…</code>, <code>lag…</code>), dal momento che <code>bridge/ether17</code> è un bridge.</p>
+<p>CDP e MNDP sono trasmissioni, quindi una porta può sentire molti vicini in una sola volta: tutto nello stesso dominio di trasmissione, non solo ciò che è collegato ad esso. Un porta con un solo simile vicino è disegnato come un collegamento. Una porta che sente diversi non disegna nulla, perché il protocollo non può dire quale di loro è effettivamente collegato. Collegare quelli a mano se li si desidera sulla mappa. Anche i vicini LLDP contano: su una porta in cui LLDP ci nomina un interruttore, un dispositivo sentito sopra CDP o MNDP è dietro quell'interruttore, quindi non è disegnato come un cavo per la porta.</p>
+<p>Due dispositivi riscuotono più di VLAN, VRRP, interfacce di bridge o di legame, o oltre un tunnel, non sono uniti da un altro cavo. Quei avvistamenti si piegano nel cavo tra i due, che mostra un piccolo <strong>+N</strong>; lo imboccano per la lista (#367). Due router hanno sentito oltre CDP su venti interfacce VLAN e VRRP accanto al loro unico cavo disegnare una linea con <strong>+20</strong>. Due dispositivi senza cavo tra di loro, solo avvistamenti logici, ottenere una linea per tutti loro. Un link sentito sopra un tunnel (WireGuard, EoIP, GRE, L2TP e simili) è disegnato punteggiato. Il tipo di porta proviene dal
+elenco dell'interfaccia del dispositivo, e per l'estremo, o un altro fornitore, dal suo nome ( <code>Vlan10</code>, <code>Po15</code>, <code>Tunnel0</code> ). Ogni cavo è ancora disegnato: due cavi tra due interruttori sono due linee.</p>
+<p>LLDP non è sempre punto di punto: RouterOS bridge in avanti, in modo che un dispositivo può sentire un interruttore non gestito attraverso il resto della rete come se fosse collegato ad esso. Un interruttore dice da quale delle proprie porte ogni annuncio è partito. Quando due dispositivi gestiti segnalano la porta <em>lo stesso</em> dello stesso interruttore non gestito, solo uno può essere il cavo: il rapporto da una porta che non deve affrontare nessun altro dispositivo gestito è tenuto, e quello sentito su un uplink è calato (discussione #85). Segnalazioni che nominano porte diverse possono essere entrambi cavi reali e sono lasciati soli, come sono quelli in cui non può
+Dillo. Un link che è ancora sbagliato può essere <a href="#hiding-a-discovered-link">nascosto</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Questo può essere spento</p>
+<p><strong>Impostazioni → Polling → Collezionisti</strong> può disattivarlo, dopo di che la mappa smette di aggiornare e i nuovi dispositivi non vengono più scoperti automaticamente.</p>
+</div>
+<h2 id="spanning-tree">Albero da spalmare<a class="headerlink" href="#spanning-tree" title="Permanent link">&para;</a></h2>
+<p>LLDP riporta frequentemente diversi vicini su una porta, e non può dire che è a monte. Dove i dispositivi funzionano STP hanno già calcolato quella risposta. Per la porta radice di ogni bridge, l'albero di spanning nomina la <strong>bridge designato</strong>, l'interruttore all'altra estremità, e che viene utilizzato come a monte (#260):</p>
+<ul>
+<li>un interruttore gestito: il dispositivo si blocca sotto di esso;</li>
+<li>un interruttore che la console non gestisce (un interruttore di terze parti che esegue STP): il dispositivo è appeso sotto quel vicino, chiamato dalla scoperta dove è stato visto. Due interruttori sullo stesso interruttore non gestito mostrano come fratelli, non uno sotto l'altro.</li>
+</ul>
+<p>Gli ids Bridge possono ripetersi attraverso una rete, tipicamente dove le configurazioni sono state clonate con una <code>admin-mac</code> fissa. Quando più di un bridge gestito ha l'id del bridge designato, quello nel sito del dispositivo viene utilizzato, allora la scoperta ha visto sulla porta principale. Un match solo in un altro sito, senza alcun link ad esso, non viene utilizzato, e molti nel sito che non può essere detto a parte lasciare il upstream indeciso. Un dispositivo in un sito è stato disegnato sotto un router in un altro (#365).</p>
+<p>I dati da prima che il bridge designato fosse letto ricadono nuovamente sulla regola precedente: il vicino sulla porta radice che è nello stesso dominio STP e più vicino alla radice, utilizzato solo quando esattamente si qualifica. Dove l'albero di spanning prova un cavo che la scoperta ha lasciato fuori (un interruttore visto solo da CDP o MNDP su una porta occupato), è disegnato come un collegamento <strong>stp.</strong>X. Anche i dispositivi RouterOS 6 ne ottengono uno: essi chiamano il bridge di fondo <code>designated-bridge</code> dove RouterOS 7 dice <code>designated-bridge-id</code> (D507).</p>
+<p>Dove STP dice che la radice appartiene alle attrezzature al di fuori dei dispositivi, il dispositivo superiore di quella parte della mappa lo dice, con il bridge id della radice, e con un nome ("probabilmente LAB-NW-CORE") quando una vista di scoperta vicina ha un indirizzo MAC che si adatta.</p>
+<p>Quando diversi bridge affermano di essere radice (un punto di accesso che esegue un bridge proprio, diciamo), quello l'altro interruttori punta a vittorie, ed è segnato con un ★.</p>
+<p>Ogni cavo viene disegnato una volta, con il ruolo più rivelatore delle sue due estremità. I cavi <strong>Bloccato</strong> (un percorso ridondante che ha spento l'albero) sono disegnati di rosso e schiacciato, e un secondo cavo tra gli stessi due interruttori ottiene il proprio bordo. Un percorso ridondante che altrimenti non si vedrebbe mai è esattamente quello che si desidera sapere prima di sguazzare qualcosa.</p>
+<p><a href="../change-guard/">Integrità della configurazione</a> bandiere separate:</p>
+<ul>
+<li>bridge con albero di spanning spento: un avvertimento, o <strong>critico critico</strong> quando la scoperta vede interruttori su due o più porte del bridge, dove un cavo randagi fa un loop;</li>
+<li>bridge ancora in esecuzione classico STP piuttosto che RSTP;</li>
+<li>un albero la cui radice ha mantenuto la priorità predefinita (0x8000), quindi ha vinto il più basso indirizzo MAC piuttosto che per scelta di chiunque; segnalato sulla radice, o sui suoi membri quando la radice non è gestita;</li>
+<li>un punto di accesso come radice di un albero di diversi interruttori.</li>
+</ul>
+<h3 id="the-spanning-tree-card">La carta dell'albero di spanning<a class="headerlink" href="#the-spanning-tree-card" title="Permanent link">&para;</a></h3>
+<p>Sotto la mappa, <strong>Albero di spazzole</strong> elenca ogni albero tra i bridge in vista: la sua radice, poi ogni bridge con la sua modalità, priorità, porta radice e costo alla radice. I bridge con l'albero di spanning fuori sono elencati a parte, dal momento che non prendono parte a nessuno. La priorità di ogni bridge può essere cambiata in posizione (la matita), attraverso <a href="../change-guard/">Cambia la guardia</a>; la lista mostra la nuova priorità in una sola volta, e il resto dell'albero come ogni dispositivo è inquinato successivo.</p>
+<p>La priorità più bassa vince radice, e una cravatta va al più basso indirizzo MAC. Sceglilo di proposito: il core switch più basso (0x1000), la distribuzione successiva (0x2000 a 0x4000), gli switch di accesso al valore predefinito 0x8000 e i punti di accesso più alti (0xF000), quindi un punto di accesso non finisce mai su root.</p>
+<p>La carta dice quando:</p>
+<ul>
+<li>i bridge formano più di un albero. In una rete che significa che un collegamento tra loro sta calando BPDUs: l'albero che spazia su una porta o un bridge, il filtraggio BPDU, o un interruttore non gestito che non li passa. Né l'albero protegge l'altro da un cappio;</li>
+<li>una radice ha mantenuto la priorità di default, quindi ha vinto sul più basso indirizzo MAC, e se è un punto di accesso;</li>
+<li>una radice non è gestita qui, chiamato come scoperta ha visto dove può essere.</li>
+</ul>
+<h2 id="layout">Telaio<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<p>La mappa è disegnata in livelli, dal gateway verso il basso (#367). Ogni dispositivo è appeso sotto il suo <strong>fino in fondo</strong>, lo stesso uplink un percorso di connessione del client segue (vedere <a href="../clients/#where-the-data-comes-from">Client</a>): il router gateway in alto, quindi i commutatori di nucleo, gli switch di accesso e i punti di accesso. Due router gateway (una coppia VRRP) condividono la riga superiore, fianco a fianco, quindi il cavo tra di loro è chiaro. Quando due interruttori ogni nome l'altro come la loro strada verso l'alto (né ha una porta radice di ardere di vampate), la radice di ardesia va sopra, mancando che quella con più collegamenti. Un interruttore non gestito che un
+il dispositivo passa attraverso, che solo quel dispositivo sente, è disegnato tra esso e il dispositivo sopra. Un vicino raggiunto solo sopra un tunnel, come un peer WireGuard in un altro sito, si siede accanto al suo router piuttosto che sotto di esso. I collegamenti nascosti o disegnati a mano contano come li avete lasciati: un dispositivo il cui senso è nascosto va sotto il link che potete vedere. Prima di 1.1 la radice dell'albero spanning era in cima, che spesso metteva un interruttore sopra il router.</p>
+<p>Dove la rete incontra l'esterno è spesso qualcosa che la console non riesce: un firewall o un router da un altro fornitore, dietro interruttori non gestiti. Aggiungerlo come <a href="#your-own-nodes">il tuo nodo</a> (<strong>Internet / WAN</strong>, <strong>ISP modem / ONT</strong>, <strong>Firewall</strong> o <strong>Router (altro fornitore)</strong>) e collegarlo, e diventa la parte superiore della sua parte della mappa, con tutto appeso sotto di esso lungo i collegamenti, attraverso gli interruttori non gestiti troppo. Una scoperta vicina ha scoperto che hai segnato come uno di quei tipi conta lo stesso. Senza uno, la console può vedere solo fino al primo
+Interruttore non gestito, quindi la parte superiore è la sua migliore ipotesi. Un dispositivo è in alto solo quando c'è un collegamento sulla mappa tra i due: CDP e MNDP può essere sentito attraverso un interruttore non gestito, che ha fatto i dispositivi sembrano come se fossero saliti a un interruttore a cui non sono cavi.</p>
+<p><strong>Display → Layout</strong> pone la mappa fuori <strong>In alto</strong> (il default) o <strong>Da sinistra a destra</strong>, lo stesso albero girato sul suo lato. Si applica alle carte che non hai spostato; <strong>Disposizioni</strong> tira fuori il resto. La scelta è ricordata nel vostro browser. Ogni scheda dettagliata è la stessa larghezza, quindi un dispositivo si trova incentrata su quelli sottostanti.</p>
+<p>I fratelli rimangono in una riga finché si adattano a una larghezza ragionevole. Una famiglia più ampia si avvolge su alcuni <strong>anche righe</strong>, come il testo, piuttosto che eseguire migliaia di pixel attraverso, e ogni interruttore mantiene i propri dispositivi sotto di esso. Un gruppo di dispositivi finali con niente sotto di loro (punti di accesso, client) è imballato in una griglia compatta. Le parti separate della rete e i dispositivi non collegati sono imballati allo stesso modo, quindi l'intera mappa rimane approssimativamente la forma della finestra (#115, #147).</p>
+<p><strong>Hover</strong> un dispositivo per illuminare i suoi collegamenti e dissolvere il resto; fare doppio clic su di esso per aprire la sua pagina.</p>
+<h3 id="compact-view">Vista compatta<a class="headerlink" href="#compact-view" title="Permanent link">&para;</a></h3>
+<p><strong>Visualizza → Carte</strong> nella parte superiore della pagina passa tra le <strong>Dettagli dettagli</strong> (nome, indirizzo e modello) e le icone <strong>Compatto</strong>: un router, un'icona del punto di accesso o dell'interruttore con un punto di stato, il nome e l'indirizzo sotto di esso, e il resto quando si hover. Un chip sopra dice che cosa fa il dispositivo: <strong>Gateway</strong>, <strong>CAPsMAN</strong> o <strong>CAP</strong>, <strong>STP radice</strong>; una scoperta vicina ha trovato dice <strong>non gestito</strong>, e la sua icona segue ciò che è. La scelta è ricordata nel vostro browser e si applica anche alle esportazioni.</p>
+<h3 id="arranging-the-map">Organizzare la mappa<a class="headerlink" href="#arranging-the-map" title="Permanent link">&para;</a></h3>
+<p>Il layout automatico è un punto di partenza. Trascina le carte ovunque descrivono meglio la tua rete. L'accordo viene salvato non appena si cambia qualcosa (moving a card, disegnando un link, aggiungendo un nodo), ed è condiviso: tutti vedono lo stesso disegno. Gli spettatori possono spostare le carte per guardare intorno, ma i loro cambiamenti non sono salvati.</p>
+<p>Una volta sistemata, la mappa rimane ferma. Un nuovo link, un nuovo nodo o un aggiornamento non sposta nulla, e la vista non è riadattata. Un nuovo dispositivo, o un elenco client che si apre, appare accanto a quello a cui si collega. <strong>Disposizioni</strong> pone le carte in vista di nuovo automaticamente, ogni sotto il suo uplink, e mantiene i lati che hai scelto per i collegamenti a. <strong>Ripristinare il layout</strong> dimentica entrambi: dove le carte sono state spostate e quali collegamenti laterali si collegano. O si cambia il disegno condiviso, per tutti.</p>
+<p>Qualsiasi collegamento, scoperto o disegnato, può essere dato un colore dal suo menu, per scegliere i tronchi, diciamo (#260); <strong>Predefinito</strong> torna al colore il suo genere gli conferisce. Un link che va giù o viene bloccato da un albero che si sprigiona diventa rosso qualunque sia il suo colore, e ottiene il suo colore indietro una volta che è sano (#403). I colori vengono mantenuti quando il layout viene ripristinato.</p>
+<p>I collegamenti sono curvi: lasciano il fondo della carta superiore e entrano nella parte superiore della parte inferiore, o corrono fianco a fianco tra le carte sulla stessa riga, e seguono le carte come si muovono. <strong>Visualizza → Links</strong> nella parte superiore della pagina passa alle linee rette; la scelta è ricordata nel browser. Fare clic su un link per scegliere dove ogni estremità si collega: <strong>Top</strong>, <strong>Inferiore</strong>, <strong>Sinistra</strong>, <strong>Giusto.</strong> o <strong>Automatico</strong>. Un'estremità a spillo lascia il suo lato ad un angolo retto e il collegamento si snoda intorno, come in un diagramma di cablaggio. Un secondo cavo tra le stesse due carte è disegnato accanto al primo.</p>
+<p>I collegamenti curvi che lasciano lo stesso lato di una carta ogni ottenere il proprio punto lungo di esso, nell'ordine di dove vanno (#367), quindi un interruttore con dieci collegamenti sottostanti ha dieci linee e etichette separate, non un fascio dal centro del suo bordo inferiore. I punti si muovono come le carte fanno.</p>
+<h3 id="exporting-the-map">Esportazione della mappa<a class="headerlink" href="#exporting-the-map" title="Permanent link">&para;</a></h3>
+<p><strong>Esportazione</strong> salva l'intera mappa come un'immagine, non solo la parte sullo schermo, come viene mostrato ora: il sito o il dispositivo che stai visualizzando, i client se sono visualizzati, i collegamenti curve o retti, e il tema chiaro o scuro. Prende il nome da quello che mostra e il giorno, per esempio <code>topology-HQ-2026-11-03.png</code>.</p>
+<ul>
+<li><strong>PNG immagine</strong>: per documenti, biglietti e chat. Disegnato a due volte la dimensione per testo tagliente (una mappa molto grande in meno, per rimanere all'interno di che browser possono disegnare).</li>
+<li><strong>SVG</strong>: scala a qualsiasi dimensione in un browser web. Contiene la mappa come pagina web all'interno della SVG, quindi strumenti di disegno come Visio, Inkscape o Illustrator non possono aprirlo per la modifica.</li>
+</ul>
+<h2 id="client-devices">Dispositivi client<a class="headerlink" href="#client-devices" title="Permanent link">&para;</a></h2>
+<p><strong>Mostra ai client</strong> aggiunge un chip sotto ogni interruttore, punto di accesso o vicino non gestito con il numero di client collegati attraverso di esso (e quanti sono su Wi-Fi). Fare clic su un chip per mostrare ogni client; fare clic su di esso di nuovo per ripiegarli. Fare clic su un client per aprirlo.</p>
+<p>Tick <strong>Di VLAN</strong> per aprire un chip in un chip per VLAN prima, ciascuno con il suo conteggio, e aprire quelli per vedere i loro client (#296). Un ospite VLAN con centinaia di telefoni poi rimane piegato mentre i pochi client sulla gestione o la fotocamera VLAN sono un clic di distanza. A VLAN prende il nome dall'interfaccia VLAN su cui il client è stato visto, o indicato come "VLAN 1212" con il nome del dispositivo per quello VLAN quando ne ha uno. Un dispositivo i cui client sono tutti in un VLAN si apre direttamente a loro. L'impostazione è ricordata nel tuo browser.</p>
+<p>Un client è solitamente visto da diversi dispositivi in una sola volta: il router in ARP, ogni interruttore sulla strada verso di esso, e il punto di accesso a cui è associato. È disegnato dove effettivamente si collega:</p>
+<ol>
+<li>il punto di accesso la cui tabella di registrazione la elenca, per Wi-Fi;</li>
+<li>una porta di interruttore senza nessun altro dispositivo dietro di esso (una porta di accesso);</li>
+<li>dietro un vicino non gestito, quando è imparato su una porta di fronte a un interruttore la piattaforma non riesce (uno visto sopra LLDP);</li>
+<li>altrimenti il dispositivo che l'ha visto, ha segnato <em>porta non noto</em>.</li>
+</ol>
+<p>Vengono mostrati solo i client attivi. L'impostazione è ricordata nel tuo browser.</p>
+<h2 id="neighbours-discovery-found">La scoperta dei vicini trovata<a class="headerlink" href="#neighbours-discovery-found" title="Permanent link">&para;</a></h2>
+<p>Un dispositivo che la console non gestisce, visto oltre LLDP, CDP o MNDP, è disegnato con un bordo tratteggiato ed etichettato da ciò che pubblicizza: un interruttore, un router, un punto di accesso, un telefono o un computer. Un computer che esegue un bridge software (Hyper-V, un bridge Linux) pubblicizza anche "bridge"; da 0.50.0 è etichettato un computer, non un interruttore (#260). Alcuni punti di accesso pubblicizzano anche solo "bridge"; uno la cui piattaforma o LLDP la descrizione del sistema nomina un punto di accesso (un Cisco 9120, Aironet, UniFi, Aruba o simile) è etichettato un punto di accesso, non un interruttore (#367). A Cisco AP
+la cui piattaforma è solo "Cisco" è riconosciuta dalla sua descrizione, che viene letta da 1.1.0-beta.15; si mostra sul prossimo sondaggio lento dopo l'aggiornamento.</p>
+<p>I computer spesso inviano LLDP dalle loro schede di rete, senza nome di sistema e senza funzionalità. Due o più di quelli sotto un dispositivo diventano un chip <strong>N host</strong> (#367); fare clic su di esso per mostrare ciascuno in una riga sotto il chip, fare clic di nuovo per ripiegarli. Gli host aperti seguono il loro chip: spostare il chip per spostarli. Dove vanno non vengono salvati, e un posto salvato per un host prima che i chip vengano ignorati. Uno sentito da più di un dispositivo mantiene la propria carta. Così fa uno che hai chiamato, digitato o collegato a mano: nominare un host per tenerlo sulla mappa. I client hanno imparato dietro un host raggruppato appendere dal suo interruttore.</p>
+<p>Fare clic su un vicino per dargli un nome migliore o impostare il suo tipo a mano; <strong>Torna a quello che dice la scoperta</strong> annulla quello. La scoperta continua a trovarlo come prima; solo come viene mostrato cambia.</p>
+<h2 id="your-own-nodes">I tuoi nodi<a class="headerlink" href="#your-own-nodes" title="Permanent link">&para;</a></h2>
+<p><strong>Aggiungere nodo</strong> mette qualcosa che la piattaforma non riesce a gestire sulla mappa: il modem ISP o ONT, Internet, un router o un firewall da un altro fornitore, un interruttore non gestito, un server, una NAS, una stampante, una fotocamera o NVR, un sistema telefonico, un computer. Dagli un nome, un tipo e facoltativamente un indirizzo e note; cliccalo in seguito per modificarlo o cancellarlo.</p>
+<p>Collegalo con <strong>Modalità di connessione</strong>. Un nodo di router Internet, modem, firewall o altro-vendor è il top della sua parte della mappa, con tutto il resto sotto di esso (vedere <a href="#layout">Telaio</a>). I nodi appartengono al sito in cui sono stati aggiunti.</p>
+<h2 id="links-drawn-by-hand">Link disegnati a mano<a class="headerlink" href="#links-drawn-by-hand" title="Permanent link">&para;</a></h2>
+<p>Discovery non può vedere tutto: un interruttore non gestito nel mezzo di una corsa, o un cavo per apparecchiature da un altro fornitore. Accendere <strong>Modalità di connessione</strong> e trascinare da qualsiasi manico blu a un altro nodo per disegnare un link. O la fine può essere un dispositivo gestito, uno dei vostri nodi, o una scoperta vicina trovata, ma la piattaforma non riesce. Le maniglie funzionano da qualsiasi lato.</p>
+<p>I collegamenti a mano sono viola e schiacciati in modo che non possano essere scambiati per quelli scoperti. Fare clic su uno per digitare la porta ad ogni estremità e un'etichetta, mostrata sul link come <code>ether5 ↔ sfp1 · trunk</code> (#260). Per rimuoverne uno, fare clic su di esso e scegliere <strong>Rimuovi</strong>, o utilizzare il × sulla sua etichetta in Modalità Connect (#663): all'esterno Connetti la modalità × è nascosta, in modo da muoversi intorno alla mappa non può rimuovere un collegamento per caso. Tutti sono elencati sotto <strong>Link disegnati a mano</strong> sotto la mappa, ciascuno con un pulsante <strong>Rimuovi</strong>.</p>
+<p>Un vicino che hai collegato rimane sulla mappa, marcato <em>non più visto dalla scoperta</em>, se la scoperta smette di vederlo, in modo che il link possa ancora essere rimosso. I collegamenti tracciati prima di questo rilascio sono stati portati avanti.</p>
+<h2 id="hiding-a-discovered-link">Nascondere un link scoperto<a class="headerlink" href="#hiding-a-discovered-link" title="Permanent link">&para;</a></h2>
+<p>La scoperta può sbagliare, e conosci il tuo cablaggio. Fare clic su un link scoperto e scegliere <strong>Nascondi questo link</strong>. Scompaiono dalla mappa per tutti, e rimane nascosto come la scoperta corre di nuovo; un vicino che solo i collegamenti nascosti raggiunto va con loro. I link nascosti sono elencati sotto <strong>Link nascosti a mano</strong> sotto la mappa, con chi li ha nascosti e quando, e <strong>Mostra di nuovo</strong> riporta uno indietro.</p>
+<p>Un collegamento nascosto è abbinato alle sue due estremità e alle loro porte, quindi se gli stessi due dispositivi sono successivamente via cavo su diverse porte, il nuovo link mostra.</p>
+<h2 id="orphans">Orfani<a class="headerlink" href="#orphans" title="Permanent link">&para;</a></h2>
+<p>I dispositivi senza connessioni conosciute sono raggruppati separatamente con un prompt per collegarli. Un orfano di solito significa una delle tre cose: la scoperta è disabilitata su di esso, è collegato attraverso attrezzature che la piattaforma non riesce, o veramente non ha vicini.</p>
+<h2 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Metodo</th>
+<th>Percorso</th>
+<th>Oggetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/topology</code></td>
+<td>La mappa: dispositivi, collegamenti, albero di spanning, i nodi, collegamenti a mano ( <code>handLinks</code> ), la disposizione salvata ( <code>layout</code> ) e link nascosti ( <code>hiddenLinks</code> ). Aggiungere <code>?clients=1</code> per dispositivi client</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/topology/nodes</code></td>
+<td>Aggiungi un nodo: <code>name</code>, <code>kind</code>, opzionale <code>address</code> e <code>notes</code></td>
+</tr>
+<tr>
+<td><code>PUT</code> / <code>DELETE</code></td>
+<td><code>/api/topology/nodes/:id</code></td>
+<td>Modificare o eliminare un nodo (i suoi collegamenti vanno con esso)</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/topology/hand-links</code></td>
+<td>Disegnare un link: <code>{"a": {"kind": "device", "ref": 1}, "b": {"kind": "node", "ref": 4}, "label": "WAN"}</code>. <code>kind</code> è <code>device</code>, <code>node</code> o <code>external</code> (una mappa del vicino id, <code>ext-…</code>, con un <code>name</code> opzionale)</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/topology/hand-links/:id</code></td>
+<td>Porte ad ogni estremità e l'etichetta di un link disegnato a mano: <code>a_port</code>, <code>b_port</code>, <code>label</code> (null clears)</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/topology/hand-links/:id</code></td>
+<td>Rimuovere un link disegnato a mano</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/topology/neighbours/:id</code></td>
+<td>Nome e tipo per una scoperta vicina trovato: <code>{"name": "…", "kind": "computer"}</code>; entrambi null tornare alla scoperta</td>
+</tr>
+<tr>
+<td><code>POST</code> / <code>DELETE</code></td>
+<td><code>/api/topology/manual-links</code></td>
+<td>La forma più vecchia, per gli script: un collegamento tra due dispositivi gestiti (<code>from_device_id</code>, <code>to_device_id</code>)</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/topology/hidden-links</code></td>
+<td>Nascondi un link scoperto: <code>{"key": "cable:…", "label": "…"}</code>, il link è id dalla mappa</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/topology/hidden-links?key=…</code></td>
+<td>Mostra di nuovo un link nascosto</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/topology/layout</code></td>
+<td>Salvare le posizioni della scheda (<code>positions: {id: {x, y}}</code>), i lati di collegamento (<code>anchors: {linkId: {sourceHandle, targetHandle}}</code>, <code>t</code>/<code>b</code>/<code>l</code>X/<code>r</code>XX, o <code>null</code> per i colori di collegamento automatico) e i colori di collegamento (<code>colors: {linkId: "#rrggbb" or null}</code>X); uniti in ciò che è salvato</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/topology/layout/reset</code></td>
+<td>Dimenticare la disposizione delle carte indicate (<code>keys</code>) e collegamenti (<code>edges</code>)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

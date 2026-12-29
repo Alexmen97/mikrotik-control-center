@@ -1,0 +1,2218 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../commands/">
+      
+      
+        <link rel="next" href="../backups/">
+      
+      
+        
+          <link rel="alternate" href="../../firmware/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Aggiornamenti del firmware - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#firmware-rollouts" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Aggiornamenti del firmware
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../firmware/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-firmware-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagina Firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tempi di attesa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fasi dell'aggiornamento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fasi dell&#39;aggiornamento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routerboot-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solo RouterBOOT
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-package-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mirror locale dei pacchetti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mirror locale dei pacchetti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setting-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syncing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sincronizzazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-packages-on-a-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mantenere i pacchetti su un disco
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switching-devices-to-the-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passaggio dei dispositivi al mirror
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollouts-from-the-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornamenti dal mirror
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Onde
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Onde">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#waves-from-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Onde da tags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornare i canali
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading-several-devices-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornamento di diversi dispositivi contemporaneamente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduling-and-cancelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling e cancellazione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-manager-restarts-mid-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riavvio della console durante un aggiornamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-it-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando fallisce
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-firmware-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagina Firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tempi di attesa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fasi dell'aggiornamento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fasi dell&#39;aggiornamento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routerboot-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solo RouterBOOT
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-package-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mirror locale dei pacchetti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mirror locale dei pacchetti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setting-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syncing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sincronizzazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-packages-on-a-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mantenere i pacchetti su un disco
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switching-devices-to-the-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passaggio dei dispositivi al mirror
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollouts-from-the-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornamenti dal mirror
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Onde
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Onde">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#waves-from-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Onde da tags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornare i canali
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading-several-devices-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggiornamento di diversi dispositivi contemporaneamente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduling-and-cancelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling e cancellazione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-manager-restarts-mid-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riavvio della console durante un aggiornamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-it-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando fallisce
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="firmware-rollouts">Aggiornamenti del firmware<a class="headerlink" href="#firmware-rollouts" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<p>Aggiornare RouterOS attraverso una rete in gruppi, con una pipeline verificata per dispositivo e un punto di arresto prima che una cattiva costruzione raggiunga tutto.</p>
+<h2 id="the-firmware-page">Pagina Firmware<a class="headerlink" href="#the-firmware-page" title="Permanent link">&para;</a></h2>
+<p><strong>Versioni dei dispositivi</strong> elenca RouterOS di ogni dispositivo, l'ultima sul suo canale, e RouterBOOT. I dispositivi con nulla da installare sono nascosti per impostazione predefinita; <strong>Mostra up-to-date (N)</strong> li riporta indietro, e la scelta è ricordata.</p>
+<p><strong>Non noto.</strong> nella colonna Status significa che il proprio controllo di aggiornamento del dispositivo non ha segnalato alcuna nuova versione (#586), quindi potrebbe essere fuori data. Di solito significa che il dispositivo non può raggiungere il server di aggiornamento di MikroTik: un x86 o CHR senza accesso a internet, un problema DNS, o un canale di aggiornamento che non può raggiungere. Questi dispositivi non sono contati fino ad oggi e non sono nascosti.</p>
+<p>La pagina mostra il rollout in esecuzione o ultimo e i cinque prima di esso. <strong>Tutti gli aggiornamenti della storia</strong> apre ogni rollout, il più nuovo prima, 25 a una pagina; fare clic su uno per vedere i suoi dispositivi e passaggi.</p>
+<p><strong>Controlla tutti gli aggiornamenti</strong> chiede ad ogni dispositivo online per il suo nuovo RouterOS e legge anche il RouterBOOT, quindi un aggiornamento del bootloader che un nuovo RouterOS porta mostra subito piuttosto che al controllo giornaliero. Un rollout lo legge anche una volta che un dispositivo è tornato sulla sua nuova versione.</p>
+<p>Il controllo e l'installazione di RouterOS e RouterBOOT di un singolo dispositivo sono sulla scheda <strong>Firmware</strong> di quel dispositivo, che si collega a questa pagina per l'aggiornamento di diversi dispositivi contemporaneamente. Il banner del cruscotto "Aggiornamenti disponibili" apre questa pagina.</p>
+<h2 id="timeouts">Tempi di attesa<a class="headerlink" href="#timeouts" title="Permanent link">&para;</a></h2>
+<p>Due impostazioni, entrambe in pochi minuti, cambiate senza riavviare:</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>firmware_download_timeout_min</code></td>
+<td>10</td>
+<td>Attesa del completamento del trasferimento dell'immagine</td>
+</tr>
+<tr>
+<td><code>firmware_reboot_timeout_min</code></td>
+<td>12</td>
+<td>Attesa della riconnessione dopo l'installazione</td>
+</tr>
+</tbody>
+</table>
+<p>Entrambi sono bloccati a 1–120 minuti.</p>
+<p>Alzare il timeout di riavvio per hardware lento. Gli interruttori CRS sono stati segnalati prendendo un pieno di dodici minuti per tornare, che è esattamente il vecchio soffitto fisso — in modo che una tavola lenta potrebbe fallire al confine senza colpa dell'aggiornamento. Aumentare il timeout di download se i server di MikroTik stanno bloccando per voi; un dispositivo che non riesce a scaricare non è riavviato, quindi questo è un ritardo piuttosto che un rischio.</p>
+<h2 id="the-pipeline">Fasi dell'aggiornamento<a class="headerlink" href="#the-pipeline" title="Permanent link">&para;</a></h2>
+<p>Ogni dispositivo segue la stessa sequenza.</p>
+<ol>
+<li><strong>Backup prima dell'aggiornamento</strong> (facoltativo, attivo per impostazione predefinita).</li>
+<li><strong>Verifica degli aggiornamenti</strong>. La console salta i dispositivi già alla versione prevista o per i quali il canale offre una versione <strong>precedente</strong>. Ad esempio, può succedere passando dal canale stable a long-term. Anche se RouterOS segnala una nuova versione, la console evita il downgrade automatico. Il pulsante <strong>Installa</strong> segue la stessa regola.
+   Il passaggio a una <strong>nuova versione principale</strong> (da RouterOS 6 a 7) richiede l'opzione <strong>Consenti aggiornamenti principali</strong>. L'aggiornamento converte la configurazione, è difficile da annullare e alcuni dispositivi devono restare su RouterOS 6. Il canale testing propone la versione 7 come un aggiornamento normale. Il modulo elenca i dispositivi interessati e il pulsante <strong>Installa</strong> chiede conferma.</li>
+<li><strong>Download dell'immagine</strong> e verifica del trasferimento.</li>
+<li><strong>Riavvio</strong>.</li>
+<li><strong>Verifica del riavvio</strong>. Il tempo di attività deve essere diminuito.</li>
+<li><strong>Verifica della versione</strong>. Il dispositivo deve riportare esattamente la versione installata.</li>
+<li><strong>RouterBOOT</strong> (facoltativo). La console esegue una seconda installazione e un secondo riavvio. Dopo il primo riavvio attende che il dispositivo si stabilizzi e riprova la connessione. Se la versione del bootloader è cambiata, il riavvio è confermato. Altrimenti confronta il tempo di attività con la misurazione precedente e il tempo trascorso. Se dopo due minuti il dispositivo è ancora attivo, richiede un altro riavvio. Infine verifica la versione prevista del bootloader.</li>
+<li><strong>Comandi dopo l'aggiornamento</strong> (facoltativi, #163). Con <strong>Poi esegui</strong> selezioni un modello dalla pagina Modelli. La console copia i comandi alla creazione dell'aggiornamento, quindi eventuali modifiche successive al modello non hanno effetto. Esegue i comandi via SSH con Change Guard, come per i comandi in blocco, solo sui dispositivi aggiornati e dopo la verifica della versione. Conserva l'output nella riga del dispositivo. Se i comandi falliscono, l'aggiornamento risulta comunque completato, ma si applica l'arresto in caso di errore. Per creare o avviare un aggiornamento con questi comandi devi avere accesso amministrativo a tutti i dispositivi coinvolti.</li>
+</ol>
+<h3 id="routerboot-only">Solo RouterBOOT<a class="headerlink" href="#routerboot-only" title="Permanent link">&para;</a></h3>
+<p>Per aggiornare il bootloader senza toccare RouterOS (#262), scegliere <strong>Aggiornamento: solo RouterBOOT</strong> sopra la tabella dei dispositivi. Solo i dispositivi con un aggiornamento RouterBOOT in attesa possono essere raccolti, e il rollout esegue il backup pre-upgrade facoltativo e poi passo 7 da solo: applica l'aggiornamento in sospeso, dimostra il riavvio avvenuto, e controlla il bootloader riporta la versione a cui si stava aggiornando. Un dispositivo già corrente è saltato, non fallito. Onde, stop-on-failure, programmazione e cancellazione del lavoro come per qualsiasi rollout; non ci sono comandi post-upgrade.</p>
+<p>RouterBOOT navi all'interno del pacchetto RouterOS, quindi la versione a cui un dispositivo può effettuare l'aggiornamento è quella che è venuta con il suo RouterOS. Aggiornare RouterOS prima se si desidera un bootloader più nuovo.</p>
+<p>Un aggiornamento RouterBOOT conta come in attesa solo quando la versione RouterOS offre è più recente di quella installata, e la bandiera si schiarisce al sondaggio successivo una volta che è fatto, compreso quando è stato fatto fuori dal gestore. Prima di 1.0.1 è rimasto fino al successivo controllo del firmware, e dopo un RouterOS downgrade un vecchio RouterBOOT è stato elencato come un aggiornamento (#372).</p>
+<p>I passaggi 3 e 5 esistono a causa di un guasto specifico. <code>/system/package/update/install</code> fasci scaricare e riavviare in una sola chiamata il cui progresso non può essere osservato, e un CCR2216 è stato visto per accettarlo, non fare né, e segnalare nulla. Questo è "riavviato ma ancora segnala 7.24.1", perché nulla può dire ad un dispositivo che non si riavvia mai da uno che riavvia invariato.</p>
+<p>Scaricando prima rende il successo verificabile <em>prima</em> qualsiasi cosa riavvia, quindi un dispositivo non è mai riavviato per un'immagine che non ha.</p>
+<div class="admonition note">
+<p class="admonition-title">I download sono lenti, e questo è normale</p>
+<p><code>/system/package/update/download</code> blocchi fino a quando l'immagine è atterrata — un minuto o più su un collegamento normale. Ha un budget di dieci minuti. Se il comando non ritorna in modo pulito il dispositivo viene chiesto di nuovo su una connessione fresca che cosa è successo realmente, piuttosto che essere dichiarato fallito: un download lento non è uno rotto.</p>
+</div>
+<h2 id="local-package-mirror">Mirror locale dei pacchetti<a class="headerlink" href="#local-package-mirror" title="Permanent link">&para;</a></h2>
+<p>Per impostazione predefinita ogni dispositivo scarica RouterOS da MikroTik - I server. Su una grande rete un dispositivo o due in ogni dozzina può non scaricare, e il rollout si ferma a loro. Uno mirror locale si muove che si scarica in un posto: la console mantiene un router che si sceglie fornito con i pacchetti, e i dispositivi si tirano da esso invece.</p>
+<p>Utilizza la funzione di aggiornamento locale di RouterOS (<code>/system/package/local-update</code>), quindi i dispositivi hanno bisogno di <strong>RouterOS 7.17 o versioni successive</strong>. Dispositivi più vecchi e dispositivi non impostati per lo mirror, continuare a scaricare da MikroTik.</p>
+<p>Aprila da <strong>Firmware → Specchio pacchetto</strong>.</p>
+<h3 id="setting-it-up">Configurazione<a class="headerlink" href="#setting-it-up" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Scegli il server dei pacchetti.</strong> Qualsiasi RouterOS 7.17+ dispositivo la console. Ha bisogno di spazio per ogni architettura e pacchetto i vostri dispositivi funzionano, circa 10–25 MB per file di pacchetto per versione, quindi un CHR o un router con storage reale è il migliore. Un router di 128 MB non può contenere una versione per una rete mista.</li>
+<li><strong>Memorizza i pacchetti.</strong> Memorizzazione interna, o un disco che il server ha montato: una scheda microSD, USB bastone o NVMe Guida. Vedi <a href="#keeping-packages-on-a-disk">Mantenere i pacchetti su un disco</a>.</li>
+<li><strong>I dispositivi di indirizzo lo raggiungono.</strong> Lascialo in bianco per usare l'indirizzo che usa la console. Impostare quando i dispositivi raggiungono il server in un altro modo (NAT, VPN, un'altra interfaccia).</li>
+<li><strong>Versioni conservate</strong> (1-5, default 3), <strong>canale di rilascio</strong> (stabile o a lungo termine), e se le nuove versioni vengono prese automaticamente.</li>
+</ol>
+<p>Impostarlo crea un login chiamato <code>mtm-mirror</code> sul server, con una password che solo la console conosce, in un gruppo di propri (anche <code>mtm-mirror</code>). I dispositivi lo utilizzano per recuperare i pacchetti su Winbox (TCP 8291), quindi hanno bisogno di un percorso per il server su quella porta.</p>
+<p>Il gruppo ha le autorizzazioni di lettura integrate di RouterOS più <code>ftp</code>. L'aggiornamento locale elenca i pacchetti con accesso a lettura ma li scarica come file, e il gruppo di lettura incorporato non ha accesso ai file, quindi con esso i dispositivi vedono i pacchetti e ogni download fallisce tranquillamente. Il login non può cambiare nulla, ma può leggere ogni file sul server, quindi <strong>utilizzare un server di pacchetti che non contiene nulla di sensibile</strong>, idealmente uno dedicato al lavoro, piuttosto che un router con i backup o le esportazioni su di esso.</p>
+<p>C'è uno mirror per tutta la rete, e facoltativamente uno per sito, quindi un sito remoto può tirare da qualcosa di locale. Lo mirror di un sito serve i dispositivi di quel sito; lo mirror dei dispositivi serve il resto. Gli amministratori delle flotte gestiscono lo mirror dei dispositivi; gli amministratori di un sito gestiscono il suo mirror.</p>
+<h3 id="syncing">Sincronizzazione<a class="headerlink" href="#syncing" title="Permanent link">&para;</a></h3>
+<p><strong>Sincronizza ora</strong> fetches l'ultima versione sul canale dello mirror. Con l'acquisizione automatica, la console controlla ogni sei ore e sincronizza una nuova release da solo. Una sincronizzazione:</p>
+<ul>
+<li>Funziona quali file i dispositivi servono: ogni pacchetto installato (routero, wifi-qcom, container e così via) per ogni architettura in uso, e nient'altro.</li>
+<li>Downloads ogni file una volta da <code>download.mikrotik.com</code> sopra. HTTPS, lo controlla contro MikroTik Pubblicazioni SHA -256, e lo tiene nel volume dei dati della console.</li>
+<li>Controlla che il server abbia spazio, quindi carica ciò che manca oltre SFTP nella cartella dello mirror (<code>mtm-packages</code> per impostazione predefinita) e conferma le dimensioni di ciascun file sul server.</li>
+<li>Rimuove le versioni al di là del numero tenuto, dal server e dal gestore.</li>
+</ul>
+<p>I pacchetti vanno in una cartella, mai il livello superiore del server, perché RouterOS installa qualsiasi file <code>.npk</code> nel suo livello superiore la prossima volta che riavvia. In una cartella che sono mai serviti.</p>
+<p>Nulla sul server cambia a meno che ogni file sia stato recuperato e verificato prima. Se il server è a corto di spazio la sincronizzazione si ferma e dice quanto è necessario.</p>
+<p>Rimuovere lo mirror prende i pacchetti, il login e il suo gruppo dal server di nuovo.</p>
+<h3 id="keeping-packages-on-a-disk">Mantenere i pacchetti su un disco<a class="headerlink" href="#keeping-packages-on-a-disk" title="Permanent link">&para;</a></h3>
+<p>Molti router hanno solo 16 MB di memoria interna, troppo poco per una versione, ma prendere una scheda microSD o USB stick. Quando si sceglie il server di pacchetto, i suoi dischi sono elencati con il loro spazio libero, e quello con la maggior parte della stanza è scelto per voi. I pacchetti poi vanno in <code>&lt;disk&gt;/&lt;folder&gt;</code>, per esempio <code>sd1/mtm-packages</code>, e il controllo libero-spazio prima che ogni sincronizzazione guardi a quel disco.</p>
+<ul>
+<li><strong>Dischi RAM</strong> (<code>/disk add type=tmpfs</code>) sono elencati ma mai scelti per voi: sono svuotati su ogni riavvio, quindi lo mirror avrebbe bisogno di una sincronizzazione dopo ogni uno.</li>
+<li><strong>Cambiare il disco in seguito</strong>, nelle impostazioni dello mirror, rimuove i pacchetti dal vecchio; la prossima sincronizzazione, automatica o <strong>Sincronizza ora</strong>, li mette sul nuovo. I dispositivi mantengono lo stesso indirizzo e login.</li>
+<li><strong>Un disco che scompare</strong> (carta tirata, bastone scompigliato) blocca la sincronizzazione con un messaggio che lo nomina, piuttosto che riempire lo storage interno.</li>
+</ul>
+<h3 id="switching-devices-to-the-mirror">Passaggio dei dispositivi al mirror<a class="headerlink" href="#switching-devices-to-the-mirror" title="Permanent link">&para;</a></h3>
+<p>La tabella <strong>Apparecchi</strong> elenca i dispositivi che serve uno mirror. Selezionare alcuni e scegliere <strong>Utilizzare questo mirror</strong>: la console aggiunge il server dei pacchetti alle sorgenti di aggiornamento locali di ciascun dispositivo. <strong>Smettila di usarlo.</strong> lo rimuove di nuovo. I dispositivi più vecchi di 7.17 non possono essere selezionati.</p>
+<p>Un dispositivo il cui mirror contiene una versione più recente di quanto non funzioni, è dotato di un aggiornamento ovunque nel gestore: il Dashboard, l'elenco dei dispositivi, avvisi e report, non solo la pagina Firmware. Ciò conta per i dispositivi senza internet, il cui proprio controllo con MikroTik non trova nulla. La console guarda tra circa dieci minuti di una sincronizzazione o di un dispositivo che si uniscono allo mirror, senza contattare alcun dispositivo, quindi funziona anche in modalità Dark Site. <strong>Installazione e riavvio</strong> sulla pagina di un dispositivo installa dai server MikroTik. Per un dispositivo che può ottenere solo l'aggiornamento dallo mirror, lo dice così; aggiornarlo con un rollout invece.</p>
+<h3 id="rollouts-from-the-mirror">Aggiornamenti dal mirror<a class="headerlink" href="#rollouts-from-the-mirror" title="Permanent link">&para;</a></h3>
+<p>Quando un dispositivo selezionato utilizza uno mirror, la barra di rollout offre <strong>Pacchetti da: Specchio locale</strong> (il default) o <strong>MikroTik</strong>. Con lo mirror scelto, ciascuno di questi dispositivi:</p>
+<ol>
+<li>È aggiornato alla versione più recente per cui lo mirror detiene <strong>ogni pacchetto</strong>. L'aggiornamento di RouterOS da solo lascerebbe, diciamo, wifi-qcom alla vecchia versione, e RouterOS disabilita un pacchetto sbagliato sul riavvio, quindi un punto di accesso sarebbe tornato senza wireless. Un dispositivo i cui pacchetti non sono tutti sullo mirror fallisce prima che cambi qualcosa.</li>
+<li>E' controllato per quei pacchetti. E' un'archiviazione gratuita sulla maggior parte dei dispositivi. Un dispositivo con 16 MB di flash (a CRS309 o hAP ac2, ad esempio) viene eseguito da RAM con il suo flash montato come <code>flash</code>X, e scarica in RAM, quindi per esso il controllo è memoria gratuita, lasciando alcuni per il dispositivo da eseguire.</li>
+<li>Chiede lo mirror per loro e li scarica attraverso l'aggiornamento locale.</li>
+<li>È confermato di avere ogni file, alla dimensione lo mirror registrato, prima che riavvia. Il download di RouterOS viene eseguito in background e può fallire senza dirlo, quindi i file stessi sono la prova. Se non arrivano tutti, quelli che sono stati rimossi (non impostato parziale sarebbe installato dal prossimo riavvio) e nulla viene riavviato.</li>
+</ol>
+<p>Da lì la pipeline è la stessa: riavviare, provarlo, verificare la versione, RouterBOOT. Dispositivi nello stesso rollout che non utilizzano uno mirror scaricabile da MikroTik come prima.</p>
+<p>La tabella <strong>Versioni dei dispositivi</strong> mostra la nuova versione disponibile di un dispositivo a mirror sotto <strong>Più recenti</strong>, e la offre per l'aggiornamento quando è più recente di quello che il dispositivo viene eseguito, anche se il dispositivo non ha chiesto MikroTik.</p>
+<h2 id="waves">Onde<a class="headerlink" href="#waves" title="Permanent link">&para;</a></h2>
+<p>Le gruppi sono il punto. I dispositivi sono assegnati alle gruppi da 1 a 9, e <strong>gruppi corrono rigorosamente in sequenza</strong>. L'gruppo 1 è il tuo canarino: metti un dispositivo in esso, lascia che finisca, e il resto dei dispositivi è ancora intatto se va storto.</p>
+<p><strong>Arresto al fallimento</strong> ferma il rollout piuttosto che continuare nell'gruppo successiva. I dispositivi mai raggiunti sono contrassegnati <code>skipped</code>, non <code>failed</code> — non sono stati eseguiti.</p>
+<p>Un dispositivo conta come aggiornato solo quando torna a segnalare la versione esatta installata. Tornando sulla vecchia versione, su un'altra versione, o con una versione che non può essere letto è un fallimento. RouterBOOT viene controllato contro la sua versione di destinazione allo stesso modo.</p>
+<h3 id="waves-from-tags">Onde da tags<a class="headerlink" href="#waves-from-tags" title="Permanent link">&para;</a></h3>
+<p><a href="../devices/">Tags</a> sono il modo in cui i dispositivi sono raggruppati. Accanto a <strong>Selezionare tutti i updatable</strong> c'è un chip per ogni tag in uso. Fare clic su uno aggiunge i dispositivi updatable di quel tag come l'gruppo successiva. Un tipico rollout è un dispositivo canarino in gruppo 1, poi <code>lab</code>, poi <code>branch</code>, poi <code>core</code>.</p>
+<h2 id="update-channels">Aggiornare i canali<a class="headerlink" href="#update-channels" title="Permanent link">&para;</a></h2>
+<p>RouterOS controlla gli aggiornamenti su un canale: <code>stable</code>, <code>long-term</code>, <code>testing</code> o <code>development</code>. La scheda <strong>Aggiornamento del canale</strong> lo imposta.</p>
+<ul>
+<li><strong>Predefinizione dei dispositivi</strong> si applica ad ogni dispositivo. <em>Lasciare ogni dispositivo sul proprio canale</em> significa che la console non cambia mai il canale di un dispositivo.</li>
+<li><strong>Overrides</strong> scegliere un tag o un singolo dispositivo e dargli un canale diverso, o impostarlo a <em>seguire il default dei dispositivi</em>. Un dispositivo override vince sul default dei dispositivi.</li>
+<li>I dispositivi con un override sono <strong>elencato</strong> sotto la scheda, con il canale ogni report ora. <strong>Cancellazione</strong> rimuove un override, <strong>Cancella tutto</strong> li rimuove tutti. Senza set di default dei dispositivi, un dispositivo sgomberato rimane su qualsiasi canale è su.</li>
+</ul>
+<p>Il canale è scritto al dispositivo (<code>/system/package/update/set channel=...</code>) la prossima volta che la console lo controlla per gli aggiornamenti, e solo se differisce. La scheda mostra anche il canale ogni dispositivo ha riportato l'ultima volta.</p>
+<div class="admonition note">
+<p class="admonition-title">RouterOS v6 a v7</p>
+<p>Trasferire un dispositivo v6 a v7 non è lo stesso di cambiare canale. MikroMan non installa una nuova versione principale a meno che non lo consenta: <strong>Consentire grandi aggiornamenti</strong> su un rollout, o la conferma sul pulsante <strong>Installazione</strong> del dispositivo. Controlla le note di MikroTik per il modello prima di farlo.</p>
+</div>
+<h2 id="upgrading-several-devices-at-once">Aggiornamento di diversi dispositivi contemporaneamente<a class="headerlink" href="#upgrading-several-devices-at-once" title="Permanent link">&para;</a></h2>
+<p>Per impostazione predefinita i dispositivi all'interno di un aggiornamento d'gruppo <strong>uno alla volta</strong>. Questo è sicuro e lento: un interruttore CRS può richiedere cinque minuti per riavviare, quindi dieci di loro è la maggior parte di un'ora passata in attesa.</p>
+<p>Il controllo <strong>Subito.</strong> solleva quanti dispositivi nella stessa gruppo possono aggiornare simultaneamente. Le gruppi rimangono sequenziali in entrambi i modi, in modo che il canarino ancora cancelli tutto dopo di esso.</p>
+<p>Ci sono due costi, ed entrambi valgono la pena di capire prima di alzarlo.</p>
+<p><strong>L'arresto diventa meno preciso.</strong> Un guasto ferma qualsiasi ulteriore dispositivo da <em>inizio</em>, immediatamente — ma i dispositivi già in esecuzione finitura, perché l'interruzione di un mid-write è come si mattone. Così con <strong>Subito.</strong> impostato a cinque, fino a cinque dispositivi possono portare una cattiva costruzione prima che qualsiasi cosa si fermi. Al default di 1 nient'altro è iniziato, quindi un fallimento arresta il rollout esattamente come ha sempre.</p>
+<p><strong>Dispositivi riavviare insieme.</strong> Che è bene per router indipendenti. Non è bene per un interruttore che gli altri sono raggiunti <em>attraverso</em>: riavviarlo accanto a loro taglia il percorso a dispositivi che sono di media-upgrade. Change Guard non copre questo — protegge la configurazione, e un dispositivo che è irraggiungibile perché il suo uplink riavviato non ha alcuna modifica di configurazione da ripristinare.</p>
+<p>Il costruttore di rollout avverte quando può vedere che un dispositivo selezionato trasporta il traffico di un altro. Questo avviso è volutamente conservatore: si accende solo quando un collegamento è la porta radice di un dispositivo di spanning-tree <em>e</em> che la porta si risolve esattamente a un prossimo. La topologia scoperta è spesso ambigua — una porta del tronco può risolvere contemporaneamente a diversi vicini — e nominare l'interruttore sbagliato sarebbe peggio di dire nulla. <strong>L'assenza di un avvertimento non è la prova che è sicuro riavviare tutto insieme.</strong></p>
+<p>Un modello ragionevole per una grande rete su un noto patch release:</p>
+<table>
+<thead>
+<tr>
+<th>Onda</th>
+<th>Apparecchi</th>
+<th>Subito.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>un dispositivo rappresentativo</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>lo strato di accesso</td>
+<td>5–10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>qualsiasi cosa a monte dell'gruppo 2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scheduling-and-cancelling">Scheduling e cancellazione<a class="headerlink" href="#scheduling-and-cancelling" title="Permanent link">&para;</a></h2>
+<p>Un rollout può essere programmato; abbinarlo con una finestra di manutenzione programmando all'interno uno. Un rollout funziona alla volta.</p>
+<p>Un rollout programmato inizia solo all'interno della sua finestra: dal suo tempo programmato fino a <strong>Non iniziare dopo</strong>, o un'ora dopo se questo è lasciato vuoto. Se la console non può avviarlo in tempo (era giù, o un rollout precedente ha funzionato a lungo) il rollout è contrassegnato <strong>Mancato</strong> e nulla è aggiornato; programmare di nuovo quando si adatta. Quando un rollout programmato viene dovuto è controllato contro l'account che lo ha programmato, come quel conto è ora: se ha da allora perso l'accesso a uno dei dispositivi (o ai comandi post-upgrade), o è stato rimosso, il rollout viene cancellato con il motivo
+su ogni linea del dispositivo, e nulla viene aggiornato. Prima di 0.24.39 un rollout tardivo è iniziato ogni volta che la console ha raggiunto, il che potrebbe significare riavviare i dispositivi nel bel mezzo della giornata.</p>
+<p>I dispositivi già appartenenti a un rollout non finito sono rifiutati per nome quando si tenta di creare un altro per loro, prima di qualsiasi cosa è scritta.</p>
+<p><strong>Cancelling non interrompe mai un flash in volo.</strong> Non si avviano più dispositivi. Un dispositivo ancora scaricando la sua immagine ha il download fermato sul dispositivo e non è riavviato (#586): nulla si installa prima del riavvio, quindi è sicuro, e rimane sulla sua versione. Un dispositivo già riavviare nella sua nuova versione finisce prima, perché interrompere un dispositivo mid-write è come si mattone. La pagina dice <strong>Annullamento</strong> fino a quando il rollout non si è fermato, anche dopo aver lasciato la pagina e tornare.</p>
+<h2 id="if-the-manager-restarts-mid-rollout">Riavvio della console durante un aggiornamento<a class="headerlink" href="#if-the-manager-restarts-mid-rollout" title="Permanent link">&para;</a></h2>
+<p>Il rollout attivo è tracciato in memoria, quindi un manager riavvia — un crash, un OOM uccidere, o tirare una nuova immagine — lo termina. Nulla riprende automaticamente: un dispositivo potrebbe essere stato mid-reboot, e continuare un aggiornamento da uno stato sconosciuto è come l'hardware viene in mattoni.</p>
+<p>All'avvio qualsiasi rollout ancora segnato in esecuzione è chiuso e segnalato onestamente:</p>
+<ul>
+<li>dispositivi che non ha mai raggiunto sono <strong>saltato</strong> — "non raggiunto"</li>
+<li>un dispositivo che era di media superiore è <strong>fallito</strong>, dicendo che il suo stato reale è sconosciuto e controllarlo prima di riavviare</li>
+<li>dispositivi che hanno già finito mantengono il loro risultato</li>
+</ul>
+<p>Questo conta oltre la tidiosità. Un rollout incompiuto blocca i suoi dispositivi da unire a un nuovo, che è giusto mentre è veramente in esecuzione e sbagliato per uno che non può mai finire — senza questo, un rollout interrotto ha lasciato i suoi dispositivi permanentemente in grado di essere aggiornato.</p>
+<h2 id="when-it-fails">Quando fallisce<a class="headerlink" href="#when-it-fails" title="Permanent link">&para;</a></h2>
+<p>I messaggi di errore nominano il meccanismo piuttosto che il sintomo. "Il dispositivo non ha finito di scaricare entro dieci minuti. Non e' stato riavviato niente. Le segnalazioni del dispositivo 91.6 MB free" ti dice dove guardare; "upgrade fail" non lo fa.</p>
+<p>Se un rollout segnala un dispositivo bloccato alla vecchia versione, controllare il proprio stato <code>/system/package/update</code> del dispositivo prima di ri-running — può avere l'immagine già.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

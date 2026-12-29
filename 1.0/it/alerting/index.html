@@ -1,0 +1,2249 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Gestione self-hosted dei dispositivi MikroTik">
+      
+      
+        <meta name="author" content="Alessandro Striano">
+      
+      
+      
+        <link rel="prev" href="../scaling/">
+      
+      
+        <link rel="next" href="../ssh-keys/">
+      
+      
+        
+          <link rel="alternate" href="../../alerting/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Avvisi - MikroTik Control Center</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#alerting" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="MikroTik Control Center" class="md-header__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MikroTik Control Center
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Avvisi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../alerting/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="MikroTik Control Center" class="md-nav__button md-logo" aria-label="MikroTik Control Center" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MikroTik Control Center
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alexmen97/mikrotik-control-center" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MikroTik Control Center
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Note di rilascio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Per iniziare
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adozione dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analisi del traffico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../change-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Change Guard e integrità della configurazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagina Sicurezza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Log del firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polling e scalabilità
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avvisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alert-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole di avviso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regole di avviso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-a-device-counts-as-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando un dispositivo conta come offline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-managers-own-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessioni della console
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface-errors-and-flapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errori e instabilità delle interfacce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optic-light-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Livelli di potenza ottica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#certificate-expiry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scadenza dei certificati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canali di notifica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Canali di notifica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#email" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Email
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ntfy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ntfy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gotify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complimenti
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outbound-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webhooks in uscita
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-email-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rapporti e-mail programmati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finestre di manutenzione
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiavi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jump-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host intermedi SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandi in blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiornamenti del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup di MikroTik Control Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificati dei dispositivi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivi
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dispositivi
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reti wireless
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antenna-aligner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Allineamento delle antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Servizi di rete
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manager (RADIUS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cellular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rete cellulare (LTE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capsman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPsMAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrazione
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integrazione
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API e automazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connessioni IA (MCP, OpenAPI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accesso unico (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuire
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribuire
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architettura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alert-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regole di avviso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regole di avviso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-a-device-counts-as-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando un dispositivo conta come offline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-managers-own-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessioni della console
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface-errors-and-flapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errori e instabilità delle interfacce
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optic-light-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Livelli di potenza ottica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#certificate-expiry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scadenza dei certificati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canali di notifica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Canali di notifica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#email" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Email
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ntfy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ntfy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gotify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complimenti
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outbound-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webhooks in uscita
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduled-email-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rapporti e-mail programmati
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finestre di manutenzione
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="alerting">Avvisi<a class="headerlink" href="#alerting" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Indice della documentazione</a></p>
+<p>Regole di allarme, canali, webhook in uscita e rapporti programmati sono sotto <strong>Impostazioni → Alerting</strong> e <strong>Impostazioni → Automazione</strong>. Cambiandole ha bisogno di un amministratore dei dispositivi; gli operatori dei dispositivi li vedono in sola lettura (prima di 1.1, gli operatori potrebbero cambiarli anche).</p>
+<h2 id="alert-rules">Regole di avviso<a class="headerlink" href="#alert-rules" title="Permanent link">&para;</a></h2>
+<p>Ogni regola può essere abilitata in modo indipendente, con la propria soglia dove applicabile e un raffreddamento che impedisce a un dispositivo di ribaltamento di inondare i canali.</p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Osservazioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_offline</code> / <code>device_online</code></td>
+<td>Il servizio di polling segnala l'interruzione e la chiude al ripristino della connessione</td>
+</tr>
+<tr>
+<td><code>high_cpu</code> / <code>high_memory</code></td>
+<td>Soglia configurabile</td>
+</tr>
+<tr>
+<td><code>cert_expiry</code></td>
+<td>Certificati che si avvicinano alla scadenza</td>
+</tr>
+<tr>
+<td><code>firmware_update_available</code></td>
+<td>Esiste un nuovo rilascio RouterOS per il dispositivo</td>
+</tr>
+<tr>
+<td><code>cve_active</code></td>
+<td>Una versione RouterOS la rete è influenzata da una CVE che è noto per essere sfruttato, o valutato critico o alto (da <a href="../security/">elenco vulnerabilità</a> ). Off per impostazione predefinita. Controllato dopo l'aggiornamento della lista quotidiana e non appena la regola è attivata; ogni CVE e la versione è annunciata una volta.</td>
+</tr>
+<tr>
+<td><code>log_error</code> / <code>log_warning</code></td>
+<td>Una linea di errore o di avviso appena letta dal registro del dispositivo, dagli ultimi 15 minuti (un avviso per sondaggio per ciascuno; un vecchio backlog letto da un dispositivo appena aggiunto non avvisa). <code>ntp change time</code>, <code>cloud change time</code> ) sono memorizzati come informazioni, non errori, e nascosto nella pagina Eventi a meno che <strong>Cambiamenti dell'orologio</strong> è legato</td>
+</tr>
+<tr>
+<td><code>device_discovered</code></td>
+<td>Un vicino non gestito è apparso via LLDP / CDP / MNDP. Ogni vicino viene segnalato una volta per sito, noto dalla sua MAC (per esempio il suo indirizzo); i vicini già sentiti quando si aggiorna 1.1.1 non sono segnalati</td>
+</tr>
+<tr>
+<td><code>config_drift</code></td>
+<td>La configurazione del dispositivo è cambiata (disattiva per impostazione predefinita). L'avviso porta ciò che è cambiato, come un diff con tre linee intorno ad ogni cambiamento (#406), tagliato a 60 linee o circa 3.500 caratteri in modo da adattarsi a ogni canale; il resto è in <a href="../backups/#reading-and-comparing">Storia di conflitto</a>.</td>
+</tr>
+<tr>
+<td><code>device_degraded</code> / <code>device_health_restored</code></td>
+<td>Un problema di alimentazione, ventola o temperatura è apparso o sgomberato. <a href="../devices/#hardware-health">Salute dell'hardware</a></td>
+</tr>
+<tr>
+<td><code>device_identity_changed</code></td>
+<td>Un dispositivo API-SSL certificato, SSH numero di host o di serie cambiato, in modo che la console ha smesso di connettersi ad esso (su per impostazione predefinita). <a href="../security/#certificate-host-key-and-serial-number-pinning">Certificati, chiave host e pinning numeri seriali</a></td>
+</tr>
+<tr>
+<td><code>wireguard_stale</code></td>
+<td>A WireGuard ultimo handshake del pari è più vecchio della soglia, in minuti (default 15; off per impostazione predefinita). WireGuard I pari che non hanno mai collegato, i coetanei disabili e i pari su un'interfaccia disabile sono lasciati fuori. Handshakes sono letti con il sondaggio lento e controllato ogni 5 minuti, quindi un tunnel che va giù viene notato al sondaggio lento successivo al più tardi; il cooldown si applica a ogni peer separatamente. Prima 1.1.6 e 1.2.0 -beta.6 il tempo da quando quel sondaggio ha contato troppo, quindi con una soglia più corta del lento sondaggio un tunnel di lavoro è stato segnalato stallo (Discussioni #507 )</td>
+</tr>
+<tr>
+<td><code>routing_peer_down</code></td>
+<td>Una sessione BGP o il prossimo OSPF che è stato in su è giù per più lungo della soglia, in minuti (default 2; off per impostazione predefinita) (#279). BGP connessioni che sono disabilitate, e i pari che non sono mai saliti, sono lasciati fuori.</td>
+</tr>
+<tr>
+<td><code>tunnel_down</code></td>
+<td>An IPsec peer, EoIP, GRE o IPIP tunnel, o client PPPoE che è stato su è giù per più lungo della soglia, in minuti (default 5; off by default) ( #310 ). Uno che non si è mai alzato, disabili, passivi IPsec peers e server PPPoE in attesa di qualcuno, e PPP Le sessioni (che terminano piuttosto che scendere) vengono lasciate fuori. I tunnel vengono letti con il sondaggio lento e controllati ogni minuto; il cooldown si applica a ogni tunnel separatamente. <a href="../network-services/#tunnels-and-ppp">Tunnel e PPP</a></td>
+</tr>
+<tr>
+<td><code>mlag_degraded</code></td>
+<td>Una critica MLAG problema ( #376 ): un pari non collegato, entrambi coetanei primari, il peer link down, un <code>mlag-id</code> cavo a due dispositivi, o più di 30 timeout battito cardiaco in un'ora (su di default; nulla accade senza MLAG ). Controllato ogni minuto; il cooldown si applica a ogni coppia e problema separatamente. <a href="../network-services/#mlag">MLAG</a></td>
+</tr>
+<tr>
+<td><code>interface_errors</code></td>
+<td>Cornici Bad su una porta: FCS, allineamento, overflow e altri errori ricevono, al minuto, in media oltre 5 minuti (default 10; off per impostazione predefinita). Di solito un'ottica o un cavo difettoso mentre il collegamento rimane in alto. <a href="#interface-errors-and-flapping">Errori di interfaccia e ribaltamento</a>; il raffreddore si applica ad ogni porta separatamente</td>
+</tr>
+<tr>
+<td><code>interface_flapping</code></td>
+<td>Il collegamento di una porta è sceso almeno il numero di soglia di volte nell'ultima ora (default 3; off by default).</td>
+</tr>
+<tr>
+<td><code>optic_degraded</code></td>
+<td>Una luce di ricezione o di trasmissione dell'ottica è almeno la soglia in dB lontano dal livello abituale della porta, in entrambi i casi (default 3 dB; off by default), la sua luce di ricezione attraversa un limite fisso opzionale, o il modulo è a 70 °C o più. <a href="#optic-light-levels">Livelli di luce ottica</a>; il raffreddore si applica ad ogni porta separatamente</td>
+</tr>
+<tr>
+<td><code>scheduled_command_failed</code></td>
+<td>Un <a href="../commands/#schedules">comando in blocco programmato</a> non è riuscito su un dispositivo, halted, o non è stato eseguito: mancato mentre la console era giù, il suo account rimosso, o nessun dispositivo in una finestra di manutenzione (#359).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-a-device-counts-as-offline">Quando un dispositivo conta come offline<a class="headerlink" href="#when-a-device-counts-as-offline" title="Permanent link">&para;</a></h3>
+<p>Un dispositivo è contrassegnato offline solo dopo che <strong>2 sondaggi veloci di fila</strong> hanno fallito (<strong>Impostazioni → Alerting → Sondaggi mancati prima offline</strong>, da 1 a 10; 1 è il vecchio comportamento). Un sondaggio fallito è spesso la console o il percorso, non il dispositivo: un sondaggio che ha corso il suo limite di tempo, un pacchetto perso, uno stallo di pochi secondi. Fino ad allora il dispositivo rimane online, i suoi client e i collegamenti rimangono come erano, e niente avvisi; il registro poller nota il sondaggio mancato. Un dispositivo che è già offline, o non è mai stato online, non ha grazia.</p>
+<p>Quando la maggior parte di un sito (tre quarti, a siti con 3 dispositivi o più) smette di rispondere entro due minuti, <strong>Dispositivo offline</strong> invia un avviso che nomina il sito e quanti dispositivi sono andati tranquilli, invece di uno per dispositivo. Questo è di solito il percorso dal manager al sito, il sito è uplink, o la console stesso. Quando tornano, <strong>Dispositivi online</strong> invia un avviso anche per il sito. Dispositivi che erano già giù prima di allora, dispositivi e dispositivi disabilitati che non hanno mai risposto sono lasciati fuori dal conteggio.</p>
+<p>Un dispositivo che è giù di proposito non avvisa quando va offline, e non viene contato verso un sito che va tranquillo:</p>
+<ul>
+<li><strong>Un riavvio della console ha inviato:</strong> il pulsante Reboot, un aggiornamento RouterBOOT, o un <a href="../firmware/">rollout del firmware</a>. Ha 10 minuti per tornare.</li>
+<li><strong>Un rollout del firmware</strong> che sta aggiornando, riavviando o controllando il dispositivo.</li>
+<li><strong>A <a href="#maintenance-windows">finestra di manutenzione</a></strong> che copre il dispositivo.</li>
+</ul>
+<p>Se è ancora offline una volta che è passato, <strong>Dispositivo offline</strong> avvisa allora, dicendo che non è tornato. Un dispositivo che torna indietro nel tempo non invia né <strong>Dispositivi online</strong>, poiché nulla ha detto che era andato.</p>
+<p>I dispositivi contrassegnati come <a href="../devices/#devices-that-go-offline-on-purpose">previsto di andare offline</a> inviano solo un avviso offline una volta che sono andati più a lungo del loro limite.</p>
+<h3 id="the-managers-own-sessions">Sessioni della console<a class="headerlink" href="#the-managers-own-sessions" title="Permanent link">&para;</a></h3>
+<p>Ogni sondaggio si iscrive al dispositivo, e backup, comandi di rinfuse e le sessioni terminali aperte SSH. RouterOS registra ogni uno, in modo che la console altrimenti memorizzare e allertare sui propri login. Queste righe sono lasciate fuori Eventi e avvisi di registro:</p>
+<ul>
+<li><code>user &lt;account&gt; logged in/out from &lt;manager address&gt; via api</code>, per l'account API del dispositivo;</li>
+<li><code>user &lt;account&gt; logged in/out from &lt;manager address&gt; via ssh</code>, per il conto SSH della console;</li>
+<li><code>publickey accepted for user: &lt;account&gt;, fingerprint: ...</code> quando l'impronta digitale è la chiave che la console ha distribuito a quel dispositivo, che nessun altro detiene.</li>
+</ul>
+<p>L'indirizzo della console viene appreso dall'elenco delle sessioni attive del dispositivo. Finche' non e' noto, le linee di accesso sono mantenute. Il login di chiunque altro, compreso con lo stesso account da un altro indirizzo, è sempre mantenuto.</p>
+<h2 id="interface-errors-and-flapping">Errori e instabilità delle interfacce<a class="headerlink" href="#interface-errors-and-flapping" title="Permanent link">&para;</a></h2>
+<p>Un ottico inadempiente, un cavo di patch sporco o danneggiato, o un problema all'estremità lontana spesso mantiene il collegamento mentre corrompe cornici, quindi lo stato di collegamento manca da solo (#249). Ogni sondaggio veloce (30 secondi) legge i contatori di errore di ogni porta Ethernet e il conteggio di link-down, e mantiene solo gli intervalli in cui sono cresciuti, per una settimana.</p>
+<ul>
+<li><strong>Contato:</strong>   FCS errori, errori di allineamento, ricevere overflow (un buffer completo di ricezione, che è congestione piuttosto che un collegamento difettoso), e altri errori di livello fisico (frammenti, jabber, codice, vettore, runt, collisioni tardive). I frame oversize non sono contati; puntano ad un errore MTU, non un collegamento cattivo. Non tutti i modelli riportano ogni contatore.</li>
+<li>Gli errori <strong>Tassi, non totali:</strong> da prima che la console iniziasse a guardare, o da un problema che si è fermato, non contare. Un contatore che va all'indietro (un riavvio o un reset) imposta solo un nuovo punto di partenza.</li>
+<li><strong>Sulla scheda Porte</strong>, una porta con errori negli ultimi 15 minuti ottiene un profilo giallo e una <strong>!</strong>. Si trasforma in rosso quando raggiunge il tasso <code>interface_errors</code> o il conteggio <code>interface_flapping</code>. Hovering dà i conti, e la carta di informazioni della porta mostra l'ultima ora interrotta per genere.</li>
+<li><strong>Sul cruscotto</strong>, l'elenco Operazioni nomina le porte colpite per dispositivo.</li>
+</ul>
+<p>I marcatori utilizzano le soglie delle regole di allarme anche quando gli avvisi stessi sono spenti, quindi impostando una soglia imposta anche dove il rosso inizia.</p>
+<p>RouterOS mostra la modalità FEC di una porta, ma non tiene conto degli errori FEC corretti o non corretti, quindi i tassi di errore FEC non possono essere visualizzati. Errori che FEC non possono correggere ancora apparire come errori FCS.</p>
+<h2 id="optic-light-levels">Livelli di potenza ottica<a class="headerlink" href="#optic-light-levels" title="Permanent link">&para;</a></h2>
+<p>La luce che lentamente sbiadisce è spesso il primo segno di un'ottica inadeguata, un connettore sporco o una fibra danneggiata, prima che qualsiasi cornice vada male. Il sondaggio lento (ogni 5 minuti) legge già ogni porta SFP e QSFP, e ora mantiene l'ottica di ricevere e trasmettere potenza, temperatura, corrente di bias e tensione di alimentazione per due settimane. Cavi e moduli di rame DAC senza rapporto diagnostico nessuno di questi e sono saltati.</p>
+<p>Ciò che conta come basso dipende dall'ottica e dalla lunghezza del link, quindi ogni porta è confrontato con <strong>il suo livello abituale</strong>: la mediana della scorsa settimana, lasciando l'ultima ora in modo che una goccia fresca non si nasconda. Un porta ha bisogno di circa tre ore di letture prima di essere giudicato.</p>
+<ul>
+<li><strong>Rosso</strong> quando la luce è almeno la soglia <code>optic_degraded</code> lontana dal solito, in entrambe le direzioni (3 dB per impostazione predefinita), o il modulo è a 70 °C o più, il limite per ottiche di livello commerciale. La luce che scende di solito significa un connettore sporco, una fibra danneggiata o un laser di invecchiamento; la luce che si alza può significare un sensore difettoso nell'ottica, riflesso di una faccia di fine danneggiata, o la sua mancanza di controllo di potenza (#249).</li>
+<li><strong>Giallo</strong> a metà della soglia, o da 60 °C, che di solito significa flusso d'aria povero o un ventilatore fallito.</li>
+<li><strong>Limiti fissi opzionali:</strong> sotto Impostazioni → Alerting, <strong>Limiti di ricezione dell'ottica</strong> imposta un livello basso e alto di ricezione (dBm). Attraversare o gira la porta rosso e avvisi. Sono spenti fino al set, perché i valori giusti dipendono dalle ottiche: circa -8 e +2 dBm si adattano alle ottiche 100G, ma un collegamento LR 10G va bene vicino -12 dBm.</li>
+<li>Su un modulo multi-lane (QSFP), il conteggio più debole della corsia, e la scheda di porta elenca ogni corsia.</li>
+<li>Nessuna luce affatto significa che il collegamento è giù, che il link-down e <a href="#interface-errors-and-flapping">lembottitura</a> controlla già segnalano.</li>
+</ul>
+<p>La scheda di informazioni della porta sulla scheda Ports mostra la luce ora, il suo livello abituale, quanto di sotto è, e un grafico della settimana passata. Le porte oltre la soglia sono anche elencate sul cruscotto.</p>
+<h2 id="certificate-expiry">Scadenza dei certificati<a class="headerlink" href="#certificate-expiry" title="Permanent link">&para;</a></h2>
+<p>I certificati su ogni dispositivo sono letti sul sondaggio lento e controllati orariamente. La regola <code>cert_expiry</code> decide il resto: la sua <strong>soglia</strong> è la finestra di avvertimento in giorni (14 per impostazione predefinita) e la sua <strong>- Fresco.</strong> come spesso viene detto sullo stesso certificato (per impostazione predefinita).</p>
+<p>È <strong>off by default</strong> — accenderlo in <strong>Impostazioni → Alerting</strong>.</p>
+<p>Ogni certificato viene tracciato separatamente, quindi un dispositivo con una CA e un certificato client che esprima solleva due avvisi piuttosto che uno. Un'autorità di certificazione è chiamata tale, perché la sua scadenza invalida tutto ciò che ha firmato piuttosto che una connessione.</p>
+<p>Tre stati alzano un avviso:</p>
+<table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scaduto</td>
+<td>Già oltre la sua data; qualsiasi cosa che si basa su di esso sta fallendo ora</td>
+</tr>
+<tr>
+<td>Esperimenti</td>
+<td>All'interno della finestra di avviso</td>
+</tr>
+<tr>
+<td>non ancora valida</td>
+<td>La validità inizia in futuro — di solito un orologio del dispositivo sbagliato</td>
+</tr>
+</tbody>
+</table>
+<p>Un quarto stato è mostrato ma deliberatamente <strong>non lo fa</strong> allerta:</p>
+<table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>revocato</td>
+<td>Ritirato dal suo emittente, qualunque sia la sua data</td>
+</tr>
+</tbody>
+</table>
+<p>La revoca non può essere elaborata dalle date — un certificato revocato mantiene una scadenza perfettamente buona — quindi è letta dal dispositivo e mostrata con la data in cui è stato ritirato al posto di un conto alla rovescia che sarebbe vero e inutile. Non si avvisa perché la revoca è qualcosa che hai fatto di proposito, e alcuni certificati revocati non possono essere eliminati affatto mentre una CA li fa riferimento ancora attraverso una CRL. Alerting significherebbe un promemoria quotidiano di una decisione che hai già preso e non puoi annullare.</p>
+<p>Ogni certificato raccolto è elencato sulla <strong>pagina del dispositivo</strong> sotto System &amp; Config, e attraverso la rete sulla pagina <strong>Sicurezza</strong> — con la sua data di scadenza, giorni rimanenti, tipo chiave, e se è un'autorità di certificazione. Le scadenze e quelle scadute appaiono anche sul cruscotto <strong>Operazioni</strong>.</p>
+<p>Quando un dispositivo è scaduto i certificati, una modifica <strong>Nascondere scaduto</strong> appare sopra l'elenco, ricordata separatamente per la pagina del dispositivo e la visualizzazione dei dispositivi. Esiste per i certificati che non possono essere rimossi — RouterOS rifiuta di eliminare uno mentre una CA lo fa ancora riferimento — che altrimenti siede permanentemente rosso con nulla da fare su di loro. I certificati scarsi sono visualizzati per impostazione predefinita e il conteggio nascosto rimane visibile, perché sono la cosa principale che questa funzione esiste per la superficie.</p>
+<p>I certificati di CAPsMAN funzionano dall'altra parte. Quelli che genera per sé e il suo CAPs (nominato <code>CAPsMAN-CA-&lt;mac&gt;</code>, <code>CAPsMAN-&lt;mac&gt;</code> e <code>CAP-&lt;mac&gt;</code>, con un prefisso <code>WiFi-</code> sul nuovo pacchetto wifi) sono validi fino al 2038 e non hanno bisogno di attenzione, quindi sono nascosti per impostazione predefinita; <strong>Mostra i certificati CAPsMAN (N)</strong> li elenca. Uno che non è più valido è sempre mostrato.</p>
+<p>Lo stato mostrato su queste pagine è deciso dal server utilizzando la stessa funzione e la stessa soglia che producono l'avviso, quindi una pagina non può essere in disaccordo con una email inviata circa lo stesso certificato.</p>
+<div class="admonition note">
+<p class="admonition-title">La cronologia degli avvisi registra consegne, non eventi</p>
+<p><code>alert_history</code> è scritto quando un canale accetta un avviso. Senza canali configurati, un avviso può sparare, essere collegato al registro server e non lasciare nessuna riga. La linea di registro del server inizia <code>[Certs]</code>.</p>
+</div>
+<h2 id="delivery-channels">Canali di notifica<a class="headerlink" href="#delivery-channels" title="Permanent link">&para;</a></h2>
+<p>Email, Slack, Discord, Telegram, <strong>#</strong> e <strong>Complimenti</strong>. I canali sono configurati sotto <strong>Impostazioni → Alerting → Canali di allarme</strong>; i segreti sono mascherati su letto e conservati quando si salva un canale senza ridimensionarli. Sono memorizzati crittografati con la stessa chiave delle password del dispositivo (SMTP, bot e app token, Slack e Discord webhook URLs), e decifrati solo per inviare. I canali salvati prima che 0.24.50 siano crittografati all'inizio successivo.</p>
+<h3 id="email">Email<a class="headerlink" href="#email" title="Permanent link">&para;</a></h3>
+<p>E-mail controlla il certificato del server di posta, e quando il canale si registra nella porta 587 richiede STARTTLS, quindi il login SMTP non viene mai inviato non crittografato. I report programmati utilizzano le stesse impostazioni. Per un server eseguito con un certificato autofirmato, untick <strong>Controllare il certificato del server</strong> sul canale; chiunque tra la console e quel server potrebbe quindi leggere il login. Prima che 1.0.1 e-mail di avviso non abbia mai controllato il certificato.</p>
+<h3 id="ntfy">ntfy<a class="headerlink" href="#ntfy" title="Permanent link">&para;</a></h3>
+<p>Funziona con il pubblico <code>ntfy.sh</code> o la propria istanza.</p>
+<table>
+<thead>
+<tr>
+<th>Campo di applicazione</th>
+<th>Osservazioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Server URL</strong></td>
+<td>Coperto per <code>https://ntfy.sh</code>, o la tua istanza</td>
+</tr>
+<tr>
+<td><strong>Argomento</strong></td>
+<td>Obbligatorio</td>
+</tr>
+<tr>
+<td><strong>Accesso al gettone</strong></td>
+<td><code>tk_…</code>; preferito, in quanto può essere oggetto e revocato</td>
+</tr>
+<tr>
+<td><strong>Nome utente / password</strong></td>
+<td>Basic-auth alternativa</td>
+</tr>
+<tr>
+<td><strong>Manager URL</strong></td>
+<td>Facoltativo — rende ogni notifica tappable, aprendo il dispositivo si riferisce a</td>
+</tr>
+</tbody>
+</table>
+<p>L'autenticazione è facoltativa, ma un argomento non protetto significa che chiunque indovini il nome può pubblicarlo, quindi usa uno dei due.</p>
+<p><strong>Mappatura prioritaria.</strong> Severity mappa sulla scala 1-5 di ntfy, quindi il canale rimane degno di essere svegliato da:</p>
+<table>
+<thead>
+<tr>
+<th>Eventi</th>
+<th>Priorità</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispositivo offline o degradato, certificato o chiave host modificato, errori di registro, CPU / pressione di memoria</td>
+<td><strong>4</strong> — interrompe attraverso do-not-disturb</td>
+</tr>
+<tr>
+<td>scadenza del certificato, deriva di configurazione, firmware disponibile</td>
+<td>3 — default</td>
+</tr>
+<tr>
+<td>Ripristino del dispositivo, nuovo dispositivo scoperto</td>
+<td>2 — basso</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni notifica porta il suo tipo di evento come <strong>taggati</strong>, in modo che un cliente può essere filtrato per svegliarsi solo per gli eventi che ti interessano piuttosto che bisogno di un canale per evento.</p>
+<h3 id="gotify">Complimenti<a class="headerlink" href="#gotify" title="Permanent link">&para;</a></h3>
+<p>Per un server <a href="https://gotify.net">Complimenti</a> ospitato.</p>
+<table>
+<thead>
+<tr>
+<th>Campo di applicazione</th>
+<th>Osservazioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Server URL</strong></td>
+<td>Obbligatorio, ad esempio <code>https://gotify.example.com</code> (un sottopassaggio funziona anche)</td>
+</tr>
+<tr>
+<td><strong>App token</strong></td>
+<td>In Gotify, creare un'applicazione sotto <strong>Apps</strong> e copiare il suo token</td>
+</tr>
+<tr>
+<td><strong>Manager URL</strong></td>
+<td>Facoltativo. Fa aprire ogni notifica il dispositivo che si riferisce a</td>
+</tr>
+</tbody>
+</table>
+<p>Il gettone viene inviato nell'intestazione <code>X-Gotify-Key</code>, non URL, quindi non finisce nei registri proxy.</p>
+<p><strong>Mappatura prioritaria.</strong> App Android di Gotify tratta 8 e sopra come alta importanza:</p>
+<table>
+<thead>
+<tr>
+<th>Eventi</th>
+<th>Priorità</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispositivo offline o degradato, certificato o chiave host modificato, errori di registro, CPU / pressione di memoria</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td>scadenza del certificato, deriva di configurazione, firmware disponibile</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Recupero, nuovo dispositivo scoperto</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="outbound-webhooks">Webhooks in uscita<a class="headerlink" href="#outbound-webhooks" title="Permanent link">&para;</a></h2>
+<p>Iscriviti a qualsiasi URL a diciassette eventi: up/down dispositivo, errori di log e avvisi, alta CPU, alta memoria, scadenza del certificato, dispositivo scoperto, aggiornamento firmware disponibile, config drift, rollout del firmware completato/fallito, hardware degradato/sano di nuovo, un certificato del dispositivo modificato o chiave dell'host, una seria CVE che interessa la rete, e un peer stale WireGuard.</p>
+<p>Le consegne sono JSON <code>POST</code>X, <strong>HMAC - SHA256 firmato</strong> in <code>X-MTM-Signature</code> quando viene impostato un segreto. Il segreto è memorizzato crittografato. Lo stato di ultima consegna è tracciato per webhook e c'è un pulsante Invia-test.</p>
+<p>Webhooks fuoco attraverso la stessa pipeline di altri avvisi, in modo da rispettare regole di allarme, cooldowns e finestre di manutenzione piuttosto che bypassarli.</p>
+<h2 id="scheduled-email-reports">Rapporti e-mail programmati<a class="headerlink" href="#scheduled-email-reports" title="Permanent link">&para;</a></h2>
+<p>Quotidiano, settimanale o mensile (inviato al 1°) HTML sintetici dei dispositivi a qualsiasi elenco destinatario, utilizzando le stesse impostazioni SMTP come avvisi via e-mail. Ogni report copre dispositivi online, outage e downtime totali, conteggi di errore e avvisi, aggiornamenti in sospeso, backup presi e client top per traffico. Send-now è disponibile per una copia immediata.</p>
+<h2 id="maintenance-windows">Finestre di manutenzione<a class="headerlink" href="#maintenance-windows" title="Permanent link">&para;</a></h2>
+<p>Pianificare i tempi di fermo pianificati in modo che gli avvisi siano tenuti indietro automaticamente, piuttosto che essere muted globalmente e dimenticato. Gestito sotto <strong>Impostazioni → Manutenzione</strong>.</p>
+<ul>
+<li><strong>Apparecchi:</strong> tutti i dispositivi, o quelli che tick. Una finestra con nessun dispositivo ticked copre ogni dispositivo.</li>
+<li><strong>Ripeto:</strong> una volta, ogni giorno, o ogni settimana lo stesso giorno. Una finestra di ripetizione inizia alla data che si dà e dura fino al primo evento (fine meno inizio); il tempo del giorno segue la zona di tempo della console (X<strong>Impostazioni → Generale</strong>).</li>
+<li>Windows può essere disabilitato in anticipo e cancellato.</li>
+<li>Un dispositivo che è andato offline durante una finestra ed è ancora offline quando finisce avvisi allora.</li>
+</ul>
+<p>Attraverso l'API una finestra può ripetere su qualsiasi espressione di cron (<code>recurring_cron</code>, cinque campi).</p>
+<p>Prima di 0.24.37, le finestre fatte nell'interfaccia utente non hanno soppresso nulla: la forma ha salvato una lista di dispositivi vuoti, che non corrispondeva a nessun dispositivo, e le finestre ripetute hanno mai lavorato una volta sola.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
