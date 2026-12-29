@@ -1,4 +1,5 @@
 # Pinned so a docs build cannot break on an upstream release the way an
 # unpinned toolchain would.
 mkdocs-material==9.7.7
+mkdocs-static-i18n==1.3.0
 mike==2.1.3

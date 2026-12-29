@@ -27,13 +27,60 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   features:
-    - navigation.instant
     - navigation.top
     - navigation.sections
     - content.code.copy
     - search.highlight
 
 plugins:
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: it
+          name: Italiano
+          build: true
+          site_description: Gestione self-hosted dei dispositivi MikroTik
+          nav_translations:
+            Home: Indice
+            Release notes: Note di rilascio
+            Getting started: Per iniziare
+            Configuration: Configurazione
+            Operating: Gestione
+            Devices: Dispositivi
+            Clients: Client
+            Adopting devices: Adozione dei dispositivi
+            Sites: Siti
+            Topology: Topologia
+            Traffic analytics: Analisi del traffico
+            Change Guard and Config Health: Change Guard e integrità della configurazione
+            Security page: Pagina Sicurezza
+            Firewall logs: Log del firewall
+            Sessions: Sessioni
+            Polling and scaling: Polling e scalabilità
+            Alerting: Avvisi
+            SSH keys: Chiavi SSH
+            Jump hosts: Host intermedi SSH
+            Bulk commands: Comandi in blocco
+            Firmware rollouts: Aggiornamenti del firmware
+            Backups: Backup
+            Backing up MikroTik Control Center: Backup di MikroTik Control Center
+            Device certificates: Certificati dei dispositivi
+            Wireless: Reti wireless
+            Antenna aligner: Allineamento delle antenne
+            Network services: Servizi di rete
+            User Manager (RADIUS): User Manager (RADIUS)
+            Cellular (LTE): Rete cellulare (LTE)
+            CAPsMAN: CAPsMAN
+            Integration: Integrazione
+            API and automation: API e automazione
+            AI connections (MCP, OpenAPI): Connessioni IA (MCP, OpenAPI)
+            Single sign-on (OIDC): Accesso unico (OIDC)
+            Contributing: Contribuire
+            Architecture: Architettura
   - search
   # Versioned docs. The platform ships betas frequently and images are published
   # to GHCR, so readers are routinely on something other than the newest build —

@@ -14,7 +14,7 @@
 <p align="center">
   <a href="#installazione">Installazione</a> ·
   <a href="#schermate">Schermate</a> ·
-  <a href="https://alexmen97.github.io/mikrotik-control-center/">Documentazione</a> ·
+  Documentazione <a href="https://alexmen97.github.io/mikrotik-control-center/latest/it/">Italiano</a> / <a href="https://alexmen97.github.io/mikrotik-control-center/latest/">English</a> ·
   <a href="https://github.com/Alexmen97/mikrotik-control-center/issues">Segnalazioni</a>
 </p>
 
