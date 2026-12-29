@@ -1,4 +1,6 @@
 {
+  "No answer in time. The change may still be finishing on the device: refresh in a minute, before trying again.": "Il dispositivo non ha risposto in tempo. La modifica potrebbe essere ancora in corso. Aggiorna la pagina tra un minuto prima di riprovare.",
+  "Failed to update firewall monitoring": "Impossibile aggiornare il monitoraggio del firewall",
   " (seen {{0}})": " (vedi {{0}})",
   " (until {{0}})": " (fino al {{0}})",
   " ({{0}} hidden)": " ({{0}} nascosto)",
