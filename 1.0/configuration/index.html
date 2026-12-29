@@ -2147,8 +2147,8 @@
 </tr>
 <tr>
 <td><code>INFLUXDB_ORG</code></td>
-<td><code>mikrotik-manager</code></td>
-<td>InfluxDB organization</td>
+<td><code>mikrotik-control-center</code></td>
+<td>InfluxDB organization. For an existing installation, set this to the name already used by your InfluxDB instance before upgrading.</td>
 </tr>
 <tr>
 <td><code>INFLUXDB_BUCKET</code></td>
@@ -2255,7 +2255,7 @@ in <code>.env</code>:</p>
 <li><strong>InfluxDB token</strong>: create a new all-access token, put it in <code>INFLUXDB_TOKEN</code>, run
   <code>docker compose up -d</code>, then delete the old token:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>docker compose exec influxdb influx auth create --all-access --org mikrotik-manager
+<div class="highlight"><pre><span></span><code>docker compose exec influxdb influx auth create --all-access --org mikrotik-control-center
 </code></pre></div>
 <p><code>influx auth list</code> shows the old token's ID, and <code>influx auth delete --id &lt;id&gt;</code> removes it.</p>
 <ul>
