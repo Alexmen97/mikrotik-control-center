@@ -3,6 +3,7 @@
 # replacing them. Keeping docs beside the code is the only thing that reliably
 # prevents drift: the same pull request changes behaviour and description.
 site_name: MikroTik Control Center
+site_url: https://alexmen97.github.io/mikrotik-control-center/
 site_description: Self-hosted management for MikroTik fleets
 repo_url: https://github.com/Alexmen97/mikrotik-control-center
 repo_name: MikroTik Control Center
@@ -33,6 +34,8 @@ theme:
     - search.highlight
 
 plugins:
+  - mike:
+      canonical_version: latest
   - i18n:
       docs_structure: folder
       languages:
@@ -82,11 +85,6 @@ plugins:
             Contributing: Contribuire
             Architecture: Architettura
   - search
-  # Versioned docs. The platform ships betas frequently and images are published
-  # to GHCR, so readers are routinely on something other than the newest build —
-  # a single "latest" would describe a release they are not running.
-  - mike:
-      canonical_version: latest
 
 extra:
   version:
