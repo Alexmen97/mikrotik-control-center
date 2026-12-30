@@ -1,4 +1,4 @@
-# MikroTik Control Center Desktop v1.0.1
+# MikroTik Control Center - Companion v1.0.1
 
 **v1.0.1 BETA** per Windows e macOS. Il numero di versione coincide con quello del servizio.
 Per passare da **Italiano** a **English**, usa il selettore in basso nella schermata
@@ -7,7 +7,7 @@ sessione e i campi compilati. Ogni computer ricorda la lingua anche dopo **Dimen
 
 ## Prova su Mac
 
-Estrai l’archivio **macOS Universal** sul Mac e trascina **MikroTik Control Center.app**
+Estrai l’archivio **macOS Universal** sul Mac e trascina **MikroTik Control Center - Companion.app**
 in **Applicazioni**. Lo stesso pacchetto contiene le versioni Apple Silicon e Intel,
 il runtime .NET e l’interfaccia condivisa con Windows. La finestra usa AppKit e WebKit.
 Questa beta ha una firma ad hoc per i test locali. Non è firmata con Developer ID né
@@ -16,7 +16,7 @@ spiega come creare una copia locale dai sorgenti.
 
 ## Prova su Windows
 
-Avvia **MikroTik Control Center.exe** e seleziona **Esplora la demo offline**.
+Avvia **MikroTik Control Center - Companion.exe** e seleziona **Esplora la demo offline**.
 L’eseguibile per Windows x64 include .NET e usa Microsoft Edge WebView2 Runtime.
 È una build di sviluppo senza firma digitale. Non occorre avviare Docker per la demo.
 
@@ -204,7 +204,7 @@ build restano tra gli artefatti di Actions e la release pubblica rimane invariat
 ### Windows x64
 
 Con .NET SDK 10 e PowerShell esegui `.\windows\build.ps1`. La prima compilazione ripristina
-i pacchetti NuGet. Il risultato è `dist\1.0.1\Windows-x64\MikroTik Control Center.exe`.
+i pacchetti NuGet. Il risultato è `dist\1.0.1\Windows-x64\MikroTik Control Center - Companion.exe`.
 Per creare lo ZIP con le licenze esegui `python windows/package.py`.
 Esegui `.\windows\build.ps1 -Test` per le richieste simulate e le prove TLS su loopback.
 Con l’eseguibile già compilato, Node, Playwright e OpenSSL disponibili, esegui
@@ -221,11 +221,11 @@ locale dopo 10 secondi e verifica che l’elenco dei backup venga richiesto una 
 Con .NET SDK 10, Python 3.10 o successivo e gli strumenti da riga di comando di Xcode,
 esegui `python3 macos-dotnet/build.py` sul Mac. Lo script compila le due architetture,
 crea una firma ad hoc con `codesign`, verifica il pacchetto e prova l’avvio in modalità
-isolata prima di generare `dist/1.0.1/MikroTik-Control-Center-1.0.1-macOS-Universal.zip`.
+isolata prima di generare `dist/1.0.1/MikroTik-Control-Center-Companion-1.0.1-macOS-Universal.zip`.
 Per ripetere la prova su un Mac con l’app in Applicazioni usa il comando seguente.
 
 ```sh
-"/Applications/MikroTik Control Center.app/Contents/MacOS/ControlCenter" --smoke-test
+"/Applications/MikroTik Control Center - Companion.app/Contents/MacOS/ControlCenter" --smoke-test
 ```
 
 La prova verifica il caricamento dell’interfaccia e la comunicazione con WebKit senza
@@ -233,7 +233,7 @@ leggere il profilo o il Portachiavi e senza contattare server. L’app si chiude
 
 Per creare il pacchetto su Windows usa `python macos-dotnet/build.py --rcodesign "percorso\rcodesign.exe"`
 con apple-codesign 0.29.0. Su Windows lo script verifica i file e i due eseguibili incorporati.
-Per controllare la firma ad hoc dopo l’estrazione usa `python macos-dotnet-tests/verify_macos.py "percorso\MikroTik Control Center.app"`.
+Per controllare la firma ad hoc dopo l’estrazione usa `python macos-dotnet-tests/verify_macos.py "percorso\MikroTik Control Center - Companion.app"`.
 L’avvio nativo richiede sempre un Mac. Per le prove con Portachiavi simulato esegui
 `dotnet run --project macos-dotnet-tests/StoreTests.csproj -c Release`.
 
@@ -244,7 +244,7 @@ Mantieni le cartelle `ui` e `macos` affiancate.
 
 1. Esegui `bash macos/build.command --test` per verificare il codice e il trasporto simulato.
 2. Esegui `bash macos/build.command` per compilare e aprire l’app sull’architettura locale.
-3. Il risultato è `macos/dist/MikroTik Control Center.app`. La firma ad hoc è per prove locali.
+3. Il risultato è `macos/dist/MikroTik Control Center - Companion.app`. La firma ad hoc è per prove locali.
 
 ### Test dell’interfaccia
 
@@ -274,8 +274,8 @@ distribuito con la licenza in `ui/OFL.txt`.
 
 ## English quick start
 
-Extract the ZIP for your computer. On Windows, run **MikroTik Control Center.exe**.
-On a Mac, move **MikroTik Control Center.app** to **Applications**. The Universal package
+Extract the ZIP for your computer. On Windows, run **MikroTik Control Center - Companion.exe**.
+On a Mac, move **MikroTik Control Center - Companion.app** to **Applications**. The Universal package
 includes Intel and Apple Silicon builds. The Windows beta is unsigned. The Mac beta has an
 ad hoc signature for local testing and no Apple notarization. macOS may block it.
 

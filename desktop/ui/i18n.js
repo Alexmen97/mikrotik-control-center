@@ -28,7 +28,7 @@ const i18n = (() => {
     ['Nascondi barra laterale', 'Hide sidebar'], ['Mostra barra laterale', 'Show sidebar'],
     ['Sezioni', 'Sections'], ['Impostazioni', 'Settings'], ['Eventi', 'Events'],
     ['Cerca', 'Search'], ['Cerca dispositivi, client o sezioni', 'Search devices, clients or sections'],
-    ['Aggiorna dati demo', 'Refresh demo data'], ['Apri MikroTik Control Center', 'Open MikroTik Control Center'],
+    ['Aggiorna dati demo', 'Refresh demo data'], ['Apri MikroTik Control Center - Companion', 'Open MikroTik Control Center - Companion'],
     ['Indica l’indirizzo HTTPS della console, senza percorso o credenziali.', 'Enter the HTTPS address of the console without a path or credentials.'],
     ['Il certificato del server non è attendibile o la connessione TLS non è riuscita.', 'The server certificate is not trusted or the TLS connection failed.'],
     ['Certificato locale non valido. Verifica che sia autofirmato e in corso di validità.', 'Invalid local certificate. Check that it is self-signed and within its validity period.'],

@@ -6,7 +6,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>MikroTik Control Center</AssemblyName>
+    <AssemblyName>MikroTik Control Center - Companion</AssemblyName>
     <RootNamespace>ControlCenter</RootNamespace>
     <ApplicationIcon>ControlCenter.ico</ApplicationIcon>
     <Version>1.0.1</Version>

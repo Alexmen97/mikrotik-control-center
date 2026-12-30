@@ -34,8 +34,8 @@
     radial-gradient(ellipse at 0% 100%, #282eb6, transparent 60%),
     linear-gradient(152deg,#0d2883, #1063e6 63%, #133fb9);
 }
-.wordmark { padding: 40px 38px 0; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 680; letter-spacing: -.04em }
-.wordmark span { font-size: 16px; font-weight: 490; letter-spacing: -.01em; display: block; opacity: .9 }
+.wordmark { padding: 40px 38px 0; display: flex; align-items: center; gap: 14px; font-size: 21px; font-weight: 680; letter-spacing: -.04em }
+.wordmark span { font-size: 16px; font-weight: 540; letter-spacing: .01em; display: block; color: #b6f5ff; margin-top: 3px }
 .wordmark img { box-shadow: 0 7px 23px #09215b52, 0 0 0 1px #ffffff36; border-radius: 12px }
 .illustration {
   width: 100%;

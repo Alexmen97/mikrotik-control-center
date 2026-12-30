@@ -41,7 +41,7 @@ CONFIG
     exit 0
 fi
 
-app="$PWD/dist/MikroTik Control Center.app"
+app="$PWD/dist/MikroTik Control Center - Companion.app"
 contents="$app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources/ui"
 cp Info.plist "$contents/"

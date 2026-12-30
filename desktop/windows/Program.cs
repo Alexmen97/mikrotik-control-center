@@ -26,7 +26,7 @@ internal sealed class DesktopWindow : Form
 
     public DesktopWindow()
     {
-        Text = "MikroTik Control Center";
+        Text = "MikroTik Control Center - Companion";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleDimensions = new SizeF(96, 96);

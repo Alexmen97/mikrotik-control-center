@@ -99,7 +99,7 @@ struct LoginKeychain: CredentialStore {
 
     private func attributes(_ login: SavedLogin) throws -> [String: Any] {
         [
-            kSecAttrLabel as String: "MikroTik Control Center",
+            kSecAttrLabel as String: "MikroTik Control Center - Companion",
             kSecAttrGeneric as String: try JSONEncoder().encode(login.identity),
             kSecValueData as String: try JSONEncoder().encode(login)
         ]

@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 
 const desktop = path.join(__dirname, '..');
 const version = fs.readFileSync(path.join(desktop, 'windows/ControlCenter.csproj'), 'utf8').match(/<Version>([^<]+)<\/Version>/)[1];
-const exe = path.join(desktop, 'dist', version, 'Windows-x64', 'MikroTik Control Center.exe');
+const exe = path.join(desktop, 'dist', version, 'Windows-x64', 'MikroTik Control Center - Companion.exe');
 const bin = path.join(__dirname, 'bin');
 fs.mkdirSync(bin, {recursive:true});
 const profile = fs.mkdtempSync(path.join(bin, 'profile-'));

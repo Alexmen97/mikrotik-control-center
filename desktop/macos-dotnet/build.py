@@ -165,7 +165,7 @@ def build():
     info = plistlib.loads(INFO.read_bytes())
     output = args.output.resolve() if args.output else DESKTOP / "dist" / number
     output.mkdir(parents=True, exist_ok=True)
-    name = f"MikroTik-Control-Center-{number}-macOS-Universal.zip"
+    name = f"MikroTik-Control-Center-Companion-{number}-macOS-Universal.zip"
     # Stage into a new private directory so failed builds leave existing ZIPs intact.
     with tempfile.TemporaryDirectory(prefix="mac-build-", dir=output) as temp:
         stage = Path(temp)

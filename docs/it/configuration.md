@@ -75,7 +75,7 @@ Una nuova installazione ha un account, **admin** con la password **admin**. L'ac
 
 ## App desktop (BETA) {#desktop-app}
 
-L'app desktop permette di consultare in sola lettura i dati di un server già attivo. Nelle
+**MikroTik Control Center - Companion** permette di consultare in sola lettura i dati di un server già attivo. Nelle
 [release su GitHub](https://github.com/Alexmen97/mikrotik-control-center/releases) scegli la
 versione del tuo server. In **Assets** scarica lo ZIP per il tuo computer e il file che
 termina in `-SHA256SUMS.txt`. Gli archivi **Source code** e lo ZIP dei sorgenti servono
@@ -83,8 +83,8 @@ per compilare il software.
 
 | Suffisso dello ZIP | Requisiti | Dopo la verifica dello ZIP |
 |---|---|---|
-| `-Windows-x64.zip` | Windows x64 con [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) | Estrai lo ZIP e apri `MikroTik Control Center.exe`. |
-| `-macOS-Universal.zip` | macOS 13 o successivo su Intel o Apple Silicon | Estrai lo ZIP sul Mac, trascina `MikroTik Control Center.app` in **Applicazioni** e aprila. |
+| `-Windows-x64.zip` | Windows x64 con [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) | Estrai lo ZIP e apri `MikroTik Control Center - Companion.exe`. |
+| `-macOS-Universal.zip` | macOS 13 o successivo su Intel o Apple Silicon | Estrai lo ZIP sul Mac, trascina `MikroTik Control Center - Companion.app` in **Applicazioni** e aprila. |
 
 Prima di estrarre lo ZIP, esegui `Get-FileHash .\app.zip -Algorithm SHA256` in PowerShell
 o `shasum -a 256 app.zip` nel Terminale dalla cartella dei download. Sostituisci `app.zip`

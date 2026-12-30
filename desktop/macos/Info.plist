@@ -11,7 +11,9 @@
     <key>CFBundleIdentifier</key>
     <string>io.github.alexmen97.mikrotik-control-center</string>
     <key>CFBundleName</key>
-    <string>MikroTik Control Center</string>
+    <string>MikroTik Control Center - Companion</string>
+    <key>CFBundleDisplayName</key>
+    <string>MikroTik Control Center - Companion</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

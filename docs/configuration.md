@@ -94,7 +94,7 @@ the same prompt at its next login.
 
 ## Desktop app (BETA) {#desktop-app}
 
-The desktop app gives you read-only access to a running server. On
+**MikroTik Control Center - Companion** gives you read-only access to a running server. On
 [GitHub Releases](https://github.com/Alexmen97/mikrotik-control-center/releases), open the
 release matching your server version. Under **Assets**, download the ZIP for your computer
 and the file ending in `-SHA256SUMS.txt`. The **Source code** archives and the source ZIP
@@ -102,8 +102,8 @@ are for building the software yourself.
 
 | ZIP filename ending | Requirements | After verifying the ZIP |
 |---|---|---|
-| `-Windows-x64.zip` | Windows x64 with [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) | Extract the ZIP and open `MikroTik Control Center.exe`. |
-| `-macOS-Universal.zip` | macOS 13 or later on Intel or Apple Silicon | Extract the ZIP on your Mac, drag `MikroTik Control Center.app` to **Applications** and open it. |
+| `-Windows-x64.zip` | Windows x64 with [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) | Extract the ZIP and open `MikroTik Control Center - Companion.exe`. |
+| `-macOS-Universal.zip` | macOS 13 or later on Intel or Apple Silicon | Extract the ZIP on your Mac, drag `MikroTik Control Center - Companion.app` to **Applications** and open it. |
 
 Before extracting, run `Get-FileHash .\app.zip -Algorithm SHA256` in PowerShell or
 `shasum -a 256 app.zip` in Terminal from the download folder. Replace `app.zip` with the

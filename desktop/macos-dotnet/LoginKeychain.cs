@@ -78,7 +78,7 @@ internal sealed class LoginKeychain : ILoginKeychain
 
         internal void Credentials(byte[] metadata, byte[] secret)
         {
-            Text("kSecAttrLabel", "MikroTik Control Center");
+            Text("kSecAttrLabel", "MikroTik Control Center - Companion");
             SetOwned("kSecAttrGeneric", CFDataCreate(0, metadata, metadata.Length));
             SetOwned("kSecValueData", CFDataCreate(0, secret, secret.Length));
         }

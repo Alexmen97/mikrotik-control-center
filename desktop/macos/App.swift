@@ -118,7 +118,7 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             backing: .buffered, defer: false
         )
         self.window = window
-        window.title = "MikroTik Control Center"
+        window.title = "MikroTik Control Center - Companion"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.minSize = NSSize(width: 960, height: 660)
@@ -173,7 +173,7 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             return menu
         }
 
-        let title = "MikroTik Control Center"
+        let title = "MikroTik Control Center - Companion"
         let app = menu(title)
         let about = app.addItem(withTitle: text("Informazioni su ", "About ") + title, action: #selector(App.showDesktopAbout(_:)), keyEquivalent: "")
         about.target = NSApp.delegate

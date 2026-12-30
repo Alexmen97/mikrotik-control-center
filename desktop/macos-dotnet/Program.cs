@@ -9,7 +9,7 @@ namespace ControlCenter;
 
 internal static class Program
 {
-    const string Title = "MikroTik Control Center";
+    const string Title = "MikroTik Control Center - Companion";
     const string ThemeKey = "theme";
     const string LanguageKey = "language";
     static readonly byte[] Ok = """{"status":200,"data":null}"""u8.ToArray();

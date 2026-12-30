@@ -12,7 +12,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 DESKTOP = HERE.parent
-APP = "MikroTik Control Center"
+APP = "MikroTik Control Center - Companion"
 
 
 def package_dir(assets, name):
@@ -90,7 +90,7 @@ def package(output):
 
     output = output or release
     output.mkdir(parents=True, exist_ok=True)
-    target = output / f"MikroTik-Control-Center-{version}-Windows-x64.zip"
+    target = output / f"MikroTik-Control-Center-Companion-{version}-Windows-x64.zip"
     # Never replace a previous ZIP with a partial or unverified archive.
     with tempfile.TemporaryDirectory(dir=output) as temp:
         staged = Path(temp) / target.name

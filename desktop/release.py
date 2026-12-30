@@ -18,10 +18,10 @@ def prepare(directory):
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected a stable server version")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    prefix = f"MikroTik-Control-Center-{version}-"
+    prefix = f"MikroTik-Control-Center-Companion-{version}-"
     windows, mac, sources, sums = [directory / (prefix + suffix) for suffix in
                                    ("Windows-x64.zip", "macOS-Universal.zip", "sorgenti.zip", "SHA256SUMS.txt")]
-    name = "MikroTik Control Center"
+    name = "MikroTik Control Center - Companion"
     with ZipFile(windows) as win, ZipFile(mac) as app:
         if win.testzip() or app.testzip():
             raise ValueError("Corrupt desktop archive")
@@ -48,7 +48,7 @@ def prepare(directory):
     print(f"""
 ---
 
-## Desktop v{version} BETA
+## MikroTik Control Center - Companion v{version} BETA
 
 [Windows x64]({download}/{windows.name}) · [macOS Universal]({download}/{mac.name}) · [Sorgenti / Source]({download}/{sources.name}) · [SHA-256]({download}/{sums.name})
 

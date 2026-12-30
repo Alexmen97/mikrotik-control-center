@@ -29,6 +29,13 @@ jobs:
           # Full history and tags: the check below asks whether this version has
           # already been released, which needs both.
           fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Check release tag and desktop build inputs
         id: v
@@ -55,6 +62,8 @@ jobs:
             fi
           fi
           if [ "$GITHUB_REF" = refs/heads/main ]; then
+            npm ci --prefix frontend --ignore-scripts --no-audit --no-fund
+            node desktop/build-topology.cjs --check
             node --test desktop/model.test.cjs desktop/version.test.cjs
             echo "desktop=true" >> "$GITHUB_OUTPUT"
           fi
@@ -93,7 +102,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-${{ runner.os }}
-          path: desktop/dist/${{ needs.prepare.outputs.version }}/MikroTik-Control-Center-*.zip
+          path: desktop/dist/${{ needs.prepare.outputs.version }}/MikroTik-Control-Center-Companion-*.zip
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -151,7 +160,7 @@ jobs:
           TAG="v$VERSION"
           FILES=()
           if [ "$GITHUB_REF" = refs/heads/main ]; then
-            PREFIX="desktop/dist/release/MikroTik-Control-Center-$VERSION"
+            PREFIX="desktop/dist/release/MikroTik-Control-Center-Companion-$VERSION"
             FILES=("$PREFIX-Windows-x64.zip" "$PREFIX-macOS-Universal.zip" "$PREFIX-sorgenti.zip" "$PREFIX-SHA256SUMS.txt")
           fi
           # Betas are marked pre-release so nobody is pointed at one by accident.
