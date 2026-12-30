@@ -14,11 +14,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      unchanged: ${{ steps.v.outputs.unchanged }}
+      desktop: ${{ steps.v.outputs.desktop }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,10 +30,13 @@ jobs:
           # already been released, which needs both.
           fetch-depth: 0
 
-      - name: Read version, and stop if it is already released
+      - name: Check release tag and desktop build inputs
         id: v
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
           VERSION=$(node -p "require('./frontend/package.json').version")
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+(\.[0-9]+)?)?$ ]] || exit 1
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           # Asking "does a tag for this version exist?" rather than "did the
           # version change since the previous commit?".
@@ -42,12 +49,78 @@ jobs:
           if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
             echo "unchanged=true" >> "$GITHUB_OUTPUT"
             echo "v$VERSION is already tagged — nothing to release."
+            # Test a desktop change without editing an existing release.
+            if [ -n "$BEFORE" ] && git diff --quiet "$BEFORE" HEAD -- desktop .github/workflows/release.yml; then
+              exit 0
+            fi
+          fi
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            node --test desktop/model.test.cjs desktop/version.test.cjs
+            echo "desktop=true" >> "$GITHUB_OUTPUT"
           fi
 
+  desktop:
+    needs: prepare
+    if: needs.prepare.outputs.desktop == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test and package Windows x64
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./desktop/windows/build.ps1 -Test
+          ./desktop/windows/build.ps1
+          python desktop/windows/package.py
+      - name: Test and package macOS Universal
+        if: runner.os == 'macOS'
+        run: |
+          dotnet run --project desktop/macos-dotnet-tests/StoreTests.csproj -c Release
+          python desktop/macos-dotnet/build.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-${{ runner.os }}
+          path: desktop/dist/${{ needs.prepare.outputs.version }}/MikroTik-Control-Center-*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: [prepare, desktop]
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.unchanged != 'true' &&
+      ((github.ref == 'refs/heads/main' && needs.desktop.result == 'success') || github.ref == 'refs/heads/dev')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: github.ref == 'refs/heads/main'
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: desktop/dist/release
+
       - name: Compose notes from the commit that shipped it
-        if: steps.v.outputs.unchanged != 'true'
-        env:
-          VERSION: ${{ steps.v.outputs.version }}
         run: |
           # Written to a file rather than passed through a step output. Commit
           # messages here routinely contain backticks, and interpolating one into
@@ -67,20 +140,26 @@ jobs:
             printf -- "- ${BT}%s-nginx:%s${BT}\n\n" "$IMG" "$VERSION"
             printf 'Documentation: https://github.com/Alexmen97/mikrotik-control-center#installazione\n'
           } > /tmp/release-notes.md
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            python3 desktop/release.py desktop/dist/release >> /tmp/release-notes.md
+          fi
 
       - name: Publish
-        if: steps.v.outputs.unchanged != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.v.outputs.version }}
         run: |
           TAG="v$VERSION"
+          FILES=()
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            PREFIX="desktop/dist/release/MikroTik-Control-Center-$VERSION"
+            FILES=("$PREFIX-Windows-x64.zip" "$PREFIX-macOS-Universal.zip" "$PREFIX-sorgenti.zip" "$PREFIX-SHA256SUMS.txt")
+          fi
           # Betas are marked pre-release so nobody is pointed at one by accident.
           PRERELEASE=""
           case "$TAG" in *beta*|*alpha*|*rc*) PRERELEASE="--prerelease" ;; esac
           # --target: without it GitHub tags the default branch (main), so
           # every beta was tagged on a main commit.
-          gh release create "$TAG" \
+          gh release create "$TAG" "${FILES[@]}" \
             --target "$GITHUB_SHA" \
             --title "$TAG" \
             --notes-file /tmp/release-notes.md \

@@ -26,18 +26,49 @@ env:
   FRONTEND_IMAGE: ghcr.io/alexmen97/mikrotik-control-center-frontend
 
 jobs:
-  publish-backend:
-    name: Build & Push Backend
+  server-changes:
+    name: Check whether the released server changed
     runs-on: ubuntu-latest
-    # Only a push to this repository publishes. CI also runs for pull requests,
-    # and workflow_run's branch filter matches the PR's own branch name, so a
-    # fork's branch called main or dev passed it and its code was built, pushed
-    # and signed here (GHSA-pqxc-8r9j-p5pg).
+    # Never publish a pull request, including a fork's branch named main.
+    # Both privileged image jobs require this job to succeed.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
+    permissions:
+      contents: read
+    outputs:
+      unchanged: ${{ steps.check.outputs.unchanged }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Keep existing images for desktop and documentation updates
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main'
+        id: check
+        run: |
+          TAG="refs/tags/v$(node -p "require('./backend/package.json').version")"
+          # Always build the release commit itself. Check the entire range so
+          # a batch of commits or a server fix followed by docs is never lost.
+          if git rev-parse -q --verify "$TAG" >/dev/null &&
+             git merge-base --is-ancestor "$TAG" HEAD &&
+             [ "$(git rev-parse "$TAG^{commit}")" != "$(git rev-parse HEAD)" ]; then
+            CHANGED=$(git rev-list -1 "$TAG..HEAD" -- . ':!desktop/**' ':!docs/**' \
+                ':!.github/workflows/release.yml' ':!.github/workflows/publish.yml')
+            if [ -z "$CHANGED" ]; then
+              echo 'unchanged=true' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+  publish-backend:
+    name: Build & Push Backend
+    runs-on: ubuntu-latest
+    needs: server-changes
+    if: needs.server-changes.outputs.unchanged != 'true'
     permissions:
       contents: read
       packages: write
@@ -148,15 +179,8 @@ jobs:
   publish-nginx:
     name: Build & Push Nginx (Frontend)
     runs-on: ubuntu-latest
-    # Only a push to this repository publishes. CI also runs for pull requests,
-    # and workflow_run's branch filter matches the PR's own branch name, so a
-    # fork's branch called main or dev passed it and its code was built, pushed
-    # and signed here (GHSA-pqxc-8r9j-p5pg).
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
+    needs: server-changes
+    if: needs.server-changes.outputs.unchanged != 'true'
     permissions:
       contents: read
       packages: write
