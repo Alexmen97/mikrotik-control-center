@@ -2,7 +2,7 @@
 <h1 align="center">MikroTik Control Center</h1>
 
 <p align="center">
-  <strong>Monitora router, switch e access point MikroTik da un’unica console web sul tuo server.</strong>
+  <strong>Monitora router, switch e access point MikroTik dalla console web sul tuo server o con Companion per Windows e macOS.</strong>
 </p>
 
 <p align="center">
@@ -14,6 +14,7 @@
 <p align="center">
   <a href="#installazione">Installazione</a> ·
   <a href="#novità-della-v101">Novità</a> ·
+  <a href="#companion">Companion</a> ·
   <a href="#schermate">Schermate</a> ·
   Documentazione <a href="https://alexmen97.github.io/mikrotik-control-center/latest/it/">Italiano</a> / <a href="https://alexmen97.github.io/mikrotik-control-center/latest/">English</a> ·
   <a href="https://github.com/Alexmen97/mikrotik-control-center/issues">Segnalazioni</a>
@@ -41,9 +42,27 @@ If you close the tab during a change, Change Guard keeps the device locked until
 - **Backup** — Pianifica i salvataggi dei dispositivi, confronta le configurazioni e salva anche le impostazioni della console. [Backup della piattaforma](docs/platform-backup.md)
 - **Avvisi** — Ricevi notifiche via email, Telegram, Slack, Discord, ntfy o Gotify.
 
+## Companion
+
+**MikroTik Control Center - Companion** è l’app desktop in **BETA** per **Windows x64** e **macOS Universal** (Apple Silicon e Intel). Si collega in sola lettura al tuo server tramite HTTPS. Panoramica e Traffico si aggiornano automaticamente ogni 10 secondi. Dalla mappa animata puoi seguire i collegamenti e aprire i dettagli dei dispositivi.
+
+**[Scarica Companion e il server dalla stessa release](https://github.com/Alexmen97/mikrotik-control-center/releases)** · [Guida in italiano](https://alexmen97.github.io/mikrotik-control-center/latest/it/configuration/#desktop-app) · [Sorgenti](desktop/)
+
+Scegli la versione del tuo server e scarica lo ZIP per il tuo computer dalla sezione **Assets**. Per provare l’app senza server o credenziali, scegli **Esplora la demo offline**. Puoi cambiare lingua e scegliere il tema chiaro, scuro o di sistema.
+
+**English** — Companion is a read-only desktop app for Windows x64 and macOS Universal. Select your server version on the [releases page](https://github.com/Alexmen97/mikrotik-control-center/releases) and download the ZIP for your computer. Choose **English** on the sign-in screen, then **Explore the offline demo** to try the app without a server. [Getting started](https://alexmen97.github.io/mikrotik-control-center/latest/configuration/#desktop-app)
+
+Le schermate mostrano Companion v1.0.1 BETA su Windows con dati simulati. Apri un’immagine per vederla a dimensione intera.
+
+| Accesso e demo offline | Panoramica della rete |
+|:---:|:---:|
+| ![Accesso a Companion e scelta della lingua](.github/images/Companion-Login.png) | ![Panoramica di Companion in tema scuro con stato della rete e traffico WAN](.github/images/Companion-Overview.png) |
+| **Topologia della rete** | **Traffico WAN** |
+| ![Mappa di Companion con gateway, switch e access point](.github/images/Companion-Topology.png) | ![Grafico di download e upload con medie, picchi e latenza in Companion](.github/images/Companion-Traffic.png) |
+
 ## Schermate
 
-Le schermate mostrano MikroTik Control Center v1.0.0 in italiano con dati dimostrativi. Puoi scegliere italiano o inglese dalla pagina di accesso e dalla barra superiore. Il browser ricorda la lingua scelta.
+Le schermate della console web mostrano MikroTik Control Center v1.0.0 in italiano con dati dimostrativi. Puoi scegliere italiano o inglese dalla pagina di accesso e dalla barra superiore. Il browser ricorda la lingua scelta.
 
 ![Dashboard con stato della rete e dei dispositivi](.github/images/Dashboard.png)
 
