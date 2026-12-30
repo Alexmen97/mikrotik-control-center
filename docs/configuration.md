@@ -92,6 +92,32 @@ still accept the old one. The login page shows the
 default credentials only until then. An existing install still using admin/admin gets
 the same prompt at its next login.
 
+## Desktop app (BETA) {#desktop-app}
+
+The desktop app gives you read-only access to a running server. On
+[GitHub Releases](https://github.com/Alexmen97/mikrotik-control-center/releases), open the
+release matching your server version. Under **Assets**, download the ZIP for your computer
+and the file ending in `-SHA256SUMS.txt`. The **Source code** archives and the source ZIP
+are for building the software yourself.
+
+| ZIP filename ending | Requirements | After verifying the ZIP |
+|---|---|---|
+| `-Windows-x64.zip` | Windows x64 with [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) | Extract the ZIP and open `MikroTik Control Center.exe`. |
+| `-macOS-Universal.zip` | macOS 13 or later on Intel or Apple Silicon | Extract the ZIP on your Mac, drag `MikroTik Control Center.app` to **Applications** and open it. |
+
+Before extracting, run `Get-FileHash .\app.zip -Algorithm SHA256` in PowerShell or
+`shasum -a 256 app.zip` in Terminal from the download folder. Replace `app.zip` with the
+actual filename. **Stop if the hash differs** from the entry for that ZIP in the text file.
+
+The hash checks file integrity. It cannot verify the publisher. The Windows app is unsigned.
+The Mac app has an ad hoc signature and lacks both a Developer ID signature and Apple
+notarization. If your system blocks the app, keep its protections enabled and use the web console.
+
+Choose **Explore the offline demo** to try the app without credentials. To connect, enter
+the server's HTTPS address and use your console account. For a self-signed certificate,
+select **Use local certificate** and check the full SHA-256 fingerprint with your server
+administrator before selecting **Trust and sign in**.
+
 ## Time display
 
 Times show in 24-hour format unless you choose otherwise, in **Settings → General → Time

@@ -73,6 +73,34 @@ Prima di 0.24.51 la password del database faceva parte di una connessione URL, q
 
 Una nuova installazione ha un account, **admin** con la password **admin**. L'accesso con esso va direttamente a una pagina che chiede una nuova password (almeno 10 caratteri e al massimo 72 byte, con una lettera e un numero); nient'altro funziona fino a quando non è impostato. Il limite di 72 byte è di bcrypt: ignora tutto più a lungo, quindi una password più lunga cambiata solo alla fine accetterebbe ancora quella vecchia. La pagina di login mostra le credenziali di default solo fino ad allora. Un'installazione esistente ancora utilizzando admin/admin ottiene lo stesso prompt al suo prossimo login.
 
+## App desktop (BETA) {#desktop-app}
+
+L'app desktop permette di consultare in sola lettura i dati di un server già attivo. Nelle
+[release su GitHub](https://github.com/Alexmen97/mikrotik-control-center/releases) scegli la
+versione del tuo server. In **Assets** scarica lo ZIP per il tuo computer e il file che
+termina in `-SHA256SUMS.txt`. Gli archivi **Source code** e lo ZIP dei sorgenti servono
+per compilare il software.
+
+| Suffisso dello ZIP | Requisiti | Dopo la verifica dello ZIP |
+|---|---|---|
+| `-Windows-x64.zip` | Windows x64 con [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download) | Estrai lo ZIP e apri `MikroTik Control Center.exe`. |
+| `-macOS-Universal.zip` | macOS 13 o successivo su Intel o Apple Silicon | Estrai lo ZIP sul Mac, trascina `MikroTik Control Center.app` in **Applicazioni** e aprila. |
+
+Prima di estrarre lo ZIP, esegui `Get-FileHash .\app.zip -Algorithm SHA256` in PowerShell
+o `shasum -a 256 app.zip` nel Terminale dalla cartella dei download. Sostituisci `app.zip`
+con il nome del file scaricato. **Fermati se l'hash è diverso** da quello indicato per lo
+stesso ZIP nel file di testo.
+
+L'hash verifica l'integrità del file. Da solo non identifica l'autore. L'app per Windows è
+priva di firma digitale. L'app per Mac ha solo una firma ad hoc. Manca la firma Developer ID
+e Apple non ha notarizzato l'app. Se il sistema blocca l'apertura, lascia attive le
+protezioni e usa la console web.
+
+Scegli **Esplora la demo offline** per provare l'app senza credenziali. Per collegarti,
+inserisci l'indirizzo HTTPS del server e usa il tuo account della console. Per un certificato
+autofirmato, seleziona **Usa certificato locale** e verifica l'intera impronta SHA-256
+con l'amministratore del server prima di scegliere **Fidati e accedi**.
+
 ## Visualizzazione del tempo {#time-display}
 
 I tempi mostrano in formato 24 ore a meno che non si sceglie altrimenti, in **Impostazioni → Generale → Formato del tempo**.
