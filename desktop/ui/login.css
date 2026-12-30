@@ -1,0 +1,220 @@
+/* The browser preview and both desktop hosts use the same local UI. */
+.windows .collapsed header { padding-left: var(--pad) }
+.windows .titlebar { min-height: 36px; margin-top: 6px }
+#welcome {
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(ellipse at 10% 12%, #93c8ff40, transparent 55%),
+    radial-gradient(ellipse at 95% 100%, #9696fc25, transparent 55%), var(--bg);
+}
+.credentials {
+  width: min(912px, 100%);
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: 536px;
+  border-radius: 24px;
+  background: var(--panel);
+  overflow: hidden;
+  border: 1px solid #6c7f9e29;
+  box-shadow: 0 25px 65px #283e771c, 0 3px 8px #11284c0b;
+}
+.identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 95% 38%, #50cdff73, transparent 65%),
+    radial-gradient(ellipse at 0% 100%, #282eb6, transparent 60%),
+    linear-gradient(152deg,#0d2883, #1063e6 63%, #133fb9);
+}
+.wordmark { padding: 40px 38px 0; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 680; letter-spacing: -.04em }
+.wordmark span { font-size: 16px; font-weight: 490; letter-spacing: -.01em; display: block; opacity: .9 }
+.wordmark img { box-shadow: 0 7px 23px #09215b52, 0 0 0 1px #ffffff36; border-radius: 12px }
+.illustration {
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  margin-block: 34px;
+  -webkit-mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+}
+.edition { margin: 0 38px 30px; color: #e2efff; font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.beta { display: inline-block; font-size: 10px; font-weight: 690; letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; background: var(--fill); color: var(--accent); margin-left: 4px; vertical-align: 1px }
+.edition .beta { color: white; background: #ffffff25; border: 1px solid #ffffff47 }
+.language-select {
+  /* The default WebKit menu button paints its own opaque system background. */
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--text);
+  background-color: var(--toolbar);
+  background-image: linear-gradient(45deg, transparent 49%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 51%);
+  background-position: right 14px center, right 10px center;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  padding: 7px 29px 7px 11px;
+  font: inherit;
+  font-weight: 540;
+}
+.edition .language-select { border-color: #ffffff57; color: white; background-color: #ffffff14 }
+.edition .language-select:hover { background-color: #ffffff25 }
+.language-select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+@media (forced-colors: active) {
+  .language-select { appearance: auto; background-image: none; padding-right: 8px }
+}
+.language-select option { background: var(--panel); color: var(--text) }
+#language-warning { position: fixed; bottom: 8px; right: 12px; max-width: 90vw; padding: 8px 12px; border-radius: 8px; color: var(--text); background: var(--panel); box-shadow: var(--shadow) }
+#login { align-self: center; padding: 44px clamp(36px,4.6vw,66px) }
+#login-title { font-size: 26px; letter-spacing: -.04em }
+#login-hint { font-size: 13px; margin: 6px 0 27px; color: var(--muted) }
+#login label { display: block; color: var(--soft); font-size: 13px; font-weight: 570; margin: 17px 0 7px }
+.server-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px }
+#login .server-label label { margin: 0 }
+#forget-server { color: var(--accent); font-size: 12px; font-weight: 550; padding: 2px 0 }
+#forget-server:hover { text-decoration: underline }
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 3px #16234205;
+  background: var(--toolbar);
+}
+.field input { flex: 1; min-width: 0; height: 42px; outline: none; font-size: 14px }
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #127cff17 }
+.field .icon { width: 17px; color: var(--muted) }
+.field input::placeholder { color: var(--muted); opacity: .8 }
+#login .check-option { display: flex; align-items: center; gap: 8px; margin: 11px 0 0; cursor: pointer; font-weight: 490 }
+.check-option input { accent-color: var(--accent); margin: 0; height: 16px; width: 16px; cursor: pointer }
+#login .check-option:has(#auto-login:disabled) { color: var(--muted); cursor: default }
+#password[data-saved]::placeholder { color: var(--soft); opacity: 1 }
+#cert-info {
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 11px 13px;
+  background: var(--fill);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  margin-top: 9px;
+}
+#fingerprint { display: block; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace,Consolas,monospace; margin: 6px 0 }
+#login:has(#local-cert:checked) { padding-block: 27px }
+#login:has(#local-cert:checked) #login-hint { margin-bottom: 12px }
+@media (max-height: 750px) {
+  #login:has(#local-cert:checked) { padding-block: 20px }
+  #login:has(#local-cert:checked) label { margin-top: 10px }
+  #login:has(#local-cert:checked) .primary { margin-top: 14px }
+  #login:has(#local-cert:checked) .field input { height: 37px }
+  #login:has(#local-cert:checked) #cert-info { padding-block: 8px }
+  #login:has(#local-cert:checked) #login-hint { display: none }
+}
+#otp { font-size: 19px; letter-spacing: .36em; text-align: center }
+#reveal { color: var(--accent); font-weight: 500; font-size: 12px }
+#login-error, #notice {
+  background: #e48a161a;
+  border: 1px solid #e48a164d;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#notice { margin: var(--gap) var(--pad) 0 }
+#login .primary { margin-top: 25px; padding: 12px }
+.secondary {
+  width: 100%;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+  padding: 11px 8px;
+  margin-top: 11px;
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+}
+.secondary:hover { background: var(--hover) }
+.primary:hover { background: #0067d9 }
+button:disabled, input:disabled { opacity: .62; cursor: default }
+#session-name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#demo > span:nth-child(2) { min-width: 0 }
+#demo .dot { flex: none }
+#refresh:disabled .icon { animation: refresh 1s linear infinite }
+@keyframes refresh { to { transform: rotate(360deg) } }
+@media (max-width: 740px) {
+  #welcome { padding: 16px }
+  .credentials { grid-template-columns: 1fr; max-width: 440px }
+  .illustration { display: none }
+  .edition { margin: 0 28px 16px }
+  .wordmark { padding: 20px 30px }
+  #login { padding: 28px }
+}
+@media (max-height: 720px) {
+  #login { padding-block: 26px }
+  #welcome { padding-block: 15px }
+  #login-hint { margin-bottom: 15px }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate the artwork inside each positioned group so its SVG transform stays intact. */
+  .network-nodes > g:nth-child(2) { --arrival: 140ms }
+  .network-nodes > g:nth-child(3) { --arrival: 210ms }
+  .network-nodes > g:nth-child(4) { --arrival: 280ms }
+  .network-nodes > g > use {
+    animation: network-arrive 450ms cubic-bezier(.2,.7,.25,1) var(--arrival, 0ms) backwards;
+  }
+  @keyframes network-arrive {
+    from { opacity: 0; transform: translateY(7px) }
+  }
+
+  /* Two short waves, then the illustration rests. The dash period is 256 SVG units.
+     Keep offsets positive for WebKit, with a shorter run for the centre branch. */
+  .network-signals { opacity: 1; filter: drop-shadow(0 0 4px #38ffe6) }
+  .network-signals path { opacity: 0; animation: network-packet 2.2s linear 540ms 2 }
+  .network-signals path:nth-child(2) { --end-offset: 180; animation-delay: 810ms }
+  .network-signals path:nth-child(3) { animation-delay: 990ms }
+  @keyframes network-packet {
+    from { stroke-dashoffset: 270; opacity: 0 }
+    5%, 34% { opacity: 1 }
+    40%, to { stroke-dashoffset: var(--end-offset, 56); opacity: 0 }
+  }
+
+  /* The delay avoids flashing a progress indicator during a fast local profile lookup. */
+  #submit:disabled { position: relative; overflow: hidden }
+  #submit:disabled::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, white, transparent);
+    animation: login-sending 1.15s ease-in-out 180ms infinite backwards;
+  }
+  @keyframes login-sending {
+    from { transform: translateX(-100%) }
+    to { transform: translateX(250%) }
+  }
+  #challenge:not([hidden]) label, #cert-info:not([hidden]), #login-error:not([hidden]) {
+    animation: login-reveal 220ms ease-out;
+  }
+  @keyframes login-reveal {
+    from { opacity: .25 }
+  }
+  #challenge .field:focus-within { animation: otp-ready 600ms ease-out }
+  @keyframes otp-ready {
+    from { box-shadow: 0 0 0 6px #127cff40 }
+  }
+}

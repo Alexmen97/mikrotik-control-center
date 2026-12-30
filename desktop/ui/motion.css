@@ -1,0 +1,306 @@
+/* Only decorate the current view. All controls and values are usable from the
+   first frame, and switching the OS preference stops animations mid-flight. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(.2,.8,.2,1);
+    --glide: cubic-bezier(.25,.65,.3,1);
+  }
+
+  /* Give the overview a reading order: metrics, charts, inventory. */
+  main[data-motion=enter] > :is(.card, .panels),
+  main[data-motion=enter] .stat:nth-child(-n+4) {
+    animation: arrive 290ms var(--settle) var(--wait,0ms) backwards;
+  }
+  .stat:nth-child(2) { --wait: 32ms }
+  .stat:nth-child(3) { --wait: 64ms }
+  .stat:nth-child(4) { --wait: 96ms }
+  .panels { --wait: 85ms }
+  .stats ~ .list { --wait: 130ms }
+  @keyframes arrive {
+    from { opacity: .14; transform: translateY(10px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+  /* Match the first keyframe while waiting for the visibility observer. */
+  .reveal-rows > .row:not(.row-in, .row-seen) {
+    opacity: .22; transform: translateX(-6px);
+  }
+  .reveal-rows > .row-in {
+    animation: item-in 260ms var(--settle) var(--row-delay,0ms) backwards;
+  }
+  @keyframes item-in { from { opacity: .22; transform: translateX(-6px) } }
+
+  main[data-motion=enter] .bars i {
+    transform-origin: bottom;
+    animation: bar-in 360ms var(--settle) 100ms backwards;
+  }
+  main[data-motion=enter] .bars i:nth-child(2) { animation-delay: 130ms }
+  main[data-motion=enter] .bars i:nth-child(3) { animation-delay: 160ms }
+  main[data-motion=enter] .bars i:nth-child(4) { animation-delay: 190ms }
+  main[data-motion=enter] .bars i:nth-child(5) { animation-delay: 220ms }
+  main[data-motion=enter] .bars i:nth-child(6) { animation-delay: 250ms }
+  main[data-motion=enter] .bars i:nth-child(7) { animation-delay: 280ms }
+  main[data-motion=enter] .bars i:nth-child(8) { animation-delay: 310ms }
+  @keyframes bar-in { from { transform: scaleY(.1); opacity: .2 } }
+  main[data-motion=enter] .spark { animation: trace 490ms var(--glide) var(--wait) backwards }
+
+  /* Reveal the original SVG without distorting any of its samples. */
+  .tracing { --sweep: 520ms }
+  .tracing > svg { animation: trace var(--sweep) cubic-bezier(.24,.48,.42,1) backwards }
+  @keyframes trace {
+    from { clip-path: inset(-4px 100% -4px -4px) }
+    to { clip-path: inset(-4px -4px -4px -4px) }
+  }
+  .tracing .end {
+    animation: endpoint 235ms var(--settle) calc(var(--sweep) - 48ms) backwards;
+  }
+  @keyframes endpoint {
+    from { transform: translate(50%,50%) scale(.1); opacity: 0 }
+    55% { transform: translate(50%,50%) scale(1.3); opacity: 1 }
+  }
+  .end::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 1.5px solid var(--series);
+    opacity: 0;
+  }
+  .tracing .end::after { animation: signal 620ms ease-out var(--sweep) }
+  .traffic-status[data-state=active]::before { animation: checked 850ms ease-out }
+  @keyframes checked {
+    from { box-shadow: 0 0 0 0 #28be8266 }
+    to { box-shadow: 0 0 0 6px #28be8200 }
+  }
+  @keyframes signal {
+    from { opacity: .65; transform: scale(.9) }
+    to { opacity: 0; transform: scale(2.9) }
+  }
+  main[data-motion=update] .rates b, main[data-motion=update] .stat-body strong {
+    animation: highlight 550ms ease-out;
+  }
+  @keyframes highlight { from { color: var(--series, var(--color)) } }
+
+  /* Follow the depth of the tree and draw its connections only on entry. */
+  .tree { --start: 95ms }
+  .children { --start: 215ms }
+  .children .children { --start: 335ms }
+  .children .children .children { --start: 455ms }
+  main[data-motion=enter] .node { animation: node-in 260ms var(--settle) var(--start) backwards }
+  @keyframes node-in {
+    from { opacity: 0; transform: translateY(-4px) scale(.92) }
+    65% { opacity: 1; transform: scale(1.025) }
+  }
+  main[data-motion=enter] .children::before,
+  main[data-motion=enter] .children > .branch::before,
+  main[data-motion=enter] .children > .branch::after {
+    animation: draw-link 170ms var(--glide) calc(var(--start) - 95ms) backwards;
+    transform-origin: top;
+  }
+  @keyframes draw-link { from { opacity: 0; transform: scaleY(0) } }
+  .topology .node .dot:not(.offline,.unknown)::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--green);
+    border-radius: 50%;
+    opacity: 0;
+    animation: map-beacon 4.8s ease-out calc(var(--start) + 115ms) infinite;
+  }
+  @keyframes map-beacon {
+    0% { opacity: .8; transform: scale(.85) }
+    24%, 100% { opacity: 0; transform: scale(2.2) }
+  }
+  .map-motion { display: grid }
+  .map-lines .map-flow {
+    display: inline;
+    stroke: #0876f3;
+    stroke-width: 3;
+    stroke-dasharray: 14 216;
+    animation: map-stream 3.6s linear var(--phase) infinite;
+  }
+  :root[data-theme=dark] .map-lines .map-flow { stroke: #51dfff }
+  .map-lines .map-flow.on-route { stroke: #17ded0; stroke-width: 4 }
+  :root[data-theme=dark] .map-lines .map-flow.on-route { stroke: #8dfff0 }
+  .map-lines:has(.on-route) .map-flow:not(.on-route) { opacity: .25 }
+  @keyframes map-stream { from { stroke-dashoffset: 14 } to { stroke-dashoffset: -216 } }
+  .map-lines .map-route, .map-lines .map-extra, .map-lines .map-flow { transition: opacity 150ms ease }
+  .topology .node b { transition: color 140ms }
+  .topology .node:is(:hover, :focus-visible) .device { animation: map-lift 440ms var(--settle) }
+  @keyframes map-lift {
+    42% { transform: translateY(-2px) scale(1.09) }
+    72% { transform: translateY(1px) scale(1.02) }
+  }
+  .topology:is([data-paused],[data-offscreen]) .map-flow,
+  .topology:is([data-paused],[data-offscreen]) .node .dot::after,
+  body:has(dialog[open]) .map-flow, body:has(dialog[open]) .topology .node .dot::after { animation-play-state: paused }
+  main[data-map-stale] .map-flow, main[data-map-stale] .node .dot::after { display: none }
+  .topology[data-paused] .node .device { animation: none }
+  main[data-motion=enter] .map-lines {
+    animation: connect 420ms ease-out 90ms backwards;
+  }
+  @keyframes connect { from { opacity: 0 } }
+
+  /* Keep the search overlay above cards throughout their entrance. */
+  header { position: relative; z-index: 1 }
+  #toast { z-index: 2; transform: translate(-50%,8px); transition: opacity .16s, transform .2s var(--settle) }
+  #toast.visible { transform: translate(-50%,0) }
+  #results:not([hidden]), #notice:not([hidden]) { animation: unfold 165ms var(--settle) }
+  @keyframes unfold { from { opacity: 0; transform: translateY(-5px) } }
+  dialog[open] { animation: open-detail 230ms var(--settle) }
+  dialog[open]::backdrop { animation: veil 190ms ease-out }
+  dialog[open] .detail > :first-child { animation: unpack 320ms var(--settle) 45ms backwards }
+  @keyframes open-detail { from { opacity: .2; transform: translateY(12px) scale(.965) } }
+  @keyframes veil { from { opacity: 0 } }
+  @keyframes unpack {
+    from { opacity: .3; transform: scale(.82) }
+    65% { transform: scale(1.035) }
+    to { opacity: 1; transform: scale(1) }
+  }
+
+  /* Move the segment's highlight independently from its label. */
+  .segments { isolation: isolate }
+  .segments button { position: relative }
+  .segments [aria-pressed=true] { background: none; box-shadow: none }
+  .segments [aria-pressed=true]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--panel);
+    box-shadow: 0 1px 3px #16234322, 0 0 0 1px #364d6110;
+    animation: glide 205ms var(--settle);
+  }
+  @keyframes glide { from { transform: translateX(var(--shift,0px)) } }
+
+  aside { transition: margin-left 220ms var(--glide), visibility 0s, background-color 160ms }
+  #window.collapsed aside {
+    display: flex;
+    margin-left: calc(-1 * var(--sidebar-width));
+    visibility: hidden;
+    transition-delay: 0s, 220ms, 0s;
+  }
+  .workspace, .preferences, header, .search { transition: background-color 160ms, border-color 160ms }
+  .tool, .nav-item, #demo, .row, .map-links button, #results button {
+    transition: background-color 135ms, color 135ms;
+  }
+  .primary, .secondary, .tool .icon, .nav-item .icon, #demo .icon, .segments button,
+  .stat .tile, .node > span, .stat, .row > .icon:last-child, .link .icon {
+    transition: transform 165ms var(--settle), box-shadow 165ms, background-color 150ms, border-color 150ms;
+  }
+  .stat:is(:hover,:focus-visible), .node:is(:hover,:focus-visible) > span { transform: translateY(-2px) }
+  .stat:hover .tile { transform: scale(1.09) }
+  .row:enabled:hover > .icon:last-child, .link:hover .icon { transform: translateX(3px) }
+  .row:enabled:hover > .icon:last-child { color: var(--accent) }
+  .primary:enabled:hover { box-shadow: 0 4px 14px #0876f336 }
+  .primary:enabled:active, .secondary:enabled:active, .stat:active { transform: scale(.985) }
+  .tool:enabled:active .icon, .node:active > span { transform: scale(.91) }
+  #refresh:enabled:hover .icon { transform: rotate(38deg) }
+  #alerts.unread:hover .icon { animation: bell 460ms ease-out; transform-origin: 50% 20% }
+  @keyframes bell {
+    18% { transform: rotate(-15deg) }
+    42% { transform: rotate(12deg) }
+    66% { transform: rotate(-7deg) }
+    82% { transform: rotate(4deg) }
+  }
+
+  /* The button is the hit target. Its SVG parts play once on entry, including
+     on the selected page, without moving the label or the unread count. */
+  #sidebar :is(.nav-item, #demo) .icon { overflow: visible }
+  #sidebar :is(.nav-item, #demo):is(:hover, :focus-visible) .icon { transform: scale(1.09) }
+  #sidebar :is(.nav-item, #demo):is(:hover, :focus-visible) .icon > * {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: var(--gesture, none) var(--duration, 470ms) ease-in-out var(--delay, 0ms);
+  }
+
+  /* Four tiles pulse clockwise. On the topology, follow the parent down to its branches. */
+  #sidebar [data-page=overview] rect { --gesture: nav-tile; --duration: 340ms }
+  #sidebar [data-page=overview] rect:nth-child(2) { --delay: 65ms }
+  #sidebar [data-page=overview] rect:nth-child(3) { --delay: 130ms }
+  #sidebar [data-page=overview] rect:nth-child(4) { --delay: 195ms }
+  #sidebar :is([data-page=overview], [data-page=topology]) rect { fill: currentColor; fill-opacity: 0 }
+  @keyframes nav-tile {
+    38% { transform: scale(.58); fill-opacity: .75 }
+    75% { transform: scale(1.1) }
+  }
+  #sidebar [data-page=topology] rect { --gesture: nav-node; --duration: 360ms }
+  #sidebar [data-page=topology] rect:nth-child(-n+2) { --delay: 240ms }
+  #sidebar [data-page=topology] path { --gesture: nav-connect; --delay: 100ms; --duration: 310ms }
+  @keyframes nav-node {
+    46% { transform: scale(1.24); fill-opacity: .85 }
+  }
+  @keyframes nav-connect { 50% { stroke-width: 3.2 } }
+
+  /* The waveform path runs right to left. Sweep a narrow gap the other way. */
+  #sidebar [data-page=traffic] path { --gesture: nav-wave; --duration: 580ms; stroke-dasharray: 60 7 }
+  @keyframes nav-wave {
+    from { stroke-dashoffset: 0 }
+    42% { transform: scaleY(.65); stroke-width: 2.5 }
+    75% { transform: scaleY(1.08) }
+    to { stroke-dashoffset: 67 }
+  }
+  #sidebar [data-page=events] path:last-child { --gesture: bell }
+  #sidebar [data-page=events] path:first-child { --gesture: nav-clapper }
+  #sidebar [data-page=events]:is(:hover, :focus-visible) .icon > path:last-child { transform-origin: 50% 15% }
+  @keyframes nav-clapper {
+    22% { transform: translateX(4px) }
+    46% { transform: translateX(-3px) }
+    70% { transform: translateX(1.6px) }
+  }
+
+  /* The two LEDs light up before the antenna transmits. */
+  #sidebar [data-page=devices] path:nth-of-type(-n+2) { --gesture: nav-led; --duration: 275ms }
+  #sidebar [data-page=devices] path:nth-of-type(2) { --delay: 80ms }
+  #sidebar [data-page=devices] path:nth-last-child(-n+2) { --gesture: nav-transmit; --delay: 145ms }
+  #sidebar [data-page=devices] path:last-child { --delay: 225ms }
+  @keyframes nav-led { 45% { stroke-width: 3.6 } }
+  @keyframes nav-transmit {
+    28% { transform: translateY(1.6px) scaleX(.7); opacity: .35 }
+    65% { transform: translateY(-1px); stroke-width: 2.35 }
+  }
+  #sidebar [data-page=clients] :is(circle, path) { --gesture: nav-person }
+  #sidebar [data-page=clients] path:last-child { --delay: 110ms; --side: 2px }
+  @keyframes nav-person {
+    40% { transform: translate(var(--side, -1px), -2.5px) }
+    72% { transform: translateY(.6px) }
+  }
+  #sidebar [data-page=wifi] path { --gesture: nav-radio; --duration: 390ms }
+  #sidebar [data-page=wifi] path:first-child { --gesture: nav-led }
+  #sidebar [data-page=wifi] path:nth-child(4) { --delay: 55ms }
+  #sidebar [data-page=wifi] path:nth-child(3) { --delay: 125ms }
+  #sidebar [data-page=wifi] path:nth-child(2) { --delay: 195ms }
+  @keyframes nav-radio {
+    28% { transform: scale(.72) translateY(2px); opacity: .23 }
+    65% { transform: scale(1.12) translateY(-1px); stroke-width: 2.45 }
+  }
+
+  #sidebar [data-page=backups] rect { --gesture: nav-lid }
+  #sidebar [data-page=backups] path:last-child { --gesture: nav-store }
+  @keyframes nav-lid {
+    44% { transform: translate(-1px,-3px) rotate(-8deg) }
+    80% { transform: translateY(.6px) }
+  }
+  @keyframes nav-store { 52% { transform: translateY(3px) scaleX(.65) } }
+  #sidebar [data-page=settings] path { --gesture: nav-gear; --duration: 540ms }
+  #sidebar [data-page=settings] circle { --gesture: nav-hub }
+  @keyframes nav-gear {
+    68% { transform: rotate(68deg) }
+    to { transform: rotate(60deg) }
+  }
+  @keyframes nav-hub { 50% { transform: scale(.64) } }
+
+  #demo .icon path:last-child { --gesture: nav-info }
+  #demo .icon circle { --gesture: nav-ring }
+  #demo:is(:hover, :focus-visible) .dot { animation: nav-status 560ms ease-out }
+  @keyframes nav-info {
+    40% { transform: translateY(-3px); stroke-width: 3 }
+    74% { transform: translateY(1px) }
+  }
+  @keyframes nav-ring { 42% { transform: scale(1.14) } }
+  @keyframes nav-status { 58% { box-shadow: 0 0 0 8px #22b96808 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #toast { transition: none }
+  #refresh:disabled .icon { animation: none }
+}
