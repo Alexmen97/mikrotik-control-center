@@ -12,6 +12,12 @@ on:
   push:
     branches: [main, dev]
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS host for building and testing the Universal app
+        type: choice
+        options: [macos-26-intel, macos-latest]
+        default: macos-26-intel
 
 permissions:
   contents: read
@@ -74,7 +80,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, "${{ inputs.macos_runner || 'macos-26-intel' }}"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

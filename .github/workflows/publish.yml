@@ -57,7 +57,7 @@ jobs:
           if git rev-parse -q --verify "$TAG" >/dev/null &&
              git merge-base --is-ancestor "$TAG" HEAD &&
              [ "$(git rev-parse "$TAG^{commit}")" != "$(git rev-parse HEAD)" ]; then
-            CHANGED=$(git rev-list -1 "$TAG..HEAD" -- . ':!desktop/**' ':!docs/**' \
+            CHANGED=$(git rev-list -1 "$TAG..HEAD" -- . ':!desktop/**' ':!docs/**' ':!README.md' ':!.github/images/**' \
                 ':!.github/workflows/release.yml' ':!.github/workflows/publish.yml')
             if [ -z "$CHANGED" ]; then
               echo 'unchanged=true' >> "$GITHUB_OUTPUT"
