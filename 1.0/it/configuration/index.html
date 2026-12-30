@@ -497,6 +497,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App desktop (BETA)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#time-display" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1870,6 +1881,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App desktop (BETA)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#time-display" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2284,6 +2306,45 @@
 <p>Prima di 0.24.51 la password del database faceva parte di una connessione URL, quindi una password contenente <code>/</code>, <code>@</code> o <code>:</code> ha interrotto il backend dall'inizio. Ora è passato da solo.</p>
 <h2 id="first-login">Primo accesso<a class="headerlink" href="#first-login" title="Permanent link">&para;</a></h2>
 <p>Una nuova installazione ha un account, <strong>admin</strong> con la password <strong>admin</strong>. L'accesso con esso va direttamente a una pagina che chiede una nuova password (almeno 10 caratteri e al massimo 72 byte, con una lettera e un numero); nient'altro funziona fino a quando non è impostato. Il limite di 72 byte è di bcrypt: ignora tutto più a lungo, quindi una password più lunga cambiata solo alla fine accetterebbe ancora quella vecchia. La pagina di login mostra le credenziali di default solo fino ad allora. Un'installazione esistente ancora utilizzando admin/admin ottiene lo stesso prompt al suo prossimo login.</p>
+<h2 id="desktop-app">App desktop (BETA)<a class="headerlink" href="#desktop-app" title="Permanent link">&para;</a></h2>
+<p><strong>MikroTik Control Center - Companion</strong> permette di consultare in sola lettura i dati di un server già attivo. Nelle
+<a href="https://github.com/Alexmen97/mikrotik-control-center/releases">release su GitHub</a> scegli la
+versione del tuo server. In <strong>Assets</strong> scarica lo ZIP per il tuo computer e il file che
+termina in <code>-SHA256SUMS.txt</code>. Gli archivi <strong>Source code</strong> e lo ZIP dei sorgenti servono
+per compilare il software.</p>
+<table>
+<thead>
+<tr>
+<th>Suffisso dello ZIP</th>
+<th>Requisiti</th>
+<th>Dopo la verifica dello ZIP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Windows-x64.zip</code></td>
+<td>Windows x64 con <a href="https://developer.microsoft.com/microsoft-edge/webview2/#download">Microsoft Edge WebView2 Runtime</a></td>
+<td>Estrai lo ZIP e apri <code>MikroTik Control Center - Companion.exe</code>.</td>
+</tr>
+<tr>
+<td><code>-macOS-Universal.zip</code></td>
+<td>macOS 13 o successivo su Intel o Apple Silicon</td>
+<td>Estrai lo ZIP sul Mac, trascina <code>MikroTik Control Center - Companion.app</code> in <strong>Applicazioni</strong> e aprila.</td>
+</tr>
+</tbody>
+</table>
+<p>Prima di estrarre lo ZIP, esegui <code>Get-FileHash .\app.zip -Algorithm SHA256</code> in PowerShell
+o <code>shasum -a 256 app.zip</code> nel Terminale dalla cartella dei download. Sostituisci <code>app.zip</code>
+con il nome del file scaricato. <strong>Fermati se l'hash è diverso</strong> da quello indicato per lo
+stesso ZIP nel file di testo.</p>
+<p>L'hash verifica l'integrità del file. Da solo non identifica l'autore. L'app per Windows è
+priva di firma digitale. L'app per Mac ha solo una firma ad hoc. Manca la firma Developer ID
+e Apple non ha notarizzato l'app. Se il sistema blocca l'apertura, lascia attive le
+protezioni e usa la console web.</p>
+<p>Scegli <strong>Esplora la demo offline</strong> per provare l'app senza credenziali. Per collegarti,
+inserisci l'indirizzo HTTPS del server e usa il tuo account della console. Per un certificato
+autofirmato, seleziona <strong>Usa certificato locale</strong> e verifica l'intera impronta SHA-256
+con l'amministratore del server prima di scegliere <strong>Fidati e accedi</strong>.</p>
 <h2 id="time-display">Visualizzazione del tempo<a class="headerlink" href="#time-display" title="Permanent link">&para;</a></h2>
 <p>I tempi mostrano in formato 24 ore a meno che non si sceglie altrimenti, in <strong>Impostazioni → Generale → Formato del tempo</strong>.</p>
 <ul>

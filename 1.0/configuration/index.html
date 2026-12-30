@@ -497,6 +497,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app (BETA)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#time-display" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1870,6 +1881,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop app (BETA)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#time-display" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2304,6 +2326,43 @@ is bcrypt's: it ignores anything longer, so a longer password changed only at th
 still accept the old one. The login page shows the
 default credentials only until then. An existing install still using admin/admin gets
 the same prompt at its next login.</p>
+<h2 id="desktop-app">Desktop app (BETA)<a class="headerlink" href="#desktop-app" title="Permanent link">&para;</a></h2>
+<p><strong>MikroTik Control Center - Companion</strong> gives you read-only access to a running server. On
+<a href="https://github.com/Alexmen97/mikrotik-control-center/releases">GitHub Releases</a>, open the
+release matching your server version. Under <strong>Assets</strong>, download the ZIP for your computer
+and the file ending in <code>-SHA256SUMS.txt</code>. The <strong>Source code</strong> archives and the source ZIP
+are for building the software yourself.</p>
+<table>
+<thead>
+<tr>
+<th>ZIP filename ending</th>
+<th>Requirements</th>
+<th>After verifying the ZIP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Windows-x64.zip</code></td>
+<td>Windows x64 with <a href="https://developer.microsoft.com/microsoft-edge/webview2/#download">Microsoft Edge WebView2 Runtime</a></td>
+<td>Extract the ZIP and open <code>MikroTik Control Center - Companion.exe</code>.</td>
+</tr>
+<tr>
+<td><code>-macOS-Universal.zip</code></td>
+<td>macOS 13 or later on Intel or Apple Silicon</td>
+<td>Extract the ZIP on your Mac, drag <code>MikroTik Control Center - Companion.app</code> to <strong>Applications</strong> and open it.</td>
+</tr>
+</tbody>
+</table>
+<p>Before extracting, run <code>Get-FileHash .\app.zip -Algorithm SHA256</code> in PowerShell or
+<code>shasum -a 256 app.zip</code> in Terminal from the download folder. Replace <code>app.zip</code> with the
+actual filename. <strong>Stop if the hash differs</strong> from the entry for that ZIP in the text file.</p>
+<p>The hash checks file integrity. It cannot verify the publisher. The Windows app is unsigned.
+The Mac app has an ad hoc signature and lacks both a Developer ID signature and Apple
+notarization. If your system blocks the app, keep its protections enabled and use the web console.</p>
+<p>Choose <strong>Explore the offline demo</strong> to try the app without credentials. To connect, enter
+the server's HTTPS address and use your console account. For a self-signed certificate,
+select <strong>Use local certificate</strong> and check the full SHA-256 fingerprint with your server
+administrator before selecting <strong>Trust and sign in</strong>.</p>
 <h2 id="time-display">Time display<a class="headerlink" href="#time-display" title="Permanent link">&para;</a></h2>
 <p>Times show in 24-hour format unless you choose otherwise, in <strong>Settings → General → Time
 format</strong>.</p>
