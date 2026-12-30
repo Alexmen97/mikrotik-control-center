@@ -14,8 +14,8 @@
 <p align="center">
   <a href="#installazione">Installazione</a> ·
   <a href="#novità-della-v101">Novità</a> ·
-  <a href="#companion">Companion</a> ·
   <a href="#schermate">Schermate</a> ·
+  <a href="#companion">Companion</a> ·
   Documentazione <a href="https://alexmen97.github.io/mikrotik-control-center/latest/it/">Italiano</a> / <a href="https://alexmen97.github.io/mikrotik-control-center/latest/">English</a> ·
   <a href="https://github.com/Alexmen97/mikrotik-control-center/issues">Segnalazioni</a>
 </p>
@@ -42,6 +42,20 @@ If you close the tab during a change, Change Guard keeps the device locked until
 - **Backup** — Pianifica i salvataggi dei dispositivi, confronta le configurazioni e salva anche le impostazioni della console. [Backup della piattaforma](docs/platform-backup.md)
 - **Avvisi** — Ricevi notifiche via email, Telegram, Slack, Discord, ntfy o Gotify.
 
+## Schermate
+
+Le schermate della console web mostrano MikroTik Control Center v1.0.0 in italiano con dati dimostrativi. Puoi scegliere italiano o inglese dalla pagina di accesso e dalla barra superiore. Il browser ricorda la lingua scelta.
+
+![Dashboard con stato della rete e dei dispositivi](.github/images/Dashboard.png)
+
+| Topologia della rete | Stato delle porte |
+|:---:|:---:|
+| ![Mappa di rete](.github/images/Topology.png) | ![Porte dello switch](.github/images/Device%20Ports.png) |
+| **Client collegati** | **Dettaglio dispositivo** |
+| ![Elenco client](.github/images/Clients.png) | ![Panoramica del dispositivo](.github/images/Device%20Overview.png) |
+| **Backup** | **Eventi** |
+| ![Backup dei dispositivi](.github/images/Backups.png) | ![Registro eventi](.github/images/Events.png) |
+
 ## Companion
 
 **MikroTik Control Center - Companion** è l’app desktop in **BETA** per **Windows x64** e **macOS Universal** (Apple Silicon e Intel). Si collega in sola lettura al tuo server tramite HTTPS. Panoramica e Traffico si aggiornano automaticamente ogni 10 secondi. Dalla mappa animata puoi seguire i collegamenti e aprire i dettagli dei dispositivi.
@@ -59,20 +73,6 @@ Le schermate mostrano Companion v1.0.1 BETA su Windows con dati simulati. Apri u
 | ![Accesso a Companion e scelta della lingua](.github/images/Companion-Login.png) | ![Panoramica di Companion in tema scuro con stato della rete e traffico WAN](.github/images/Companion-Overview.png) |
 | **Topologia della rete** | **Traffico WAN** |
 | ![Mappa di Companion con gateway, switch e access point](.github/images/Companion-Topology.png) | ![Grafico di download e upload con medie, picchi e latenza in Companion](.github/images/Companion-Traffic.png) |
-
-## Schermate
-
-Le schermate della console web mostrano MikroTik Control Center v1.0.0 in italiano con dati dimostrativi. Puoi scegliere italiano o inglese dalla pagina di accesso e dalla barra superiore. Il browser ricorda la lingua scelta.
-
-![Dashboard con stato della rete e dei dispositivi](.github/images/Dashboard.png)
-
-| Topologia della rete | Stato delle porte |
-|:---:|:---:|
-| ![Mappa di rete](.github/images/Topology.png) | ![Porte dello switch](.github/images/Device%20Ports.png) |
-| **Client collegati** | **Dettaglio dispositivo** |
-| ![Elenco client](.github/images/Clients.png) | ![Panoramica del dispositivo](.github/images/Device%20Overview.png) |
-| **Backup** | **Eventi** |
-| ![Backup dei dispositivi](.github/images/Backups.png) | ![Registro eventi](.github/images/Events.png) |
 
 ## Installazione
 
