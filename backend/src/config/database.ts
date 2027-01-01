@@ -19,8 +19,25 @@ export function databaseUrl(url: string | undefined, password: string | undefine
   return u.toString();
 }
 
+export const managedUrl = 'postgresql://mikrotik@postgres:5432/mikrotik_control_center';
+
+// v1.0.2 supplied no management flag. Match its bundled services, never
+// just the database name. An explicit false opts out even on this network.
+export function isLegacyCompose(env: NodeJS.ProcessEnv): boolean {
+  return env.MCC_MANAGED_DATABASE === undefined &&
+    env.NODE_ENV === 'production' && !!env.DB_PASSWORD &&
+    env.DATABASE_URL === 'postgresql://mikrotik@postgres:5432/mikrotik_manager' &&
+    env.REDIS_URL === 'redis://redis:6379' && env.INFLUXDB_URL === 'http://influxdb:8086';
+}
+
+// Pool configuration is captured at import, before the API can rename the
+// database. Workers must resolve the same target without running DDL.
+export function applicationUrl(env: NodeJS.ProcessEnv): string | undefined {
+  return databaseUrl(isLegacyCompose(env) ? managedUrl : env.DATABASE_URL, env.DB_PASSWORD);
+}
+
 export const pool = new Pool({
-  connectionString: databaseUrl(process.env.DATABASE_URL, process.env.DB_PASSWORD),
+  connectionString: applicationUrl(process.env),
   max: 20,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,

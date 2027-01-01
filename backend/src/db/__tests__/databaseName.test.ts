@@ -1,5 +1,6 @@
 import { Client } from 'pg';
 import { prepareDatabaseName } from '../databaseName';
+import { applicationUrl } from '../../config/database';
 
 jest.mock('pg', () => ({
   Pool: jest.fn(() => ({ on: jest.fn() })),
@@ -28,11 +29,55 @@ function catalog(names: string[], owned = true) {
   query.mockResolvedValue({ rows: names.map(datname => ({ datname, owned })) });
 }
 
-test('old Compose and external installations do not opt in', async () => {
+function oldCompose() {
   delete process.env.MCC_MANAGED_DATABASE;
-  process.env.DATABASE_URL = 'postgresql://mikrotik@postgres:5432/' + legacy;
+  Object.assign(process.env, {
+    NODE_ENV: 'production', DATABASE_URL: 'postgresql://mikrotik@postgres:5432/' + legacy,
+    REDIS_URL: 'redis://redis:6379', INFLUXDB_URL: 'http://influxdb:8086',
+  });
+}
+
+test.each([
+  { MCC_MANAGED_DATABASE: 'false' }, { NODE_ENV: 'development' },
+  { REDIS_URL: 'redis://elsewhere:6379' }, { INFLUXDB_URL: '' }, { DB_PASSWORD: '' },
+  { DATABASE_URL: 'postgresql://mikrotik@external:5432/' + legacy },
+  { DATABASE_URL: 'postgresql://mikrotik@postgres:5432/' + legacy + '?sslmode=require' },
+])('leaves custom or opted-out installations alone (%j)', async overrides => {
+  oldCompose();
+  Object.assign(process.env, overrides);
   await prepareDatabaseName();
   expect(Client).not.toHaveBeenCalled();
+  expect(new URL(applicationUrl(process.env)!).pathname).toBe('/' + legacy);
+});
+
+test.each([legacy, current])('old Compose checks the installed schema on %s', async name => {
+  oldCompose();
+  query.mockImplementation(async (sql: string) => ({
+    rows: sql.includes('pg_attribute') ? [{ matches: 6 }] : [{ datname: name, owned: true }],
+  }));
+  await prepareDatabaseName();
+  expect(Client).toHaveBeenNthCalledWith(2, expect.objectContaining({
+    connectionString: 'postgresql://mikrotik:a%2Fb%40c@postgres:5432/' + name,
+  }));
+  expect(end).toHaveBeenCalledTimes(2);
+  if (name === legacy) {
+    expect(query).toHaveBeenLastCalledWith(rename);
+    expect(end.mock.invocationCallOrder[0]).toBeLessThan(query.mock.invocationCallOrder.at(-1)!);
+  } else {
+    expect(query).not.toHaveBeenCalledWith(rename);
+  }
+  for (const role of ['api', 'worker', 'all']) {
+    expect(applicationUrl({ ...process.env, POLLER_ROLE: role })).toBe(
+      'postgresql://mikrotik:a%2Fb%40c@postgres:5432/' + current);
+  }
+});
+
+test.each([legacy, current])('old Compose refuses an unrelated schema on %s', async name => {
+  oldCompose();
+  catalog([name]);
+  await expect(prepareDatabaseName()).rejects.toThrow('Unrecognized application schema');
+  expect(query).not.toHaveBeenCalledWith(rename);
+  expect(end).toHaveBeenCalledTimes(2);
 });
 
 test('a custom endpoint cannot be renamed accidentally', async () => {
