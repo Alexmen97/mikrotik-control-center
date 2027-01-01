@@ -7,7 +7,7 @@
 - **Firmware.** Per i dispositivi che scaricano i pacchetti del mirror in RAM, la console riserva il 15% della memoria totale, con un minimo di 16 MB.
 - **Sicurezza RouterOS.** Ogni ora la console verifica se mancano le note di rilascio del ramo in uso e le recupera per riconoscere le vulnerabilità già corrette.
 
-L'aggiornamento non richiede migrazioni del database. Le correzioni provengono da [MikroTik Manager 1.1.51–1.1.54](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/compare/d75a47a7...a37f9a36).
+L'aggiornamento non richiede migrazioni del database.
 
 ## v1.0.1
 
@@ -15,7 +15,7 @@ L'aggiornamento non richiede migrazioni del database. Le correzioni provengono d
 - **Più tempo per completare le modifiche.** Le richieste di modifica attendono fino a quattro minuti per impostazione predefinita. Per le letture e l'accesso il limite resta di 30 secondi. Se una richiesta specifica un limite diverso, prevale quello.
 - **Avviso nel monitoraggio del firewall.** Se la console non riceve risposta, attendi un minuto e aggiorna la pagina per verificare lo stato della regola prima di riprovare.
 
-L'aggiornamento non richiede migrazioni del database. Le correzioni provengono da [MikroTik Manager 1.1.50](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/releases/tag/v1.1.50).
+L'aggiornamento non richiede migrazioni del database.
 
 ## v1.0.0
 

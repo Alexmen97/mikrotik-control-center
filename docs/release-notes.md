@@ -7,7 +7,7 @@
 - **Firmware.** For devices that download mirror packages into RAM, the console reserves 15% of total memory, with a minimum of 16 MB.
 - **RouterOS security.** The console checks hourly for missing release notes on the device's release line and retrieves them to identify vulnerabilities already fixed.
 
-No database migration is required. These fixes come from [MikroTik Manager 1.1.51–1.1.54](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/compare/d75a47a7...a37f9a36).
+No database migration is required.
 
 ## v1.0.1
 
@@ -15,7 +15,7 @@ No database migration is required. These fixes come from [MikroTik Manager 1.1.5
 - **Changes have more time to finish.** Requests that modify a device now wait up to four minutes by default. Reads and sign-in still use 30 seconds. Explicit request timeouts take precedence.
 - **Firewall monitoring warns about uncertain results.** If the console receives no response, wait a minute and refresh the page to check the rule before trying again.
 
-No database migration is required. These fixes come from [MikroTik Manager 1.1.50](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/releases/tag/v1.1.50).
+No database migration is required.
 
 ## v1.0.0
 
