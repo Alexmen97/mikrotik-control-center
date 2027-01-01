@@ -651,3 +651,41 @@ Check backend health with `docker compose -f docker-compose.ghcr.yml ps`. Sign i
 ```sql
 ALTER DATABASE mikrotik_control_center RENAME TO "PREVIOUS_NAME";
 ```
+
+## Fix the previous Compose file's PostgreSQL health check {#postgres-healthcheck}
+
+After the database rename, the v1.0.2 probe can produce log errors every 10 seconds. Run this block in the installation directory with Bash, curl, sha256sum, Python 3 and Docker Compose v2. It creates a unique `.bak` copy and updates only the stock PostgreSQL probe. Custom checks are left untouched.
+
+```bash
+(
+  set -e
+  tool=$(mktemp)
+  trap 'rm -f -- "$tool"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/main/docs/downloads/fix-postgres-healthcheck.py -o "$tool"
+  echo "bc6c901f275df11eda78549dc1f1de7968a6504dafb61d6d6f7d5931a380dff2  $tool" | sha256sum -c -
+  python3 -I "$tool"
+)
+```
+
+The command verifies the [script](downloads/fix-postgres-healthcheck.py) against its SHA-256 checksum and compares the resolved Compose configurations, including all profiles. Comments, ports and variables are preserved. It leaves `POSTGRES_DB`, `.env` and database contents unchanged. If you use multiple Compose files or custom project options, review the combined configuration first.
+
+- `Backup:` shows where the original file was saved. Keep it private.
+- `Already updated` means the file already contains the new check. If the running container still has the previous check, apply the change below.
+- If the command fails, stop and review the message. Custom, disabled or ambiguous checks need manual review.
+
+If you see `Updated services.postgres.healthcheck.test`, apply the change during a maintenance window. Recreating the PostgreSQL container can briefly interrupt the service.
+
+```bash
+docker compose -f docker-compose.ghcr.yml up -d --no-deps --pull never postgres
+```
+
+This command uses the local image. First confirm that you are using the same project, volume and `.env`. Compose also applies any pending changes to the `postgres` service. Never use `down -v` for this procedure.
+
+Wait until the service is `healthy`, then wait at least 30 seconds and check the new logs.
+
+```bash
+docker compose -f docker-compose.ghcr.yml ps postgres
+docker compose -f docker-compose.ghcr.yml logs --since 30s postgres
+```
+
+The new probe runs `pg_isready -h 127.0.0.1 -U mikrotik -d postgres`. Check that you can sign in to the console too. To undo just this change, compare the file shown after `Backup:` with the current file, restore it if there are no later edits to keep, and repeat the `up` command above. The Compose backup does not contain PostgreSQL data.

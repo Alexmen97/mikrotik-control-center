@@ -136,6 +136,27 @@ docker compose -f docker-compose.ghcr.yml up -d
 docker compose -f docker-compose.ghcr.yml ps
 ```
 
+### Correggere il controllo PostgreSQL del vecchio Compose
+
+Dopo la rinomina del database, il controllo della v1.0.2 può generare errori nei log ogni 10 secondi. Dalla cartella dell'installazione, con Bash, curl, sha256sum, Python 3 e Docker Compose v2, esegui il blocco seguente. Salva una copia `.bak` e corregge solo il test standard di PostgreSQL. Lascia invariati i controlli personalizzati.
+
+```bash
+(
+  set -e
+  tool=$(mktemp)
+  trap 'rm -f -- "$tool"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/main/docs/downloads/fix-postgres-healthcheck.py -o "$tool"
+  echo "bc6c901f275df11eda78549dc1f1de7968a6504dafb61d6d6f7d5931a380dff2  $tool" | sha256sum -c -
+  python3 -I "$tool"
+)
+```
+
+Se compare `Updated services.postgres.healthcheck.test`, applica la modifica in una finestra di manutenzione. La ricreazione del container PostgreSQL può interrompere brevemente il servizio. [Verifica e ripristino](docs/it/configuration.md#postgres-healthcheck).
+
+```bash
+docker compose -f docker-compose.ghcr.yml up -d --no-deps --pull never postgres
+```
+
 ### Compilazione dai sorgenti con Git
 
 **Solo per i cloni precedenti alla sostituzione della cronologia di `main` nella v1.0.0**, riallinea il ramo una volta. Controlla con `git status` che il ramo attivo sia `main` e la cartella di lavoro sia pulita. Verifica con `git remote get-url origin` che il repository sia `Alexmen97/mikrotik-control-center`. Salva prima eventuali modifiche locali.
@@ -170,6 +191,27 @@ docker compose -f docker-compose.ghcr.yml ps
 Open the server's HTTPS address, sign in with `admin` for both username and password, then set a new password. Select English on the sign-in page or in the top bar.
 
 **Existing installation.** Keep your Compose file, project, volumes, keys and `.env`. With the standard v1.0.2 Compose file, follow the [backup and upgrade steps](docs/configuration.md#postgres-upgrade), then use the commands above. If you have a pinned tag, change it to `1.0.4` first. Use `mikrotik_control_center` in external backup scripts after the upgrade.
+
+### Fix the previous Compose file's PostgreSQL health check
+
+After the database rename, the v1.0.2 probe can produce log errors every 10 seconds. Run this block in the installation directory with Bash, curl, sha256sum, Python 3 and Docker Compose v2. It creates a unique `.bak` copy and updates only the stock PostgreSQL probe. Custom checks are left untouched.
+
+```bash
+(
+  set -e
+  tool=$(mktemp)
+  trap 'rm -f -- "$tool"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/main/docs/downloads/fix-postgres-healthcheck.py -o "$tool"
+  echo "bc6c901f275df11eda78549dc1f1de7968a6504dafb61d6d6f7d5931a380dff2  $tool" | sha256sum -c -
+  python3 -I "$tool"
+)
+```
+
+If you see `Updated services.postgres.healthcheck.test`, apply the change during a maintenance window. Recreating the PostgreSQL container can briefly interrupt the service. [Verification and rollback](docs/configuration.md#postgres-healthcheck).
+
+```bash
+docker compose -f docker-compose.ghcr.yml up -d --no-deps --pull never postgres
+```
 
 ## Licenza
 

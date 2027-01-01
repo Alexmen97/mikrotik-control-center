@@ -460,3 +460,41 @@ Verifica che il backend sia attivo con `docker compose -f docker-compose.ghcr.ym
 ```sql
 ALTER DATABASE mikrotik_control_center RENAME TO "PREVIOUS_NAME";
 ```
+
+## Correggere il controllo PostgreSQL del vecchio Compose {#postgres-healthcheck}
+
+Dopo la rinomina del database, il controllo della v1.0.2 può generare errori nei log ogni 10 secondi. Dalla cartella dell'installazione, con Bash, curl, sha256sum, Python 3 e Docker Compose v2, esegui il blocco seguente. Salva una copia `.bak` e corregge solo il test standard di PostgreSQL. Lascia invariati i controlli personalizzati.
+
+```bash
+(
+  set -e
+  tool=$(mktemp)
+  trap 'rm -f -- "$tool"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/main/docs/downloads/fix-postgres-healthcheck.py -o "$tool"
+  echo "bc6c901f275df11eda78549dc1f1de7968a6504dafb61d6d6f7d5931a380dff2  $tool" | sha256sum -c -
+  python3 -I "$tool"
+)
+```
+
+Il comando verifica lo SHA-256 dello [script](downloads/fix-postgres-healthcheck.py) e confronta le configurazioni risolte da Compose, inclusi i profili. Conserva commenti, porte e variabili. Non cambia `POSTGRES_DB`, il file `.env` o i dati. Se usi più file Compose o opzioni di progetto personalizzate, controlla prima la configurazione complessiva.
+
+- `Backup:` indica il percorso della copia originale. Conservala in un luogo protetto.
+- `Already updated` indica che il file contiene già il nuovo controllo. Se il container è ancora quello precedente, applica la modifica come descritto sotto.
+- Se il comando fallisce, fermati e controlla il messaggio. Un test personalizzato, disabilitato o ambiguo richiede una verifica manuale.
+
+Se compare `Updated services.postgres.healthcheck.test`, applica la modifica in una finestra di manutenzione. La ricreazione del container PostgreSQL può interrompere brevemente il servizio.
+
+```bash
+docker compose -f docker-compose.ghcr.yml up -d --no-deps --pull never postgres
+```
+
+Il comando usa l'immagine locale. Verifica prima di riutilizzare lo stesso progetto, lo stesso volume e lo stesso file `.env`. Compose applica anche eventuali altre modifiche in sospeso al servizio `postgres`. Non usare `down -v`.
+
+Attendi che il servizio sia `healthy`, poi lascia passare almeno 30 secondi e controlla i nuovi log.
+
+```bash
+docker compose -f docker-compose.ghcr.yml ps postgres
+docker compose -f docker-compose.ghcr.yml logs --since 30s postgres
+```
+
+Il nuovo test esegue `pg_isready -h 127.0.0.1 -U mikrotik -d postgres`. Verifica anche l'accesso alla console. Per annullare solo questa correzione, confronta la copia indicata da `Backup:` con il file attuale, ripristinala se non hai altre modifiche da conservare e ripeti il comando `up` sopra. La copia del file Compose non contiene i dati PostgreSQL.
