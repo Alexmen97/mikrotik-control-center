@@ -1961,7 +1961,7 @@ backup from an older version restores fine.</p>
 <tbody>
 <tr>
 <td>The database</td>
-<td><code>docker compose exec postgres pg_dump -U mikrotik mikrotik_manager</code></td>
+<td><code>docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'</code></td>
 </tr>
 <tr>
 <td>The encryption key</td>

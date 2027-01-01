@@ -1895,13 +1895,11 @@ tests: both lived in SQL — a join that could never match, and a <code>WHERE</c
 filtered out every managed radio before the analysis ran.</p>
 <p><code>scripts/seed-capsman-fixture.sql</code> reproduces the shape of a real deployment so
 those paths can be exercised locally against the actual endpoints:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>mikrotik<span class="w"> </span>-d<span class="w"> </span>mikrotik_manager<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-q<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span>&lt;<span class="w"> </span>scripts/seed-capsman-fixture.sql
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>postgres<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'psql -U mikrotik -d "$POSTGRES_DB" -q -f -'</span><span class="w"> </span>&lt;<span class="w"> </span>scripts/seed-capsman-fixture.sql
 
 <span class="c1"># ... work, hit /api/wireless/rf/channels, /api/wireless/capsman ...</span>
 
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>mikrotik<span class="w"> </span>-d<span class="w"> </span>mikrotik_manager<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-q<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span>&lt;<span class="w"> </span>scripts/seed-capsman-fixture-clean.sql
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>postgres<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'psql -U mikrotik -d "$POSTGRES_DB" -q -f -'</span><span class="w"> </span>&lt;<span class="w"> </span>scripts/seed-capsman-fixture-clean.sql
 </code></pre></div>
 <p>The fixture is deliberately awkward in the ways real deployments are:</p>
 <ul>
