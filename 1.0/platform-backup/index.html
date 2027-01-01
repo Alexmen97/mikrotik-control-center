@@ -1950,7 +1950,7 @@ backup from an older version restores fine.</p>
 </ol>
 <p>The new server can keep its own encryption key; restored secrets are re-encrypted with it.</p>
 <h2 id="backing-up-by-hand">Backing up by hand<a class="headerlink" href="#backing-up-by-hand" title="Permanent link">&para;</a></h2>
-<p>To back up without the UI, keep these:</p>
+<p>After the <a href="../configuration/#postgres-upgrade">upgrade</a>, use the actual database name. The v1.0.2 Compose file keeps the previous value in <code>POSTGRES_DB</code>. Before migration use the original name. For source installations replace <code>docker-compose.ghcr.yml</code> with <code>docker-compose.yml</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1960,8 +1960,8 @@ backup from an older version restores fine.</p>
 </thead>
 <tbody>
 <tr>
-<td>The database</td>
-<td><code>docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'</code></td>
+<td>Database after migration</td>
+<td><code>docker compose -f docker-compose.ghcr.yml exec -T postgres pg_dump -U mikrotik mikrotik_control_center &gt; backup.sql</code></td>
 </tr>
 <tr>
 <td>The encryption key</td>

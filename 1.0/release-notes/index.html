@@ -383,6 +383,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v103" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1596,6 +1607,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v103" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1660,6 +1682,9 @@
 
 
 <h1 id="mikrotik-control-center">MikroTik Control Center<a class="headerlink" href="#mikrotik-control-center" title="Permanent link">&para;</a></h1>
+<h2 id="v104">v1.0.4<a class="headerlink" href="#v104" title="Permanent link">&para;</a></h2>
+<p>From v1.0.4 you can keep the standard v1.0.2 <code>docker-compose.ghcr.yml</code>. With <code>MTM_TAG=latest</code> or no version pinned, just run <code>pull</code> and <code>up -d</code>. If you pinned an older image, first set <code>MTM_TAG=1.0.4</code> in <code>.env</code>. The backend renames the database to <code>mikrotik_control_center</code> on the same volume. Workers also use the new name after restarts.</p>
+<p>Download a <strong>Configuration + database</strong> backup and save your keys first. Close SQL clients and stop any additional workers. Update external backup scripts that use the old name. <a href="../configuration/#postgres-upgrade">Upgrade and rollback guide</a>.</p>
 <h2 id="v103">v1.0.3<a class="headerlink" href="#v103" title="Permanent link">&para;</a></h2>
 <p>The new Compose files use <code>mikrotik_control_center</code>. On first startup the backend renames the existing PostgreSQL database on the same volume. Updating only the images leaves the old Compose configuration and database name in use.</p>
 <p>Before upgrading, download a <strong>Configuration + database</strong> backup and save your <code>.env</code>, keys and current Compose file. Allow a short outage and stop the workers too. <a href="../configuration/#postgres-upgrade">Upgrade and rollback instructions</a>.</p>

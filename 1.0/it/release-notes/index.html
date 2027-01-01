@@ -383,6 +383,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v103" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1596,6 +1607,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v103" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1660,6 +1682,9 @@
 
 
 <h1 id="mikrotik-control-center">MikroTik Control Center<a class="headerlink" href="#mikrotik-control-center" title="Permanent link">&para;</a></h1>
+<h2 id="v104">v1.0.4<a class="headerlink" href="#v104" title="Permanent link">&para;</a></h2>
+<p>Dalla v1.0.4 puoi mantenere il file <code>docker-compose.ghcr.yml</code> standard della v1.0.2. Con <code>MTM_TAG=latest</code> o senza una versione fissata, bastano <code>pull</code> e <code>up -d</code>. Se hai fissato una versione precedente, imposta prima <code>MTM_TAG=1.0.4</code> in <code>.env</code>. Il backend rinomina il database in <code>mikrotik_control_center</code> sullo stesso volume. Anche i worker usano il nuovo nome ai riavvii.</p>
+<p>Prima di aggiornare, scarica un backup <strong>Configurazione + database</strong> e conserva le chiavi. Chiudi i client SQL e ferma gli eventuali worker aggiuntivi. Aggiorna gli script di backup esterni che usano il vecchio nome. <a href="../configuration/#postgres-upgrade">Guida alla migrazione e al ripristino</a>.</p>
 <h2 id="v103">v1.0.3<a class="headerlink" href="#v103" title="Permanent link">&para;</a></h2>
 <p>Il nuovo Compose usa <code>mikrotik_control_center</code>. Al primo avvio, il backend rinomina il database PostgreSQL esistente sullo stesso volume. Se aggiorni solo le immagini, il vecchio Compose continua a funzionare con il nome precedente.</p>
 <p>Prima di aggiornare, scarica un backup <strong>Configurazione + database</strong>, conserva <code>.env</code>, le chiavi e il file Compose in uso. Prevedi una breve interruzione e ferma anche i worker. <a href="../configuration/#postgres-upgrade">Procedura di aggiornamento e ripristino</a>.</p>

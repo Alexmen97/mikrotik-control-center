@@ -1124,7 +1124,7 @@
   <a href="#backing-up-by-hand" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Indietro a mano
+        Backup manuale
       
     </span>
   </a>
@@ -1756,7 +1756,7 @@
   <a href="#backing-up-by-hand" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Indietro a mano
+        Backup manuale
       
     </span>
   </a>
@@ -1909,35 +1909,35 @@
 <li>Copiare il volume <code>backups_data</code> anche se si desidera che il dispositivo configura i backup, e installare il certificato TLS se si utilizza il proprio.</li>
 </ol>
 <p>Il nuovo server può mantenere la propria chiave di crittografia; i segreti ripristinati sono ri-crittografati con esso.</p>
-<h2 id="backing-up-by-hand">Indietro a mano<a class="headerlink" href="#backing-up-by-hand" title="Permanent link">&para;</a></h2>
-<p>Per fare il backup senza l'interfaccia utente, tieni questi:</p>
+<h2 id="backing-up-by-hand">Backup manuale<a class="headerlink" href="#backing-up-by-hand" title="Permanent link">&para;</a></h2>
+<p>Dopo la <a href="../configuration/#postgres-upgrade">migrazione</a> usa il nome effettivo del database. Con il Compose della v1.0.2 la variabile <code>POSTGRES_DB</code> conserva il valore precedente. Prima della migrazione usa il nome originale. Per le installazioni dai sorgenti sostituisci <code>docker-compose.ghcr.yml</code> con <code>docker-compose.yml</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Cosa?</th>
-<th>Dove?</th>
+<th>Cosa salvare</th>
+<th>Dove trovarlo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Il database</td>
-<td><code>docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'</code></td>
+<td>Database dopo la migrazione</td>
+<td><code>docker compose -f docker-compose.ghcr.yml exec -T postgres pg_dump -U mikrotik mikrotik_control_center &gt; backup.sql</code></td>
 </tr>
 <tr>
-<td>La chiave di crittografia</td>
-<td><code>app_data</code> volume (<code>secrets.json</code>X), o il vostro <code>ENCRYPTION_KEY</code></td>
+<td>Chiave di cifratura</td>
+<td>Volume <code>app_data</code> (<code>secrets.json</code>) oppure <code>ENCRYPTION_KEY</code></td>
 </tr>
 <tr>
-<td>Backup del dispositivo</td>
-<td><code>backups_data</code> volume</td>
+<td>Backup dei dispositivi</td>
+<td>Volume <code>backups_data</code></td>
 </tr>
 <tr>
 <td>Certificato TLS</td>
-<td><code>certs_data</code> volume</td>
+<td>Volume <code>certs_data</code></td>
 </tr>
 </tbody>
 </table>
-<p>Conservare la chiave <strong>separatamente</strong> dalla discarica del database. Insieme danno a chiunque le password di amministratore di ogni dispositivo gestito; a parte, non lo fa. Per ripristinare, riportare tutti e quattro, con la chiave in atto prima del primo avvio della console.</p>
+<p>Conserva la chiave <strong>separatamente</strong> dal file SQL. Chi possiede entrambi può leggere le credenziali dei dispositivi gestiti. Per il ripristino recupera tutti e quattro gli elementi e rendi disponibile la chiave prima di avviare la console.</p>
 
 
 
