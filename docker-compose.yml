@@ -73,7 +73,9 @@ services:
       NODE_ENV: production
       TZ: ${TZ:-UTC}
       # The password is passed on its own, so any characters work in it (O3).
-      DATABASE_URL: postgresql://mikrotik@postgres:5432/mikrotik_manager
+      # Disable this switch for external PostgreSQL or a custom DATABASE_URL.
+      MCC_MANAGED_DATABASE: "true"
+      DATABASE_URL: postgresql://mikrotik@postgres:5432/mikrotik_control_center
       DB_PASSWORD: ${DB_PASSWORD:-mikrotik_secure_pw}
       REDIS_URL: redis://redis:6379
       # Optional. Set it in .env and Redis requires it; see docs/configuration.md.
@@ -203,7 +205,7 @@ services:
     stop_grace_period: 60s
     environment:
       TZ: ${TZ:-UTC}
-      POSTGRES_DB: mikrotik_manager
+      POSTGRES_DB: mikrotik_control_center
       POSTGRES_USER: mikrotik
       POSTGRES_PASSWORD: ${DB_PASSWORD:-mikrotik_secure_pw}
     volumes:
@@ -218,7 +220,8 @@ services:
     networks:
       - data-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U mikrotik -d mikrotik_manager"]
+      # The backend may still need to rename the existing database.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U mikrotik -d postgres"]
       interval: 10s
       timeout: 5s
       retries: 5

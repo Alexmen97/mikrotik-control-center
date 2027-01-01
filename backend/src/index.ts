@@ -19,6 +19,7 @@ import { initOuiDatabase } from './utils/oui';
 import { startAsnDatabase } from './utils/asnDatabase';
 import { readyLimiterRedis, redis, waitForRedis } from './config/redis';
 import { runMigrations } from './db/migrate';
+import { prepareDatabaseName } from './db/databaseName';
 import { buildEventIndexes } from './db/eventIndexes';
 import { startProxyBackfillsInBackground } from './services/ProxyBackfillService';
 import { errorHandler } from './middleware/errorHandler';
@@ -581,6 +582,7 @@ async function startPollWorker(): Promise<void> {
 }
 
 async function start(): Promise<void> {
+  if (POLLER_ROLE !== 'worker') await prepareDatabaseName();
   provisionSecrets();
 
   // Wait for DB to be ready
