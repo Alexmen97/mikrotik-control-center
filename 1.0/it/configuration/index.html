@@ -768,6 +768,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#postgres-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correggere il controllo PostgreSQL del vecchio Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2163,6 +2174,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#postgres-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correggere il controllo PostgreSQL del vecchio Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2735,6 +2757,32 @@ docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> 
 <p><strong>Ritorno alla v1.0.2.</strong> Ferma backend, worker e client SQL. Se la rinomina è riuscita e il nome precedente è libero, collegati al database di manutenzione <code>postgres</code> e usa il comando seguente sostituendo <code>PREVIOUS_NAME</code> con il nome annotato. Se la rinomina non è avvenuta, salta il comando. Ripristina il vecchio Compose e la versione 1.0.2 sullo stesso volume. Verifica i dati prima di riattivare i worker.</p>
 <div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">mikrotik_control_center</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="ss">"PREVIOUS_NAME"</span><span class="p">;</span>
 </code></pre></div>
+<h2 id="postgres-healthcheck">Correggere il controllo PostgreSQL del vecchio Compose<a class="headerlink" href="#postgres-healthcheck" title="Permanent link">&para;</a></h2>
+<p>Dopo la rinomina del database, il controllo della v1.0.2 può generare errori nei log ogni 10 secondi. Dalla cartella dell'installazione, con Bash, curl, sha256sum, Python 3 e Docker Compose v2, esegui il blocco seguente. Salva una copia <code>.bak</code> e corregge solo il test standard di PostgreSQL. Lascia invariati i controlli personalizzati.</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-e
+<span class="w">  </span><span class="nv">tool</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="k">)</span>
+<span class="w">  </span><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -f -- "$tool"'</span><span class="w"> </span>EXIT
+<span class="w">  </span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/main/docs/downloads/fix-postgres-healthcheck.py<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tool</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"bc6c901f275df11eda78549dc1f1de7968a6504dafb61d6d6f7d5931a380dff2  </span><span class="nv">$tool</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>-
+<span class="w">  </span>python3<span class="w"> </span>-I<span class="w"> </span><span class="s2">"</span><span class="nv">$tool</span><span class="s2">"</span>
+<span class="o">)</span>
+</code></pre></div>
+<p>Il comando verifica lo SHA-256 dello <a href="../../downloads/fix-postgres-healthcheck.py">script</a> e confronta le configurazioni risolte da Compose, inclusi i profili. Conserva commenti, porte e variabili. Non cambia <code>POSTGRES_DB</code>, il file <code>.env</code> o i dati. Se usi più file Compose o opzioni di progetto personalizzate, controlla prima la configurazione complessiva.</p>
+<ul>
+<li><code>Backup:</code> indica il percorso della copia originale. Conservala in un luogo protetto.</li>
+<li><code>Already updated</code> indica che il file contiene già il nuovo controllo. Se il container è ancora quello precedente, applica la modifica come descritto sotto.</li>
+<li>Se il comando fallisce, fermati e controlla il messaggio. Un test personalizzato, disabilitato o ambiguo richiede una verifica manuale.</li>
+</ul>
+<p>Se compare <code>Updated services.postgres.healthcheck.test</code>, applica la modifica in una finestra di manutenzione. La ricreazione del container PostgreSQL può interrompere brevemente il servizio.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.ghcr.yml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--no-deps<span class="w"> </span>--pull<span class="w"> </span>never<span class="w"> </span>postgres
+</code></pre></div>
+<p>Il comando usa l'immagine locale. Verifica prima di riutilizzare lo stesso progetto, lo stesso volume e lo stesso file <code>.env</code>. Compose applica anche eventuali altre modifiche in sospeso al servizio <code>postgres</code>. Non usare <code>down -v</code>.</p>
+<p>Attendi che il servizio sia <code>healthy</code>, poi lascia passare almeno 30 secondi e controlla i nuovi log.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.ghcr.yml<span class="w"> </span>ps<span class="w"> </span>postgres
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.ghcr.yml<span class="w"> </span>logs<span class="w"> </span>--since<span class="w"> </span>30s<span class="w"> </span>postgres
+</code></pre></div>
+<p>Il nuovo test esegue <code>pg_isready -h 127.0.0.1 -U mikrotik -d postgres</code>. Verifica anche l'accesso alla console. Per annullare solo questa correzione, confronta la copia indicata da <code>Backup:</code> con il file attuale, ripristinala se non hai altre modifiche da conservare e ripeti il comando <code>up</code> sopra. La copia del file Compose non contiene i dati PostgreSQL.</p>
 
 
 

@@ -768,6 +768,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#postgres-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix the previous Compose file's PostgreSQL health check
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2163,6 +2174,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#postgres-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix the previous Compose file's PostgreSQL health check
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2927,6 +2949,32 @@ docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> 
 <p><strong>Rollback to v1.0.2.</strong> Stop the backend, workers and SQL clients. If the rename succeeded and the previous name is free, connect to the maintenance database <code>postgres</code> and run the following command after replacing <code>PREVIOUS_NAME</code> with the name recorded earlier. Skip this command if the rename never happened. Restore the previous Compose file and version 1.0.2 on the same volume. Verify the data before restarting workers.</p>
 <div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">mikrotik_control_center</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="ss">"PREVIOUS_NAME"</span><span class="p">;</span>
 </code></pre></div>
+<h2 id="postgres-healthcheck">Fix the previous Compose file's PostgreSQL health check<a class="headerlink" href="#postgres-healthcheck" title="Permanent link">&para;</a></h2>
+<p>After the database rename, the v1.0.2 probe can produce log errors every 10 seconds. Run this block in the installation directory with Bash, curl, sha256sum, Python 3 and Docker Compose v2. It creates a unique <code>.bak</code> copy and updates only the stock PostgreSQL probe. Custom checks are left untouched.</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-e
+<span class="w">  </span><span class="nv">tool</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="k">)</span>
+<span class="w">  </span><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -f -- "$tool"'</span><span class="w"> </span>EXIT
+<span class="w">  </span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/main/docs/downloads/fix-postgres-healthcheck.py<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tool</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"bc6c901f275df11eda78549dc1f1de7968a6504dafb61d6d6f7d5931a380dff2  </span><span class="nv">$tool</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>-
+<span class="w">  </span>python3<span class="w"> </span>-I<span class="w"> </span><span class="s2">"</span><span class="nv">$tool</span><span class="s2">"</span>
+<span class="o">)</span>
+</code></pre></div>
+<p>The command verifies the <a href="../downloads/fix-postgres-healthcheck.py">script</a> against its SHA-256 checksum and compares the resolved Compose configurations, including all profiles. Comments, ports and variables are preserved. It leaves <code>POSTGRES_DB</code>, <code>.env</code> and database contents unchanged. If you use multiple Compose files or custom project options, review the combined configuration first.</p>
+<ul>
+<li><code>Backup:</code> shows where the original file was saved. Keep it private.</li>
+<li><code>Already updated</code> means the file already contains the new check. If the running container still has the previous check, apply the change below.</li>
+<li>If the command fails, stop and review the message. Custom, disabled or ambiguous checks need manual review.</li>
+</ul>
+<p>If you see <code>Updated services.postgres.healthcheck.test</code>, apply the change during a maintenance window. Recreating the PostgreSQL container can briefly interrupt the service.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.ghcr.yml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--no-deps<span class="w"> </span>--pull<span class="w"> </span>never<span class="w"> </span>postgres
+</code></pre></div>
+<p>This command uses the local image. First confirm that you are using the same project, volume and <code>.env</code>. Compose also applies any pending changes to the <code>postgres</code> service. Never use <code>down -v</code> for this procedure.</p>
+<p>Wait until the service is <code>healthy</code>, then wait at least 30 seconds and check the new logs.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.ghcr.yml<span class="w"> </span>ps<span class="w"> </span>postgres
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.ghcr.yml<span class="w"> </span>logs<span class="w"> </span>--since<span class="w"> </span>30s<span class="w"> </span>postgres
+</code></pre></div>
+<p>The new probe runs <code>pg_isready -h 127.0.0.1 -U mikrotik -d postgres</code>. Check that you can sign in to the console too. To undo just this change, compare the file shown after <code>Backup:</code> with the current file, restore it if there are no later edits to keep, and repeat the <code>up</code> command above. The Compose backup does not contain PostgreSQL data.</p>
 
 
 
