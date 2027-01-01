@@ -383,6 +383,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v101" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1574,6 +1585,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v101" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1616,6 +1638,14 @@
 
 
 <h1 id="mikrotik-control-center">MikroTik Control Center<a class="headerlink" href="#mikrotik-control-center" title="Permanent link">&para;</a></h1>
+<h2 id="v102">v1.0.2<a class="headerlink" href="#v102" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Site access.</strong> Site-limited accounts no longer see device names from other sites in RADIUS clients, package servers, PPP and Wi-Fi disconnection warnings, MLAG, Wi-Fi channel usage, dashboard insights or configuration health. RADIUS clients and PPP warnings now prefer a device in the same site when addresses overlap.</li>
+<li><strong>Live updates.</strong> The upgrade to <code>ws</code> 8.23.4 fixes two issues that could exhaust server memory or crash the server.</li>
+<li><strong>Firmware.</strong> For devices that download mirror packages into RAM, the console reserves 15% of total memory, with a minimum of 16 MB.</li>
+<li><strong>RouterOS security.</strong> The console checks hourly for missing release notes on the device's release line and retrieves them to identify vulnerabilities already fixed.</li>
+</ul>
+<p>No database migration is required. These fixes come from <a href="https://github.com/2GT-Media-Group-LLC/mikrotik-manager/compare/d75a47a7...a37f9a36">MikroTik Manager 1.1.51–1.1.54</a>.</p>
 <h2 id="v101">v1.0.1<a class="headerlink" href="#v101" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Device writes remain serialized after a disconnect.</strong> If the browser closes or times out, the server holds the device lock until the operation finishes. This prevents overlapping changes and avoids leaving the device busy for up to ten minutes after completion.</li>
