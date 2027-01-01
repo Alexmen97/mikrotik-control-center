@@ -1645,14 +1645,14 @@
 <li><strong>Firmware.</strong> For devices that download mirror packages into RAM, the console reserves 15% of total memory, with a minimum of 16 MB.</li>
 <li><strong>RouterOS security.</strong> The console checks hourly for missing release notes on the device's release line and retrieves them to identify vulnerabilities already fixed.</li>
 </ul>
-<p>No database migration is required. These fixes come from <a href="https://github.com/2GT-Media-Group-LLC/mikrotik-manager/compare/d75a47a7...a37f9a36">MikroTik Manager 1.1.51–1.1.54</a>.</p>
+<p>No database migration is required.</p>
 <h2 id="v101">v1.0.1<a class="headerlink" href="#v101" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Device writes remain serialized after a disconnect.</strong> If the browser closes or times out, the server holds the device lock until the operation finishes. This prevents overlapping changes and avoids leaving the device busy for up to ten minutes after completion.</li>
 <li><strong>Changes have more time to finish.</strong> Requests that modify a device now wait up to four minutes by default. Reads and sign-in still use 30 seconds. Explicit request timeouts take precedence.</li>
 <li><strong>Firewall monitoring warns about uncertain results.</strong> If the console receives no response, wait a minute and refresh the page to check the rule before trying again.</li>
 </ul>
-<p>No database migration is required. These fixes come from <a href="https://github.com/2GT-Media-Group-LLC/mikrotik-manager/releases/tag/v1.1.50">MikroTik Manager 1.1.50</a>.</p>
+<p>No database migration is required.</p>
 <h2 id="v100">v1.0.0<a class="headerlink" href="#v100" title="Permanent link">&para;</a></h2>
 <p>Modified on 29 December 2026 by Alessandro Striano.</p>
 <ul>
