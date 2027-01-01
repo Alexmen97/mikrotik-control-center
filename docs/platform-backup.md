@@ -142,11 +142,11 @@ The new server can keep its own encryption key; restored secrets are re-encrypte
 
 ## Backing up by hand
 
-To back up without the UI, keep these:
+After the [upgrade](configuration.md#postgres-upgrade), use the actual database name. The v1.0.2 Compose file keeps the previous value in `POSTGRES_DB`. Before migration use the original name. For source installations replace `docker-compose.ghcr.yml` with `docker-compose.yml`.
 
 | What | Where |
 |---|---|
-| The database | `docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'` |
+| Database after migration | `docker compose -f docker-compose.ghcr.yml exec -T postgres pg_dump -U mikrotik mikrotik_control_center > backup.sql` |
 | The encryption key | `app_data` volume (`secrets.json`), or your `ENCRYPTION_KEY` |
 | Device backups | `backups_data` volume |
 | TLS certificate | `certs_data` volume |

@@ -100,15 +100,15 @@ Un backup realizzato da una versione più recente di MikroTik Control Center non
 
 Il nuovo server può mantenere la propria chiave di crittografia; i segreti ripristinati sono ri-crittografati con esso.
 
-## Indietro a mano {#backing-up-by-hand}
+## Backup manuale {#backing-up-by-hand}
 
-Per fare il backup senza l'interfaccia utente, tieni questi:
+Dopo la [migrazione](configuration.md#postgres-upgrade) usa il nome effettivo del database. Con il Compose della v1.0.2 la variabile `POSTGRES_DB` conserva il valore precedente. Prima della migrazione usa il nome originale. Per le installazioni dai sorgenti sostituisci `docker-compose.ghcr.yml` con `docker-compose.yml`.
 
-| Cosa? | Dove? |
+| Cosa salvare | Dove trovarlo |
 |---|---|
-| Il database | `docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'` |
-| La chiave di crittografia | `app_data` volume (`secrets.json`X), o il vostro `ENCRYPTION_KEY` |
-| Backup del dispositivo | `backups_data` volume |
-| Certificato TLS | `certs_data` volume |
+| Database dopo la migrazione | `docker compose -f docker-compose.ghcr.yml exec -T postgres pg_dump -U mikrotik mikrotik_control_center > backup.sql` |
+| Chiave di cifratura | Volume `app_data` (`secrets.json`) oppure `ENCRYPTION_KEY` |
+| Backup dei dispositivi | Volume `backups_data` |
+| Certificato TLS | Volume `certs_data` |
 
-Conservare la chiave **separatamente** dalla discarica del database. Insieme danno a chiunque le password di amministratore di ogni dispositivo gestito; a parte, non lo fa. Per ripristinare, riportare tutti e quattro, con la chiave in atto prima del primo avvio della console.
+Conserva la chiave **separatamente** dal file SQL. Chi possiede entrambi può leggere le credenziali dei dispositivi gestiti. Per il ripristino recupera tutti e quattro gli elementi e rendi disponibile la chiave prima di avviare la console.

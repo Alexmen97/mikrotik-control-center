@@ -1,5 +1,11 @@
 # MikroTik Control Center
 
+## v1.0.4
+
+From v1.0.4 you can keep the standard v1.0.2 `docker-compose.ghcr.yml`. With `MTM_TAG=latest` or no version pinned, just run `pull` and `up -d`. If you pinned an older image, first set `MTM_TAG=1.0.4` in `.env`. The backend renames the database to `mikrotik_control_center` on the same volume. Workers also use the new name after restarts.
+
+Download a **Configuration + database** backup and save your keys first. Close SQL clients and stop any additional workers. Update external backup scripts that use the old name. [Upgrade and rollback guide](configuration.md#postgres-upgrade).
+
 ## v1.0.3
 
 The new Compose files use `mikrotik_control_center`. On first startup the backend renames the existing PostgreSQL database on the same volume. Updating only the images leaves the old Compose configuration and database name in use.
