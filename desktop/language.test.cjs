@@ -99,7 +99,9 @@ async function check(browser, windows) {
     const badge = page.locator(selector + ' .beta');
     assert.ok(await badge.isVisible());
     assert.equal(await badge.innerText(), 'BETA');
-    assert.match(await badge.evaluate(el => el.parentElement.textContent), /v1\.0\.1\s*BETA/);
+    const version = require('../frontend/package.json').version;
+    const label = await badge.evaluate(el => el.parentElement.textContent);
+    assert.ok(label.endsWith(`v${version} BETA`));
   }
   async function dashboard() {
     assert.equal(await page.innerText('h1'), 'Overview');
