@@ -287,7 +287,7 @@ function MirrorCard({ mirror: m }: { mirror: FirmwareMirror }) {
         <HardDrive className="w-4 h-4 text-gray-400" />
         <div>
           <div className="text-sm font-semibold text-gray-900 dark:text-white">
-            {m.server?.name ?? uiText('Missing device')} <span className="font-normal text-gray-400 font-mono text-xs">{m.effective_address}</span>
+            {m.server?.name ?? uiText(m.server_elsewhere ? 'A device in another site' : 'Missing device')} <span className="font-normal text-gray-400 font-mono text-xs">{m.effective_address}</span>
           </div>
           <div className="text-xs text-gray-500 dark:text-slate-400">
             {m.site ? uiText("Site: {{0}}", m.site.name) : uiText('Whole fleet')} {uiText("· folder")} <span className="font-mono">{m.path}/</span> {uiText("· keeps")} {m.keep_versions} {uiText("version")}{m.keep_versions === 1 ? '' : 's'} ·{' '}
@@ -316,7 +316,7 @@ function MirrorCard({ mirror: m }: { mirror: FirmwareMirror }) {
         {(m.last_error || sync.isError || remove.isError) && (
           <div className="flex items-start gap-2 text-xs rounded-lg border border-red-300 bg-red-50 dark:bg-red-900/20 dark:border-red-800 px-3 py-2 text-red-700 dark:text-red-300">
             <AlertTriangle className="w-3.5 h-3.5 mt-px flex-shrink-0" />
-            <span>{sync.isError ? errText(sync.error, 'Sync failed') : remove.isError ? errText(remove.error, 'Remove failed') : m.last_error}</span>
+            <span>{sync.isError ? errText(sync.error, 'Sync failed') : remove.isError ? errText(remove.error, 'Remove failed') : uiText(m.last_error ?? '')}</span>
           </div>
         )}
 
