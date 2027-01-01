@@ -9,7 +9,7 @@
     <AssemblyName>MikroTik Control Center - Companion</AssemblyName>
     <RootNamespace>ControlCenter</RootNamespace>
     <ApplicationIcon>ControlCenter.ico</ApplicationIcon>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>

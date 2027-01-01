@@ -1,4 +1,4 @@
-export const APP_VERSION = 'v1.0.3';
+export const APP_VERSION = 'v1.0.4';
 
 const DOCS_BASE = 'https://github.com/Alexmen97/mikrotik-control-center/blob/main/docs';
 
