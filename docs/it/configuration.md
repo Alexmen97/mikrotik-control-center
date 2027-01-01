@@ -51,7 +51,7 @@ openssl rand -hex 24
 - **Postgres**:
 
   ```
-  docker compose exec postgres psql -U mikrotik -d mikrotik_manager \
+  docker compose exec postgres psql -U mikrotik -d postgres \
     -c "ALTER USER mikrotik WITH PASSWORD 'new-password'"
   ```
 
@@ -432,3 +432,23 @@ I canali di allarme (Slack, Discord, Telegram, ntfy, webhook) e AdGuard Home non
 Il controllo RouterOS giornaliero è quello che è facile da perdere quando si verifica un firewall: la richiesta viene da ogni dispositivo MikroTik, non dall'host della console.
 
 Il database del fornitore MAC viene scaricato all'avvio quando la copia cache è più vecchia del suo intervallo di aggiornamento. Con il download off, la copia memorizzata nella cache viene utilizzata comunque vecchia. Prima di v0.24.24 un download fallito ha scartato la cache e ha lasciato le ricerche del fornitore vuoto; ora si rientra a esso.
+
+## Aggiornamento PostgreSQL dalla v1.0.2 {#postgres-upgrade}
+
+La v1.0.3 usa `mikrotik_control_center` per le nuove installazioni. Con il nuovo Compose il backend rinomina il database esistente prima di aprire le connessioni applicative. La rinomina conserva tabelle, utenti e cronologia. Una volta completata, gli avvii successivi mantengono il nuovo nome.
+
+1. Prima di fermare la v1.0.2, scarica un [backup completo](platform-backup.md) **Configurazione + database** e verifica di avere la passphrase. Conserva separatamente le chiavi, `.env` e una copia del vecchio Compose. Annota il valore di `POSTGRES_DB` del servizio PostgreSQL per un eventuale ritorno alla versione precedente.
+2. Mantieni la stessa cartella, lo stesso progetto Compose e i volumi originali, in particolare `postgres_data` e `app_data`. Non usare `down -v`. Un volume vuoto avvia una nuova installazione.
+3. Chiudi i client SQL e ferma backend e worker con il vecchio Compose. Per le immagini precompilate usa `docker compose -f docker-compose.ghcr.yml --profile workers stop poller backend`. Se usi i sorgenti, sostituisci il nome del file con `docker-compose.yml`.
+4. Per le immagini precompilate scarica il [file Compose v1.0.3](https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.3/docker-compose.ghcr.yml), riporta le personalizzazioni e imposta `MTM_TAG=1.0.3` nel tuo `.env`. Esegui `docker compose -f docker-compose.ghcr.yml pull` e poi `docker compose -f docker-compose.ghcr.yml up -d`. Per i sorgenti aggiornati usa `docker compose up -d --build`.
+5. Verifica lo stato del backend, accedi e controlla siti, dispositivi e cronologia. Aggiorna i client SQL e gli script di backup esterni al nuovo nome. Riattiva gli eventuali worker con il profilo e il numero di repliche precedenti.
+
+**Compatibilità.** Se aggiorni solo le immagini con il Compose precedente, il nome rimane invariato. Per PostgreSQL esterno o un URL personalizzato rimuovi `MCC_MANAGED_DATABASE` dal blocco condiviso del backend e conserva il tuo `DATABASE_URL`. La procedura automatica è riservata al servizio PostgreSQL incluso.
+
+**Se l'avvio si interrompe.** Controlla i log del backend e verifica i nomi con `docker compose -f docker-compose.ghcr.yml exec postgres psql -U mikrotik -d postgres -c '\l'`. Con entrambi i nomi presenti o entrambi assenti, il backend si ferma. Verifica il volume e identifica il database corretto senza cancellare nulla. Se il vecchio database è in uso, chiudi le connessioni residue e riavvia il backend.
+
+**Ritorno alla v1.0.2.** Ferma backend, worker e client SQL. Se la rinomina è riuscita e il nome precedente è libero, collegati al database di manutenzione `postgres` e usa il comando seguente sostituendo `PREVIOUS_NAME` con il nome annotato. Se la rinomina non è avvenuta, salta il comando. Ripristina il vecchio Compose e la versione 1.0.2 sullo stesso volume. Verifica i dati prima di riattivare i worker.
+
+```sql
+ALTER DATABASE mikrotik_control_center RENAME TO "PREVIOUS_NAME";
+```

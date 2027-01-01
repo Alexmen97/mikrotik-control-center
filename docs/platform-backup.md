@@ -146,7 +146,7 @@ To back up without the UI, keep these:
 
 | What | Where |
 |---|---|
-| The database | `docker compose exec postgres pg_dump -U mikrotik mikrotik_manager` |
+| The database | `docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'` |
 | The encryption key | `app_data` volume (`secrets.json`), or your `ENCRYPTION_KEY` |
 | Device backups | `backups_data` volume |
 | TLS certificate | `certs_data` volume |

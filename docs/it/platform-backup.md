@@ -106,7 +106,7 @@ Per fare il backup senza l'interfaccia utente, tieni questi:
 
 | Cosa? | Dove? |
 |---|---|
-| Il database | `docker compose exec postgres pg_dump -U mikrotik mikrotik_manager` |
+| Il database | `docker compose exec -T postgres sh -c 'pg_dump -U mikrotik "$POSTGRES_DB"'` |
 | La chiave di crittografia | `app_data` volume (`secrets.json`X), o il vostro `ENCRYPTION_KEY` |
 | Backup del dispositivo | `backups_data` volume |
 | Certificato TLS | `certs_data` volume |

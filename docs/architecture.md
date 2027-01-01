@@ -120,13 +120,11 @@ filtered out every managed radio before the analysis ran.
 those paths can be exercised locally against the actual endpoints:
 
 ```bash
-docker compose exec -T postgres psql -U mikrotik -d mikrotik_manager \
-  -q -f - < scripts/seed-capsman-fixture.sql
+docker compose exec -T postgres sh -c 'psql -U mikrotik -d "$POSTGRES_DB" -q -f -' < scripts/seed-capsman-fixture.sql
 
 # ... work, hit /api/wireless/rf/channels, /api/wireless/capsman ...
 
-docker compose exec -T postgres psql -U mikrotik -d mikrotik_manager \
-  -q -f - < scripts/seed-capsman-fixture-clean.sql
+docker compose exec -T postgres sh -c 'psql -U mikrotik -d "$POSTGRES_DB" -q -f -' < scripts/seed-capsman-fixture-clean.sql
 ```
 
 The fixture is deliberately awkward in the ways real deployments are:

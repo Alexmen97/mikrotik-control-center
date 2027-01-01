@@ -1,6 +1,6 @@
-# MikroTik Control Center - Companion v1.0.2
+# MikroTik Control Center - Companion v1.0.3
 
-**v1.0.2 BETA** per Windows e macOS. Il numero di versione coincide con quello del servizio.
+**v1.0.3 BETA** per Windows e macOS. Il numero di versione coincide con quello del servizio.
 Per passare da **Italiano** a **English**, usa il selettore in basso nella schermata
 di accesso o **Impostazioni → Aspetto → Lingua**. Il cambio è immediato e conserva la
 sessione e i campi compilati. Ogni computer ricorda la lingua anche dopo **Dimentica server**.
@@ -204,7 +204,7 @@ build restano tra gli artefatti di Actions e la release pubblica rimane invariat
 ### Windows x64
 
 Con .NET SDK 10 e PowerShell esegui `.\windows\build.ps1`. La prima compilazione ripristina
-i pacchetti NuGet. Il risultato è `dist\1.0.2\Windows-x64\MikroTik Control Center - Companion.exe`.
+i pacchetti NuGet. Il risultato è `dist\1.0.3\Windows-x64\MikroTik Control Center - Companion.exe`.
 Per creare lo ZIP con le licenze esegui `python windows/package.py`.
 Esegui `.\windows\build.ps1 -Test` per le richieste simulate e le prove TLS su loopback.
 Con l’eseguibile già compilato, Node, Playwright e OpenSSL disponibili, esegui
@@ -221,7 +221,7 @@ locale dopo 10 secondi e verifica che l’elenco dei backup venga richiesto una 
 Con .NET SDK 10, Python 3.10 o successivo e gli strumenti da riga di comando di Xcode,
 esegui `python3 macos-dotnet/build.py` sul Mac. Lo script compila le due architetture,
 crea una firma ad hoc con `codesign`, verifica il pacchetto e prova l’avvio in modalità
-isolata prima di generare `dist/1.0.2/MikroTik-Control-Center-Companion-1.0.2-macOS-Universal.zip`.
+isolata prima di generare `dist/1.0.3/MikroTik-Control-Center-Companion-1.0.3-macOS-Universal.zip`.
 Per ripetere la prova su un Mac con l’app in Applicazioni usa il comando seguente.
 
 ```sh

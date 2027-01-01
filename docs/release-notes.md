@@ -1,5 +1,11 @@
 # MikroTik Control Center
 
+## v1.0.3
+
+The new Compose files use `mikrotik_control_center`. On first startup the backend renames the existing PostgreSQL database on the same volume. Updating only the images leaves the old Compose configuration and database name in use.
+
+Before upgrading, download a **Configuration + database** backup and save your `.env`, keys and current Compose file. Allow a short outage and stop the workers too. [Upgrade and rollback instructions](configuration.md#postgres-upgrade).
+
 ## v1.0.2
 
 - **Site access.** Site-limited accounts no longer see device names from other sites in RADIUS clients, package servers, PPP and Wi-Fi disconnection warnings, MLAG, Wi-Fi channel usage, dashboard insights or configuration health. RADIUS clients and PPP warnings now prefer a device in the same site when addresses overlap.

@@ -6,14 +6,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versione-1.0.2-2563eb" alt="Versione 1.0.2">
+  <img src="https://img.shields.io/badge/versione-1.0.3-2563eb" alt="Versione 1.0.3">
   <img src="https://img.shields.io/badge/RouterOS-6%20%7C%207-0f766e" alt="RouterOS 6 e 7">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-AGPLv3-475569" alt="Licenza AGPLv3"></a>
 </p>
 
 <p align="center">
   <a href="#installazione">Installazione</a> ·
-  <a href="#novità-della-v102">Novità</a> ·
+  <a href="#installation-and-upgrades">English setup</a> ·
+  <a href="#novità-della-v103">Novità</a> ·
   <a href="#schermate">Schermate</a> ·
   <a href="#companion">Companion</a> ·
   Documentazione <a href="https://alexmen97.github.io/mikrotik-control-center/latest/it/">Italiano</a> / <a href="https://alexmen97.github.io/mikrotik-control-center/latest/">English</a> ·
@@ -22,24 +23,28 @@
 
 ![Accesso a MikroTik Control Center v1.0.0](.github/images/Control-Center-Login.png)
 
-## Novità della v1.0.2
+## Novità della v1.0.3
 
-La console protegge i nomi dei dispositivi tra siti, corregge due problemi nella connessione per gli aggiornamenti in tempo reale e consente di aggiornare dal mirror anche dispositivi con poca RAM. Verifica ogni ora le note RouterOS mancanti per riconoscere le vulnerabilità già corrette.
+Il nuovo Compose usa `mikrotik_control_center`. Al primo avvio, il backend rinomina il database PostgreSQL esistente sullo stesso volume. Se aggiorni solo le immagini, il vecchio Compose continua a funzionare con il nome precedente.
 
-[Note di rilascio in italiano](docs/it/release-notes.md#v102)
+Prima di aggiornare, scarica un backup **Configurazione + database**, conserva `.env`, le chiavi e il file Compose in uso. Prevedi una breve interruzione e ferma anche i worker. [Procedura di aggiornamento e ripristino](docs/it/configuration.md#postgres-upgrade).
 
-### What's new in v1.0.2
+[Note di rilascio in italiano](docs/it/release-notes.md#v103)
 
-The console protects device names across sites, fixes two live update connection issues and allows devices with less RAM to update from the package mirror. It checks hourly for missing RouterOS release notes to identify vulnerabilities already fixed.
+### What's new in v1.0.3
 
-[Release notes in English](docs/release-notes.md#v102)
+The new Compose files use `mikrotik_control_center`. On first startup the backend renames the existing PostgreSQL database on the same volume. Updating only the images leaves the old Compose configuration and database name in use.
+
+Before upgrading, download a **Configuration + database** backup and save your `.env`, keys and current Compose file. Allow a short outage and stop the workers too. [Upgrade and rollback instructions](docs/configuration.md#postgres-upgrade).
+
+[Release notes in English](docs/release-notes.md#v103)
 
 ## Funzioni principali
 
 - **Monitoraggio** — Controlla lo stato dei dispositivi, il traffico sulle porte e i client collegati. Apri la mappa per seguire i collegamenti tra apparati.
 - **Configurazione** — Gestisci VLAN, bridge, Wi-Fi, DHCP, DNS, firewall e WireGuard. Rivedi le modifiche prima di applicarle.
-- **Change Guard** — Per le operazioni protette, il router programma il ripristino della configurazione. Il sistema annulla il ripristino quando verifica di potersi riconnettere. [Come funziona](docs/change-guard.md)
-- **Backup** — Pianifica i salvataggi dei dispositivi, confronta le configurazioni e salva anche le impostazioni della console. [Backup della piattaforma](docs/platform-backup.md)
+- **Change Guard** — Per le operazioni protette, il router programma il ripristino della configurazione. Il sistema annulla il ripristino quando verifica di potersi riconnettere. [Come funziona](docs/it/change-guard.md)
+- **Backup** — Pianifica i salvataggi dei dispositivi, confronta le configurazioni e salva anche le impostazioni della console. [Backup della piattaforma](docs/it/platform-backup.md)
 - **Avvisi** — Ricevi notifiche via email, Telegram, Slack, Discord, ntfy o Gotify.
 
 ## Schermate
@@ -80,14 +85,14 @@ Servono Docker con Compose v2 e un server che possa raggiungere l’API RouterOS
 
 ### Immagini Docker precompilate
 
-Per installare la v1.0.2 su Linux AMD64 o ARM64, esegui questi comandi in una cartella vuota.
+Per installare la v1.0.3 su Linux AMD64 o ARM64, esegui questi comandi in una cartella vuota.
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.2/docker-compose.ghcr.yml
-curl -fLo .env https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.2/.env.example
+curl -fLO https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.3/docker-compose.ghcr.yml
+curl -fLo .env https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.3/.env.example
 ```
 
-Personalizza le password e il token come indicato al punto 2 qui sotto e aggiungi `MTM_TAG=1.0.2` al file `.env`. Per seguire la versione stabile più recente usa `MTM_TAG=latest`.
+Personalizza le password e il token come indicato al punto 2 qui sotto e aggiungi `MTM_TAG=1.0.3` al file `.env`. Per seguire la versione stabile più recente usa `MTM_TAG=latest`.
 
 ```bash
 docker compose -f docker-compose.ghcr.yml pull
@@ -106,7 +111,7 @@ Il servizio Nginx include l’interfaccia web. Per il primo accesso segui il pun
    cp -n .env.example .env
    ```
 
-2. Apri `.env` e imposta valori personali per `DB_PASSWORD`, `INFLUXDB_TOKEN` e `INFLUXDB_ADMIN_PASSWORD`. Se accedi da un altro computer, imposta anche `CORS_ORIGIN` con l’indirizzo HTTPS della console. [Guida alla configurazione](docs/configuration.md)
+2. Apri `.env` e imposta valori personali per `DB_PASSWORD`, `INFLUXDB_TOKEN` e `INFLUXDB_ADMIN_PASSWORD`. Se accedi da un altro computer, imposta anche `CORS_ORIGIN` con l’indirizzo HTTPS della console. [Guida alla configurazione](docs/it/configuration.md)
 
 3. Compila e avvia i servizi dai sorgenti locali.
 
@@ -123,7 +128,7 @@ Prima di aggiornare, fai un backup dei dati e conserva il file `.env`. Usa la st
 
 ### Immagini precompilate
 
-Se usi le immagini `ghcr.io/alexmen97/mikrotik-control-center-*`, la nuova cronologia Git non richiede alcuna migrazione. Nel file `.env`, usa `MTM_TAG=latest` per scaricare la versione stabile più recente oppure indica una versione precisa, come `MTM_TAG=1.0.0`. Per passare a una versione diversa con un tag fisso, aggiorna prima il valore. Consulta le [note della release](https://github.com/Alexmen97/mikrotik-control-center/releases) per eventuali modifiche alla configurazione.
+Per adottare il nuovo nome segui la [guida PostgreSQL](docs/it/configuration.md#postgres-upgrade) prima dei comandi qui sotto. Aggiorna insieme il file Compose e le immagini. Usa `MTM_TAG=1.0.3` in `.env` per fissare la versione. Non abbinare il nuovo Compose a immagini precedenti alla v1.0.3.
 
 ```bash
 docker compose -f docker-compose.ghcr.yml pull
@@ -149,6 +154,22 @@ Per i nuovi cloni e per tutti gli aggiornamenti successivi usa questi comandi da
 git pull --ff-only
 docker compose -f docker-compose.yml up -d --build
 ```
+
+## Installation and upgrades
+
+MikroTik Control Center monitors routers, switches and access points. Use the web console to manage devices, review changes and schedule backups. Companion provides read-only access on Windows and macOS. See the [English documentation](docs/README.md) for the full guide.
+
+**New installation.** Use Docker Compose v2 on Linux AMD64 or ARM64. From an empty directory, download the [Compose file](https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.3/docker-compose.ghcr.yml) and save the [environment template](https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.3/.env.example) as `.env`. Set unique values for `DB_PASSWORD`, `INFLUXDB_TOKEN` and `INFLUXDB_ADMIN_PASSWORD`. Set `MTM_TAG=1.0.3` and configure `CORS_ORIGIN` for remote access.
+
+```bash
+docker compose -f docker-compose.ghcr.yml pull
+docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml ps
+```
+
+Open the server's HTTPS address, sign in with `admin` for both username and password, then set a new password. Select English on the sign-in page or in the top bar.
+
+**Existing installation.** Keep the same Compose project, volumes, keys and `.env`. Follow the [PostgreSQL upgrade and rollback guide](docs/configuration.md#postgres-upgrade) before replacing the Compose file. Using the v1.0.3 Compose file with older images can prevent the backend from connecting.
 
 ## Licenza
 

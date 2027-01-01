@@ -1,5 +1,11 @@
 # MikroTik Control Center
 
+## v1.0.3
+
+Il nuovo Compose usa `mikrotik_control_center`. Al primo avvio, il backend rinomina il database PostgreSQL esistente sullo stesso volume. Se aggiorni solo le immagini, il vecchio Compose continua a funzionare con il nome precedente.
+
+Prima di aggiornare, scarica un backup **Configurazione + database**, conserva `.env`, le chiavi e il file Compose in uso. Prevedi una breve interruzione e ferma anche i worker. [Procedura di aggiornamento e ripristino](configuration.md#postgres-upgrade).
+
 ## v1.0.2
 
 - **Accesso limitato ai siti autorizzati.** La console nasconde i nomi dei dispositivi di altri siti nei client RADIUS, nei server dei pacchetti, negli avvisi di disconnessione PPP e Wi-Fi, in MLAG, nell'utilizzo dei canali Wi-Fi, nella dashboard e nei controlli di integrità della configurazione. Per i client RADIUS e gli avvisi PPP, a parità di indirizzo la console cerca prima nel sito corrente.

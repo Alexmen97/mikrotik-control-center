@@ -105,13 +105,11 @@ Due bug spediti in v0. 23.5 e v0. 23.6 perché CAPsMAN codice è stato scritto e
 `scripts/seed-capsman-fixture.sql` riproduce la forma di un vero e proprio dispiegamento in modo che questi percorsi possano essere esercitati localmente contro gli endpoint effettivi:
 
 ```bash
-docker compose exec -T postgres psql -U mikrotik -d mikrotik_manager \
-  -q -f - < scripts/seed-capsman-fixture.sql
+docker compose exec -T postgres sh -c 'psql -U mikrotik -d "$POSTGRES_DB" -q -f -' < scripts/seed-capsman-fixture.sql
 
 # ... work, hit /api/wireless/rf/channels, /api/wireless/capsman ...
 
-docker compose exec -T postgres psql -U mikrotik -d mikrotik_manager \
-  -q -f - < scripts/seed-capsman-fixture-clean.sql
+docker compose exec -T postgres sh -c 'psql -U mikrotik -d "$POSTGRES_DB" -q -f -' < scripts/seed-capsman-fixture-clean.sql
 ```
 
 L'apparecchio è deliberatamente imbarazzante nei modi in cui le implementazioni reali sono:

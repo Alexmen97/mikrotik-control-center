@@ -61,7 +61,7 @@ in `.env`:
 - **Postgres**:
 
   ```
-  docker compose exec postgres psql -U mikrotik -d mikrotik_manager \
+  docker compose exec postgres psql -U mikrotik -d postgres \
     -c "ALTER USER mikrotik WITH PASSWORD 'new-password'"
   ```
 
@@ -623,3 +623,23 @@ comes from each MikroTik device, not from the manager's host.
 The MAC vendor database is downloaded at startup when the cached copy is older than its refresh
 interval. With the download off, the cached copy is used however old it is. Before v0.24.24 a
 failed download discarded the cache and left vendor lookups empty; it now falls back to it.
+
+## PostgreSQL upgrade from v1.0.2 {#postgres-upgrade}
+
+New v1.0.3 installations use `mikrotik_control_center`. With the updated Compose file, the backend renames the existing database before opening application connections. The rename preserves tables, users and history. Subsequent starts keep the new name.
+
+1. Before stopping v1.0.2, download a [full backup](platform-backup.md) with **Configuration + database** and check that you have the passphrase. Save your keys separately, along with `.env` and a copy of the previous Compose file. Record the PostgreSQL service's `POSTGRES_DB` value for rollback.
+2. Keep the same directory, Compose project and volumes, especially `postgres_data` and `app_data`. Never use `down -v` during the upgrade. An empty volume starts a fresh installation.
+3. Close SQL clients and stop the backend and workers using your old Compose file. For prebuilt images run `docker compose -f docker-compose.ghcr.yml --profile workers stop poller backend`. For source builds substitute `docker-compose.yml`.
+4. For prebuilt images download the [v1.0.3 Compose file](https://raw.githubusercontent.com/Alexmen97/mikrotik-control-center/v1.0.3/docker-compose.ghcr.yml), reapply local changes and set `MTM_TAG=1.0.3` in your existing `.env`. Run `docker compose -f docker-compose.ghcr.yml pull` then `docker compose -f docker-compose.ghcr.yml up -d`. For updated sources run `docker compose up -d --build`.
+5. Verify backend health, sign in and check sites, devices and history. Update external SQL clients and backup scripts to use the new name. Restart any workers with the previous profile and replica count.
+
+**Compatibility.** Updating just the images with the previous Compose file keeps the previous database name. For external PostgreSQL or a custom URL, remove `MCC_MANAGED_DATABASE` from the shared backend environment and retain your own `DATABASE_URL`. Automatic renaming applies only to the bundled PostgreSQL service.
+
+**If startup stops.** Check backend logs and list databases with `docker compose -f docker-compose.ghcr.yml exec postgres psql -U mikrotik -d postgres -c '\l'`. If both names exist or neither exists, the backend stops. Check the volume and identify the correct database without deleting anything. If the previous database is busy, close remaining connections and restart the backend.
+
+**Rollback to v1.0.2.** Stop the backend, workers and SQL clients. If the rename succeeded and the previous name is free, connect to the maintenance database `postgres` and run the following command after replacing `PREVIOUS_NAME` with the name recorded earlier. Skip this command if the rename never happened. Restore the previous Compose file and version 1.0.2 on the same volume. Verify the data before restarting workers.
+
+```sql
+ALTER DATABASE mikrotik_control_center RENAME TO "PREVIOUS_NAME";
+```
