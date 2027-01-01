@@ -109,13 +109,12 @@ Aprire una versione per vedere i suoi dispositivi e ogni CVE:
 
 **Da dove viene.** L'elenco è le voci del National Vulnerability Database (NVD) di NIST, con il catalogo di Vulnerabilità esplorate CISA che marca quelle sfruttate. La console scarica sia una volta al giorno (una richiesta a ciascuno), e **Controlla ora** li fetches su richiesta. Una chiave NVD API è facoltativa; imposta `NVD_API_KEY` per usarne una.
 
-**Le note di rilascio di MikroTik.** NVD può richiedere settimane per elencare le versioni che colpisce la nuova CVE, e fino a quando non lo fa, la CVE non può essere abbinata. MikroTik 's note di rilascio nominare la correzione subito, per esempio "sistema - migliorare la stabilità (include CVE -2026-84411)" 6.49.23. Così la console legge anche le note di rilascio di ogni release dall'inizio di una linea che si esegue (7.24, diciamo) al più recente conosciuto per quella versione principale. A CVE una versione dice che corregge i conti contro le versioni precedenti della stessa versione principale. Mostra come **Risolto in** che rilascia, con la linea MikroTik
-Citato.
+**Le note di rilascio di MikroTik.** NVD può impiegare settimane per indicare le versioni interessate da una CVE. MikroTik segnala la correzione nelle note di rilascio, ad esempio «system - improve stability (includes CVE-2026-84411)» nella 6.49.23. La console legge le note dall'inizio del ramo in uso, ad esempio 7.24, fino alla versione più recente nota della stessa serie principale. La correzione si applica alle versioni precedenti della serie. La voce **Risolto in** indica la versione e cita la nota di MikroTik.
 
-MikroTik fissa spesso la stessa CVE nella linea a lungo termine e stabile, quindi la linea propria di un dispositivo decide: 7.24.8 non è contrassegnata per una CVE che 7.24.7 e 7.25.2 sia fissa, e 7.25.1 è. Se solo le note di una nuova linea chiamano la CVE, conta contro la tua versione. MikroTik potrebbe aver risolto la tua linea senza dirlo.
+MikroTik può correggere la stessa CVE nei rami long-term e stable. Se la correzione è presente in 7.24.7 e 7.25.2, la console segnala la CVE per 7.25.1 ma la considera risolta per 7.24.8. Se solo un ramo successivo cita la CVE, la console la segnala anche per il ramo precedente, dove la correzione potrebbe essere già presente senza una nota esplicita.
 
-- Le note di rilascio **Prelievo:** non cambiano mai, quindi ognuna viene letta una volta.
-- **Quando NVD ha la CVE:** se ha la CVE ma non elenca la tua versione, la partita mostra ancora. Una partita *non può essere applicato* viene confermata quando le note di rilascio per il nome della linea CVE.
+- **Recupero delle note.** La console legge ogni nota una sola volta. Ogni ora verifica se mancano note per il ramo dei dispositivi gestiti e recupera quelle mancanti.
+- **CVE presenti in NVD.** Se NVD riporta la CVE senza elencare la versione in uso, la console mostra comunque la corrispondenza. Le note del ramo in uso possono confermare una corrispondenza inizialmente incerta.
 - **Descrizione e valutazione:** per una CVE che la lista RouterOS di NVD non ha ancora, la console guarda in su in NVD da id, alcuni al giorno. Se NVD non ha ancora voce, la CVE mostra come *non classificato*.
 - **Avvisi:** il [CVE allerta](alerting.md) spara anche per questi, una volta che sono classificati critici o alti.
 

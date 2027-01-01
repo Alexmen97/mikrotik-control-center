@@ -1,5 +1,14 @@
 # MikroTik Control Center
 
+## v1.0.2
+
+- **Site access.** Site-limited accounts no longer see device names from other sites in RADIUS clients, package servers, PPP and Wi-Fi disconnection warnings, MLAG, Wi-Fi channel usage, dashboard insights or configuration health. RADIUS clients and PPP warnings now prefer a device in the same site when addresses overlap.
+- **Live updates.** The upgrade to `ws` 8.23.4 fixes two issues that could exhaust server memory or crash the server.
+- **Firmware.** For devices that download mirror packages into RAM, the console reserves 15% of total memory, with a minimum of 16 MB.
+- **RouterOS security.** The console checks hourly for missing release notes on the device's release line and retrieves them to identify vulnerabilities already fixed.
+
+No database migration is required. These fixes come from [MikroTik Manager 1.1.51–1.1.54](https://github.com/2GT-Media-Group-LLC/mikrotik-manager/compare/d75a47a7...a37f9a36).
+
 ## v1.0.1
 
 - **Device writes remain serialized after a disconnect.** If the browser closes or times out, the server holds the device lock until the operation finishes. This prevents overlapping changes and avoids leaving the device busy for up to ten minutes after completion.
